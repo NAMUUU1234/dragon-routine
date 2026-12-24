@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="드래곤 루틴" />
+  <meta name="theme-color" content="#eef0f4" />
+  <title>드래곤 루틴 / ドラゴンルーティン</title>
+  <style>
+    :root {
+      --bg: #eef0f4;
+      --surface: #ffffff;
+      --surface-soft: #f3f5f8;
+      --ink: #1e2430;
+      --ink-sub: #5b6475;
+      --ink-muted: #8a94a6;
+      --border: #232836;
+      --border-soft: #d5dce6;
+      --accent: #4f46e5;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --emerald: #059669;
+      --rose: #e11d48;
+      --shadow-px: 0 3px 0 #232836;
+      --shadow-px-sm: 0 2px 0 #232836;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: #dce1ea;
+      color: var(--ink);
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Apple SD Gothic Neo", "Hiragino Sans", "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font-family: inherit; font-size: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    button:active { transform: translateY(1px); }
+
+    .app-shell {
+      width: 100%; max-width: 440px; min-height: 100dvh;
+      margin: 0 auto; background: var(--bg);
+      position: relative; display: flex; flex-direction: column;
+      border-left: 2px solid #cbd5e1; border-right: 2px solid #cbd5e1;
+    }
+
+    /* 헤더 */
+    .app-header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 2px solid var(--border);
+      padding: calc(env(safe-area-inset-top, 0px) + 9px) 12px 9px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .header-left { min-width: 0; flex: 1; }
+    .header-date { font-size: 10px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.01em; }
+    .header-title { margin: 1px 0 0; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: #f8fafc; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-px-sm);
+    }
+
+    .header-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: #f8fafc; border: 2px solid var(--border);
+      border-radius: 11px; padding: 4px 8px 4px 4px;
+      box-shadow: var(--shadow-px-sm);
+    }
+    .header-dragon-mini {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: #eef2ff; border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .header-stats-top { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 900; }
+    .lv-tag { color: var(--accent); }
+    .gold-tag { color: var(--gold); background: var(--gold-bg); padding: 1px 4px; border-radius: 4px; border: 1px solid #f59e0b; }
+    .xp-mini-track { width: 66px; height: 6px; background: #e2e8f0; border: 1.5px solid var(--border); border-radius: 4px; overflow: hidden; margin-top: 3px; }
+    .xp-mini-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #06b6d4); transition: width 0.35s ease; }
+
+    /* 메인 */
+    .app-main {
+      flex: 1; padding: 12px 12px calc(env(safe-area-inset-bottom, 0px) + 96px);
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+    .tab-panel { display: none; flex-direction: column; gap: 11px; }
+    .tab-panel.active { display: flex; }
+
+    /* 카드 */
+    .px-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 14px; padding: 13px; box-shadow: var(--shadow-px);
+    }
+    .px-card-soft {
+      background: var(--surface); border: 2px dashed #cbd5e1;
+      border-radius: 14px; padding: 18px 14px; text-align: center;
+    }
+    .section-title {
+      margin: 0 0 9px; font-size: 13px; font-weight: 900;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+
+    /* 버튼 */
+    .px-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 8px 12px; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--surface-soft); font-size: 12px; font-weight: 900;
+      box-shadow: var(--shadow-px-sm); white-space: nowrap;
+    }
+    .px-btn-primary { background: #4f46e5; color: #fff; }
+    .px-btn-emerald { background: #10b981; color: #fff; }
+    .px-btn-danger { background: #e11d48; color: #fff; }
+    .px-btn-gold { background: #f59e0b; color: #fff; }
+
+    .px-badge {
+      font-size: 10px; font-weight: 800; padding: 2px 6px;
+      border-radius: 6px; border: 1.5px solid transparent; white-space: nowrap;
+    }
+    .px-badge-green { background: #dcfce7; color: #065f46; border-color: #16a34a; }
+    .px-badge-amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .px-badge-indigo { background: #eef2ff; color: #3730a3; border-color: #6366f1; }
+
+    /* 월간 성취 카드 */
+    .monthly-btn {
+      width: 100%; text-align: left; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 65%);
+    }
+    .monthly-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .monthly-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #dcfce7; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .dot-sq { width: 8px; height: 8px; border-radius: 2px; border: 1px solid rgba(35,40,54,0.2); display: inline-block; }
+
+    /* 세그먼트 */
+    .segment-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .segment-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+    .seg-btn {
+      padding: 8px 6px; border-radius: 10px; background: #e2e8f0;
+      border: 2px solid var(--border); font-size: 12px; font-weight: 900; color: var(--ink-sub);
+    }
+    .seg-btn.active { background: #4f46e5; color: #fff; box-shadow: var(--shadow-px-sm); }
+
+    /* 퀘스트 */
+    .progress-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .progress-pct { font-size: 25px; font-weight: 900; line-height: 1; }
+    .quest-list { display: flex; flex-direction: column; gap: 8px; }
+    .quest-item {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 9px;
+      box-shadow: var(--shadow-px-sm);
+    }
+    .quest-item.done { background: #f3f4f6; opacity: 0.78; border-color: #94a3b8; box-shadow: none; }
+    .quest-check {
+      width: 24px; height: 24px; border-radius: 6px; border: 2px solid var(--border);
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: #fff; font-weight: 900; font-size: 14px;
+    }
+    .quest-item.done .quest-check { background: #10b981; border-color: #065f46; }
+    .quest-body { flex: 1; min-width: 0; text-align: left; }
+    .quest-title { font-size: 13px; font-weight: 800; line-height: 1.3; word-break: break-word; }
+    .quest-item.done .quest-title { text-decoration: line-through; color: var(--ink-muted); }
+    .quest-meta { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .q-tag { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.08); }
+    .quest-del { width: 28px; height: 28px; border-radius: 8px; color: #94a3b8; display: flex; align-items: center; justify-content: center; }
+
+    /* 폼 */
+    .field-label { display: block; font-size: 11px; font-weight: 800; color: var(--ink-sub); margin-bottom: 4px; }
+    .field-input, .field-select {
+      width: 100%; background: #f8fafc; border: 2px solid var(--border);
+      border-radius: 10px; padding: 8px 9px; font-size: 12.5px; font-weight: 700;
+      color: var(--ink); outline: none;
+    }
+    .field-input:focus, .field-select:focus { border-color: var(--accent); background: #fff; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+
+    /* 시간표 (30분 단위) */
+    .tt-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tt-inner { min-width: 400px; }
+    .tt-row { display: grid; grid-template-columns: 42px repeat(7, 1fr); }
+    .tt-head { background: #f1f5f9; border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 8; }
+    .tt-head div { padding: 7px 1px; text-align: center; font-size: 10.5px; font-weight: 900; color: var(--ink-sub); }
+    .tt-hour { font-size: 9px; font-weight: 800; color: var(--ink-muted); text-align: center; padding-top: 2px; line-height: 1; }
+    .tt-hour.half { font-size: 8px; opacity: 0.65; }
+    .tt-cell { border-left: 1px solid #e2e8f0; width: 100%; height: 100%; display: block; }
+    .tt-cell:hover { background: rgba(79, 70, 229, 0.08); }
+    .tt-block {
+      position: absolute; border-radius: 5px; border: 1.5px solid var(--border);
+      color: #fff; padding: 2px 3px; text-align: left; overflow: hidden; z-index: 5;
+      display: flex; flex-direction: column; justify-content: flex-start;
+    }
+    .tt-block-title { font-size: 8.8px; font-weight: 900; line-height: 1.1; word-break: break-all; }
+    .tt-block-time { font-size: 7.5px; font-weight: 700; opacity: 0.92; margin-top: 1px; }
+
+    /* 스탯 */
+    .stat-row { margin-bottom: 10px; }
+    .stat-row:last-child { margin-bottom: 0; }
+    .stat-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 900; margin-bottom: 4px; }
+    .px-bar-track { width: 100%; height: 12px; background: #e2e8f0; border: 2px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .px-bar-fill { height: 100%; transition: width 0.35s ease; }
+
+    /* 둥지 스테이지 */
+    .habitat-card { padding: 0; overflow: hidden; }
+    .habitat-stage {
+      position: relative; height: 248px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding-bottom: 16px; overflow: hidden; cursor: pointer; user-select: none;
+    }
+    .habitat-bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .habitat-top-badges {
+      position: absolute; top: 9px; left: 9px; right: 9px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 6; pointer-events: none; gap: 4px;
+    }
+    .speech-bubble {
+      position: relative; z-index: 6;
+      background: rgba(255, 255, 255, 0.96); border: 2px solid var(--border);
+      border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 800;
+      color: var(--ink); margin-bottom: 6px; box-shadow: 0 2px 0 rgba(35,40,54,0.35);
+      max-width: 90%; text-align: center; line-height: 1.35;
+    }
+    .habitat-floor-props {
+      position: absolute; bottom: 10px; left: 8px; right: 8px;
+      height: 60px; pointer-events: none; z-index: 5;
+    }
+    .dragon-sprite-wrap { position: relative; z-index: 4; display: flex; align-items: flex-end; justify-content: center; }
+
+    @keyframes dragonBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes dragonSleep { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.95); } }
+    @keyframes dragonHappy { 0%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-8px) scale(1.04); } 60% { transform: translateY(0) scale(1); } 80% { transform: translateY(-4px) scale(1.02); } }
+    @keyframes zzzFloat { 0% { opacity: 0; transform: translate(0, 6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, -22px); } }
+    @keyframes bossShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+    @keyframes flameFlicker { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.12); } }
+
+    .anim-sleep { animation: dragonSleep 2.6s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-active { animation: dragonBounce 1.15s ease-in-out infinite; }
+    .anim-ecstatic { animation: dragonHappy 0.9s ease-in-out infinite; }
+    .anim-hit { animation: bossShake 0.35s ease; filter: brightness(1.5); }
+    .zzz-text {
+      position: absolute; top: -6px; right: -8px; font-size: 13px; font-weight: 900;
+      color: #fff; text-shadow: 1.5px 1.5px 0 #1e293b; animation: zzzFloat 2s ease-out infinite;
+    }
+
+    .habitat-footer { padding: 11px 13px 13px; background: #fff; border-top: 2px solid var(--border); }
+
+    /* 보스 레이드 */
+    .boss-row { display: flex; align-items: center; gap: 11px; }
+    .boss-sprite {
+      width: 72px; height: 72px; border-radius: 12px;
+      background: #fdf2f8; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* 상점 */
+    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .shop-item {
+      border: 2px solid var(--border-soft); border-radius: 11px; padding: 9px 8px;
+      background: #f8fafc; display: flex; flex-direction: column; gap: 5px;
+    }
+    .shop-item.equipped { border-color: #10b981; background: #ecfdf5; }
+    .shop-item-top { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 900; gap: 4px; }
+    .shop-item-desc { font-size: 9.5px; font-weight: 700; color: var(--ink-sub); line-height: 1.25; }
+    .shop-btn {
+      width: 100%; padding: 6px; border-radius: 7px; border: 1.5px solid var(--border);
+      font-size: 10.5px; font-weight: 900; background: #fff;
+    }
+    .shop-btn.buy { background: #f59e0b; color: #fff; }
+    .shop-btn.equip { background: #10b981; color: #fff; }
+
+    /* 하단 내비 */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 440px; background: #fff;
+      border-top: 2px solid var(--border);
+      padding: 6px 8px calc(env(safe-area-inset-bottom, 0px) + 8px);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; z-index: 40;
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 6px 4px; border-radius: 10px; font-size: 10px; font-weight: 900;
+      color: var(--ink-muted); border: 2px solid transparent;
+    }
+    .nav-btn.active { color: #4f46e5; background: #eef2ff; border-color: var(--border); box-shadow: 0 2px 0 var(--border); }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.52);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto;
+      background: #fff; border-top: 3px solid var(--border);
+      border-left: 2px solid var(--border); border-right: 2px solid var(--border);
+      border-radius: 20px 20px 0 0; padding: 15px 14px calc(env(safe-area-inset-bottom, 0px) + 18px);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; gap: 8px; }
+    .modal-title { margin: 0; font-size: 15px; font-weight: 900; }
+
+    /* 달력 */
+    .cal-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .cal-kpi { background: #f8fafc; border: 2px solid var(--border-soft); border-radius: 10px; padding: 8px 4px; text-align: center; }
+    .cal-kpi-val { font-size: 15px; font-weight: 900; margin-top: 2px; }
+    .cal-grid, .cal-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-week { text-align: center; font-size: 10px; font-weight: 900; color: var(--ink-muted); margin-bottom: 5px; }
+    .cal-day {
+      aspect-ratio: 1 / 1; border-radius: 7px; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900; border: 1.5px solid rgba(35,40,54,0.15);
+    }
+    .cal-day.today { outline: 2px solid #1e293b; outline-offset: 1px; }
+    .cal-day.perfect { border: 2px solid #f59e0b; }
+    .cal-day.selected { box-shadow: 0 0 0 2px #4f46e5 inset; }
+
+    /* 플로팅 & 토스트 */
+    @keyframes floatPop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
+      20% { opacity: 1; transform: translate(-50%, -10px) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -46px) scale(0.96); }
+    }
+    .float-badge {
+      position: fixed; z-index: 9999; pointer-events: none;
+      background: #1e2430; color: #fde047; border: 2px solid #f59e0b;
+      font-size: 11px; font-weight: 900; padding: 4px 9px; border-radius: 8px;
+      white-space: nowrap; animation: floatPop 1.2s ease forwards;
+    }
+    .toast-wrap { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 120; pointer-events: none; }
+    .toast {
+      background: #1e2430; color: #fff; border: 2px solid #f59e0b;
+      font-size: 11.5px; font-weight: 800; padding: 8px 13px; border-radius: 10px; white-space: nowrap;
+    }
+
+    .log-list { display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto; }
+    .log-row {
+      background: #f8fafc; border: 1.5px solid var(--border-soft); border-radius: 8px;
+      padding: 7px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 상단 헤더 -->
+    <header class="app-header">
+      <div class="header-left">
+        <div id="header-date" class="header-date">2026.12.24 (목) • 드래곤 루틴</div>
+        <h1 id="header-title" class="header-title">퀘스트</h1>
+      </div>
+      <div class="header-right">
+        <button type="button" class="header-pill" onclick="switchTab('nest')" aria-label="nest">
+          <div id="header-dragon-mini" class="header-dragon-mini"></div>
+          <div>
+            <div class="header-stats-top">
+              <span id="header-lv" class="lv-tag">Lv.1</span>
+              <span id="header-gold" class="gold-tag">0G</span>
+            </div>
+            <div class="xp-mini-track">
+              <div id="header-xp-fill" class="xp-mini-fill" style="width:0%;"></div>
+            </div>
+          </div>
+        </button>
+        <button type="button" class="icon-btn" onclick="openSettingsModal()" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e2430" stroke-width="2.4" stroke-linecap="square">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-2 2-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21h-3v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06-2-2 .06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3v-3h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06 2-2 .06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3h3v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06 2 2-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21v3h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 -->
+    <main class="app-main">
+      <!-- TAB 1: 퀘스트 -->
+      <section id="tab-quests" class="tab-panel active">
+        <button type="button" class="px-card monthly-btn" onclick="openCalendarModal()">
+          <div class="monthly-left">
+            <div class="monthly-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.4" stroke-linecap="square">
+                <rect x="3" y="4" width="18" height="17" rx="1"></rect>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M9 15l2 2 4-4"></path>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <div id="monthly-card-title" class="monthly-title" style="font-size:13px;font-weight:900;">12월 성취 기록</div>
+              <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px;">
+                <span class="px-badge px-badge-green" id="sum-perfect"></span>
+                <span class="px-badge px-badge-amber" id="sum-streak"></span>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;margin-top:4px;">
+                <span style="display:inline-flex;gap:3px;">
+                  <span class="dot-sq" style="background:#e5e7eb;"></span>
+                  <span class="dot-sq" style="background:#bbf7d0;"></span>
+                  <span class="dot-sq" style="background:#4ade80;"></span>
+                  <span class="dot-sq" style="background:#16a34a;"></span>
+                  <span class="dot-sq" style="background:#047857;border-color:#f59e0b;"></span>
+                </span>
+                <span id="sum-avg" style="font-size:10.5px;font-weight:800;color:var(--ink-sub);"></span>
+              </div>
+            </div>
+          </div>
+          <span id="cal-open-label" style="font-size:10.5px;font-weight:900;color:var(--ink-sub);flex-shrink:0;"></span>
+        </button>
+
+        <div class="segment-wrap">
+          <button type="button" class="seg-btn active" data-period="daily" onclick="setPeriod('daily')"></button>
+          <button type="button" class="seg-btn" data-period="weekly" onclick="setPeriod('weekly')"></button>
+          <button type="button" class="seg-btn" data-period="monthly" onclick="setPeriod('monthly')"></button>
+        </div>
+
+        <div class="px-card progress-card">
+          <div>
+            <div id="prog-label" style="font-size:10.5px;font-weight:800;color:var(--ink-muted);"></div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:3px;">
+              <span id="prog-pct" class="progress-pct">0%</span>
+              <span id="prog-cnt" style="font-size:11px;font-weight:700;color:var(--ink-sub);"></span>
+            </div>
+          </div>
+          <button type="button" id="btn-reset-period" class="px-btn" onclick="resetCurrentPeriod()"></button>
+        </div>
+
+        <div id="quest-list" class="quest-list"></div>
+
+        <div class="px-card">
+          <h2 class="section-title">
+            <span id="add-quest-title"></span>
+            <span id="add-quest-badge" class="px-badge px-badge-indigo"></span>
+          </h2>
+          <input id="q-input-title" class="field-input" type="text" />
+          <div class="form-grid-3">
+            <select id="q-input-cat" class="field-select"></select>
+            <select id="q-input-xp" class="field-select">
+              <option value="15">+15 XP</option>
+              <option value="25" selected>+25 XP</option>
+              <option value="40">+40 XP</option>
+              <option value="60">+60 XP</option>
+            </select>
+            <select id="q-input-period" class="field-select"></select>
+          </div>
+          <button type="button" id="btn-add-quest" class="px-btn px-btn-primary" style="width:100%;margin-top:9px;padding:11px;" onclick="addQuest()"></button>
+        </div>
+      </section>
+
+      <!-- TAB 2: 시간표 (30분 단위) -->
+      <section id="tab-timetable" class="tab-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span id="tt-hint" style="font-size:10.5px;font-weight:800;color:var(--ink-sub);"></span>
+          <button type="button" id="btn-add-block" class="px-btn px-btn-primary" style="padding:7px 10px;font-size:11px;" onclick="openBlockModal(0, 9.0, null)"></button>
+        </div>
+        <div id="tt-legend" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+        <div class="px-card" style="padding:0;overflow:hidden;">
+          <div class="tt-scroll">
+            <div class="tt-inner">
+              <div id="tt-head-row" class="tt-row tt-head"></div>
+              <div id="tt-body" style="position:relative;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 스탯 -->
+      <section id="tab-stats" class="tab-panel">
+        <div class="px-card" style="background:linear-gradient(135deg,#1e1b4b,#4f46e5);color:#fff;">
+          <div id="stat-hero-sub" style="font-size:11px;font-weight:800;opacity:0.86;"></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:4px;gap:8px;">
+            <div style="font-size:24px;font-weight:900;">Lv.<span id="stat-hero-lv">1</span> <span id="stat-hero-attr" style="font-size:12px;color:#fde047;"></span></div>
+            <div id="stat-total-h-wrap" style="font-size:12px;font-weight:800;"></div>
+          </div>
+        </div>
+
+        <div class="px-card">
+          <h2 class="section-title"><span id="stat-rpg-title"></span></h2>
+          <div id="rpg-stats-bars"></div>
+        </div>
+
+        <div class="px-card">
+          <h2 class="section-title"><span id="stat-time-title"></span></h2>
+          <div style="display:flex;justify-content:center;padding:4px 0 10px;">
+            <svg id="stats-donut" width="166" height="166" viewBox="0 0 180 180"></svg>
+          </div>
+          <div id="stats-time-bars"></div>
+        </div>
+
+        <div class="px-card">
+          <h2 class="section-title"><span id="stat-period-title"></span></h2>
+          <div id="stats-period-bars"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 둥지 -->
+      <section id="tab-nest" class="tab-panel">
+        <div class="px-card habitat-card">
+          <div class="habitat-stage" onclick="petDragon(event)">
+            <div id="habitat-bg-layer" class="habitat-bg-svg"></div>
+            <div class="habitat-top-badges">
+              <span id="nest-stage-badge" class="px-badge" style="background:#fff;border-color:var(--border);color:var(--ink);">Lv.1</span>
+              <span id="nest-attr-badge" class="px-badge"></span>
+            </div>
+            <div id="dragon-speech" class="speech-bubble"></div>
+            <div id="habitat-props-layer" class="habitat-floor-props"></div>
+            <div id="dragon-sprite-wrap" class="dragon-sprite-wrap"></div>
+          </div>
+          <div class="habitat-footer">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:900;margin-bottom:5px;gap:6px;">
+              <span id="nest-dragon-name"></span>
+              <span id="nest-xp-text" style="color:var(--accent);white-space:nowrap;"></span>
+            </div>
+            <div class="px-bar-track">
+              <div id="nest-xp-fill" class="px-bar-fill" style="width:0%;background:linear-gradient(90deg,#4f46e5,#06b6d4);"></div>
+            </div>
+            <div id="nest-attr-hint" style="font-size:10px;font-weight:700;color:var(--ink-sub);margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <!-- 보스 레이드 -->
+        <div class="px-card" style="background:linear-gradient(135deg,#fff1f2,#ffffff);">
+          <h2 class="section-title">
+            <span id="boss-section-title"></span>
+            <span id="boss-status-badge" class="px-badge"></span>
+          </h2>
+          <div class="boss-row">
+            <div id="boss-sprite-box" class="boss-sprite"></div>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:900;margin-bottom:4px;gap:4px;">
+                <span id="boss-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+                <span id="boss-hp-text" style="color:#dc2626;white-space:nowrap;"></span>
+              </div>
+              <div class="px-bar-track">
+                <div id="boss-hp-fill" class="px-bar-fill" style="width:100%;background:linear-gradient(90deg,#ef4444,#a855f7);"></div>
+              </div>
+              <div id="boss-reward-text" style="font-size:10px;font-weight:800;color:var(--ink-sub);margin-top:5px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 둥지 상점 -->
+        <div class="px-card">
+          <h2 class="section-title">
+            <span id="shop-title"></span>
+            <span id="shop-gold-badge" class="px-badge px-badge-amber"></span>
+          </h2>
+          <div class="segment-2">
+            <button type="button" id="shop-tab-bgs" class="seg-btn active" onclick="setShopTab('bgs')"></button>
+            <button type="button" id="shop-tab-props" class="seg-btn" onclick="setShopTab('props')"></button>
+          </div>
+          <div id="shop-grid" class="shop-grid"></div>
+        </div>
+
+        <!-- 최근 XP/골드 기록 -->
+        <div class="px-card">
+          <h2 class="section-title"><span id="log-title"></span></h2>
+          <div id="xp-log" class="log-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 하단 내비 -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="quests" onclick="switchTab('quests')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+          <rect x="4" y="4" width="16" height="16" rx="1"></rect><path d="M8 12l3 3 5-6"></path>
+        </svg>
+        <span id="nav-quests"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="timetable" onclick="switchTab('timetable')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+          <rect x="3" y="4" width="18" height="17" rx="1"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="9" x2="9" y2="21"></line><line x1="15" y1="9" x2="15" y2="21"></line>
+        </svg>
+        <span id="nav-timetable"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="stats" onclick="switchTab('stats')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+          <rect x="4" y="13" width="4" height="7"></rect><rect x="10" y="8" width="4" height="12"></rect><rect x="16" y="4" width="4" height="16"></rect>
+        </svg>
+        <span id="nav-stats"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="nest" onclick="switchTab('nest')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+          <path d="M12 3l3 4 4 1-2 5 2 6H5l2-6-2-5 4-1 3-4z"></path>
+        </svg>
+        <span id="nav-nest"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 설정 모달 -->
+  <div id="settings-modal" class="modal-backdrop" onclick="backdropClose(event,'settings-modal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="set-title" class="modal-title"></h3>
+        <button type="button" class="px-btn" style="padding:4px 9px;" onclick="closeModal('settings-modal')">✕</button>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div id="set-lang-label" class="field-label"></div>
+        <div class="segment-2" style="margin-bottom:0;">
+          <button type="button" id="lang-ko" class="seg-btn" onclick="setLanguage('ko')">한국어</button>
+          <button type="button" id="lang-ja" class="seg-btn" onclick="setLanguage('ja')">日本語</button>
+        </div>
+      </div>
+      <div style="border-top:2px solid var(--border-soft);padding-top:12px;">
+        <div id="set-danger-label" class="field-label"></div>
+        <button type="button" id="btn-open-reset" class="px-btn px-btn-danger" style="width:100%;padding:10px;" onclick="openResetModal()"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12월 성취 기록 모달 -->
+  <div id="calendar-modal" class="modal-backdrop" onclick="backdropClose(event,'calendar-modal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="cal-modal-title" class="modal-title"></h3>
+        <button type="button" class="px-btn" style="padding:4px 9px;" onclick="closeModal('calendar-modal')">✕</button>
+      </div>
+      <div class="cal-kpis">
+        <div class="cal-kpi">
+          <div id="cal-kpi-avg-l" style="font-size:10px;font-weight:800;color:var(--ink-muted);"></div>
+          <div id="cal-avg" class="cal-kpi-val">0%</div>
+        </div>
+        <div class="cal-kpi" style="background:#ecfdf5;border-color:#16a34a;">
+          <div id="cal-kpi-perf-l" style="font-size:10px;font-weight:800;color:#065f46;"></div>
+          <div id="cal-perfect" class="cal-kpi-val" style="color:#065f46;">0</div>
+        </div>
+        <div class="cal-kpi" style="background:#fef3c7;border-color:#f59e0b;">
+          <div id="cal-kpi-str-l" style="font-size:10px;font-weight:800;color:#92400e;"></div>
+          <div id="cal-streak" class="cal-kpi-val" style="color:#92400e;">0</div>
+        </div>
+      </div>
+      <div style="background:#f8fafc;border:2px solid var(--border-soft);border-radius:12px;padding:9px;">
+        <div id="cal-week-row" class="cal-week"></div>
+        <div id="cal-grid" class="cal-grid"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:var(--ink-sub);margin:10px 2px;">
+        <span><span class="dot-sq" style="background:#e5e7eb;"></span> 0%</span>
+        <span><span class="dot-sq" style="background:#bbf7d0;"></span> 1~49%</span>
+        <span><span class="dot-sq" style="background:#4ade80;"></span> 50~79%</span>
+        <span><span class="dot-sq" style="background:#16a34a;"></span> 80~99%</span>
+        <span><span class="dot-sq" style="background:#047857;border-color:#f59e0b;"></span> 100%</span>
+      </div>
+      <div id="cal-detail" style="background:#f8fafc;border:2px solid var(--border-soft);border-radius:10px;padding:10px;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 시간표 추가/수정 모달 -->
+  <div id="block-modal" class="modal-backdrop" onclick="backdropClose(event,'block-modal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="b-modal-title" class="modal-title"></h3>
+        <button type="button" class="px-btn" style="padding:4px 9px;" onclick="closeModal('block-modal')">✕</button>
+      </div>
+      <label id="b-lbl-title" class="field-label" for="b-title"></label>
+      <input id="b-title" class="field-input" type="text" />
+      <div class="form-grid-2">
+        <div>
+          <label id="b-lbl-day" class="field-label" for="b-day"></label>
+          <select id="b-day" class="field-select"></select>
+        </div>
+        <div>
+          <label id="b-lbl-cat" class="field-label" for="b-cat"></label>
+          <select id="b-cat" class="field-select"></select>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label id="b-lbl-start" class="field-label" for="b-start"></label>
+          <select id="b-start" class="field-select"></select>
+        </div>
+        <div>
+          <label id="b-lbl-end" class="field-label" for="b-end"></label>
+          <select id="b-end" class="field-select"></select>
+        </div>
+      </div>
+      <div id="b-action-wrap" style="margin-top:12px;display:grid;gap:8px;">
+        <button type="button" id="b-btn-save" class="px-btn px-btn-primary" style="width:100%;padding:11px;" onclick="saveBlock()"></button>
+        <button type="button" id="b-btn-del" class="px-btn px-btn-danger" style="width:100%;padding:10px;display:none;" onclick="deleteEditingBlock()"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 초기화 확인 모달 -->
+  <div id="reset-modal" class="modal-backdrop" onclick="backdropClose(event,'reset-modal')">
+    <div class="modal-sheet" style="text-align:center;">
+      <h3 id="rst-title" class="modal-title" style="margin-bottom:6px;"></h3>
+      <p id="rst-desc" style="margin:0 0 14px;font-size:12px;color:var(--ink-sub);font-weight:700;"></p>
+      <div class="form-grid-2">
+        <button type="button" id="rst-cancel" class="px-btn" style="padding:10px;" onclick="closeModal('reset-modal')"></button>
+        <button type="button" id="rst-confirm" class="px-btn px-btn-danger" style="padding:10px;" onclick="confirmFullReset()"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORE_KEY = 'dragon_routine_v2_clean';
+      var memFallback = null;
+
+      function readStore() {
+        try {
+          if (window.localStorage) {
+            var raw = window.localStorage.getItem(STORE_KEY);
+            if (raw) return JSON.parse(raw);
+          }
+        } catch (e) {}
+        return memFallback ? JSON.parse(JSON.stringify(memFallback)) : null;
+      }
+
+      function writeStore(obj) {
+        memFallback = JSON.parse(JSON.stringify(obj));
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORE_KEY, JSON.stringify(obj));
+          }
+        } catch (e) {}
+      }
+
+      // =====================================================================
+      // 10단계 드래곤 레벨 곡선 (총 12,410 XP -> 하루 약 120 XP 기준 3개월+)
+      // =====================================================================
+      var LEVEL_STEPS = [80, 180, 350, 600, 950, 1450, 2100, 2900, 3800];
+      var YEAR = 2026;
+      var MONTH = 11; // 12월
+      var TODAY = 24;
+      var START_H = 7;
+      var END_H = 24;
+      var ROW_H = 22; // 30분 슬롯 1칸 높이 (34행 = 748px)
+      var BOSS_MAX_HP = 1000;
+
+      // =====================================================================
+      // 카테고리 (수업 추가)
+      // =====================================================================
+      var CATS = {
+        'class':    { color: '#4f46e5', soft: '#eef2ff', text: '#3730a3', ko: '수업', ja: '授業', statKo: '지력 (INT)', statJa: '知力 (INT)' },
+        'study':    { color: '#2563eb', soft: '#eff6ff', text: '#1d4ed8', ko: '공부', ja: '勉強', statKo: '지력 (INT)', statJa: '知力 (INT)' },
+        'workout':  { color: '#ef4444', soft: '#fef2f2', text: '#b91c1c', ko: '운동', ja: '運動', statKo: '근력 (STR)', statJa: '筋力 (STR)' },
+        'life':     { color: '#10b981', soft: '#ecfdf5', text: '#047857', ko: '생활', ja: '生活', statKo: '생활력 (VIT)', statJa: '生活力 (VIT)' },
+        'leisure':  { color: '#8b5cf6', soft: '#f5f3ff', text: '#6d28d9', ko: '여가', ja: '余暇', statKo: '여유 (CHA)', statJa: '余裕 (CHA)' },
+        'parttime': { color: '#f59e0b', soft: '#fffbeb', text: '#b45309', ko: '알바', ja: 'バイト', statKo: '생활력 (VIT)', statJa: '生活力 (VIT)' }
+      };
+
+      var SHOP_BGS = [
+        { id: 'meadow',   price: 0,    icon: '🌿', ko: '초원', ja: '草原', descKo: '평화로운 시작의 언덕', descJa: '平和な始まりの丘' },
+        { id: 'cave',     price: 1800, icon: '🔥', ko: '불꽃동굴', ja: '炎の洞窟', descKo: '용암과 수정이 빛나는 동굴', descJa: '溶岩と水晶が輝く洞窟' },
+        { id: 'sky',      price: 2400, icon: '🏰', ko: '창공의 성', ja: '天空の城', descKo: '구름 위 황금빛 천공성', descJa: '雲の上の黄金の天空城' },
+        { id: 'snow',     price: 2100, icon: '❄️', ko: '눈 덮인 산', ja: '雪山', descKo: '오로라가 흐르는 설산', descJa: 'オーロラが揺れる雪山' },
+        { id: 'atlantis', price: 2900, icon: '🌊', ko: '아틀란티스', ja: 'アトランティス', descKo: '신비로운 심해 고대신전', descJa: '神秘的な深海の古代神殿' },
+        { id: 'pyramid',  price: 2600, icon: '🏜️', ko: '피라미드', ja: 'ピラミッド', descKo: '노을빛 사막의 왕릉', descJa: '夕焼け砂漠の王墓' }
+      ];
+
+      var SHOP_PROPS = [
+        { id: 'crown',        type: 'wear',    price: 650,  icon: '👑', ko: '황금 왕관', ja: '黄金の王冠', descKo: '머리 위를 빛내는 왕관', descJa: '頭上で輝く王冠' },
+        { id: 'glasses',      type: 'wear',    price: 420,  icon: '👓', ko: '지식 안경', ja: '知識メガネ', descKo: '똑똑해 보이는 도트 안경', descJa: '知的なドットメガネ' },
+        { id: 'scarf',        type: 'wear',    price: 480,  icon: '🧣', ko: '붉은 목도리', ja: '赤いマフラー', descKo: '용사의 상징 따뜻한 목도리', descJa: '勇者の証・暖かいマフラー' },
+        { id: 'cape',         type: 'wear',    price: 780,  icon: '🦸', ko: '영웅 망토', ja: '英雄のマント', descKo: '등 뒤로 휘날리는 망토', descJa: '背後でなびくマント' },
+        { id: 'meat',         type: 'habitat', price: 380,  icon: '🍖', ko: '대형 고기', ja: '巨大肉', descKo: '드래곤 최애 만화 고기', descJa: 'ドラゴン大好物の骨付き肉' },
+        { id: 'campfire',     type: 'habitat', price: 520,  icon: '🔥', ko: '모닥불', ja: '焚き火', descKo: '둥지를 밝히는 따뜻한 불꽃', descJa: '巣を照らす暖かい炎' },
+        { id: 'chest',        type: 'habitat', price: 950,  icon: '🧰', ko: '보물상자', ja: '宝箱', descKo: '금화가 가득 찬 보물상자', descJa: '金貨いっぱいの宝箱' },
+        { id: 'crystal',      type: 'habitat', price: 820,  icon: '💎', ko: '마력 수정', ja: '魔力水晶', descKo: '푸르게 빛나는 고대 수정', descJa: '青く輝く古代の水晶' },
+        { id: 'torch',        type: 'habitat', price: 450,  icon: '🕯️', ko: '미니 횃불', ja: '松明', descKo: '둥지 입구를 지키는 횃불', descJa: '巣の入口を照らす松明' },
+        { id: 'flower',       type: 'habitat', price: 320,  icon: '🪴', ko: '화분·꽃다발', ja: '植木鉢', descKo: '작은 생명이 피어난 화분', descJa: '小さな花が咲く植木鉢' },
+        { id: 'banner',       type: 'habitat', price: 600,  icon: '🚩', ko: '기사 깃발', ja: '騎士の旗', descKo: '명예로운 드래곤 기사단 깃발', descJa: '栄誉ある竜騎士団の旗' },
+        { id: 'magic_circle', type: 'habitat', price: 1100, icon: '✨', ko: '마법진', ja: '魔法陣', descKo: '바닥에 새겨진 발광 룬', descJa: '床に刻まれた発光ルーン' }
+      ];
+
+      var I18N = {
+        ko: {
+          brand: '드래곤 루틴',
+          date: '2026.12.24 (목)',
+          tabs: { quests: '퀘스트', timetable: '시간표', stats: '스탯', nest: '둥지' },
+          days: ['월', '화', '수', '목', '금', '토', '일'],
+          weekSun: ['일', '월', '화', '수', '목', '금', '토'],
+          periods: { daily: '일일', weekly: '주간', monthly: '월간' },
+          progLabels: { daily: '오늘의 퀘스트 진행률', weekly: '주간 퀘스트 진행률', monthly: '월간 퀘스트 진행률' },
+          monthlyTitle: '12월 성취 기록',
+          perfect: '완벽한 날',
+          streak: '연속 출석',
+          avg: '평균',
+          dayUnit: '일',
+          calOpen: '달력 보기 ›',
+          reset: '초기화',
+          doneCount: '완료',
+          emptyQuests: '아직 등록된 퀘스트가 없어요. 아래에서 첫 퀘스트를 추가해보세요!',
+          addQuestTitle: '+ 새 퀘스트 등록',
+          addQuestBadge: '완료 시 XP + 골드 + 보스 타격',
+          questPlaceholder: '예: 전공 과제, 영단어 30개 암기',
+          addQuestBtn: '퀘스트 추가하기',
+          ttHint: '30분 칸 탭 → 추가 / 일정 탭 → 수정·삭제',
+          addBlockBtn: '+ 일정 추가',
+          blockModalAdd: '시간표 일정 추가',
+          blockModalEdit: '시간표 일정 수정',
+          lblTitle: '일정 이름',
+          titlePlaceholder: '예: 회계학 수업, 알바, 헬스',
+          lblDay: '요일',
+          lblCat: '카테고리',
+          lblStart: '시작 시간',
+          lblEnd: '종료 시간',
+          btnSave: '저장하기',
+          btnUpdate: '수정 저장',
+          btnDelete: '삭제하기',
+          statHeroSub: '캐릭터 능력치 & 주간 활동 분석',
+          statTotalH: '주간 계획',
+          statRpgTitle: 'RPG 능력치 스탯',
+          statTimeTitle: '주간 시간표 비중 (0.5h 단위)',
+          statPeriodTitle: '주기별 퀘스트 완료율',
+          stages: ['드래곤 알', '깨진 알 & 아기 용', '해츨링', '어린 드래곤', '소년기 드래곤', '청소년기 드래곤', '수호 드래곤', '성체 드래곤', '고대 드래곤', '전설의 용왕'],
+          attrs: {
+            arcane: { badge: '아케인 속성', name: '블루 아케인 드래곤' },
+            fire: { badge: '파이어/스틸 속성', name: '파이어 스틸 드래곤' },
+            forest: { badge: '에메랄드 속성', name: '에메랄드 포레스트 드래곤' }
+          },
+          attrHint: '수업·공부↑ 아케인 · 운동↑ 파이어 · 생활·여가·알바↑ 에메랄드',
+          bossTitle: '12월 보스 레이드',
+          bossName: '12월 게으름 슬라임킹',
+          bossProgress: '진행 중',
+          bossCleared: '토벌 완료!',
+          bossReward: '토벌 시 +300G & 12월 클리어 배지!',
+          bossClearedDesc: '🏆 12월 게으름 슬라임킹 토벌 완료! (+300G 지급됨)',
+          shopTitle: '둥지 상점',
+          shopGold: '보유',
+          shopBgs: '배경 테마 (6종)',
+          shopProps: '도트 소품 (12종)',
+          btnBuy: '구매',
+          btnEquip: '장착',
+          btnUnequip: '해제',
+          btnEquipped: '장착 중',
+          logTitle: '최근 XP / 골드 기록',
+          emptyLog: '아직 획득 기록이 없어요. 퀘스트를 완료하면 여기에 쌓입니다!',
+          setTitle: '설정',
+          setLang: '언어 (Language)',
+          setDanger: '데이터 관리',
+          btnResetAll: '데이터 초기화',
+          rstTitle: '모든 데이터를 초기화할까요?',
+          rstDesc: '퀘스트, 시간표, 드래곤 성장, 상점 아이템, 성취 기록이 모두 처음 상태로 돌아갑니다.',
+          cancel: '취소',
+          confirm: '초기화',
+          calTitle: '2026년 12월 성취 기록',
+          calAvgL: '평균 달성률',
+          calPerfL: '완벽한 날',
+          calStrL: '연속 출석',
+          calFuture: '아직 다가오지 않은 날이에요!',
+          calNoData: '아직 기록이 없는 날이에요.',
+          calMsg100: '완벽한 하루! 보스에게 강력한 일격을 날렸어요 ✨',
+          calMsg80: '훌륭해요! 오늘도 정말 보람찼어요 💪',
+          calMsg50: '절반 이상 달성! 꾸준함이 강함을 만들어요 🌿',
+          calMsg1: '첫 걸음이 가장 중요해요! 계속 가보자 🔥',
+          toastNeedTitle: '제목을 입력해 주세요!',
+          toastBadTime: '종료 시간은 시작 시간보다 늦어야 해요!',
+          toastNoGold: '골드가 부족해요! 퀘스트로 모아보세요.',
+          toastBought: '구매 완료!',
+          toastResetDone: '초기 상태로 깔끔하게 되돌렸어요!',
+          toastLevelUp: '레벨 업!',
+          toastBossDown: '보스 토벌 완료! +300G 획득!',
+          maxLv: '최고 레벨',
+          moodSleep: 'Zzz... 아직 시작 안 했어? 같이 깨어나자!',
+          moodMid: '절반 이상 달성! 리듬이 정말 좋아!',
+          moodFull: '크앙!! 오늘 100% 완벽 클리어! 최고야!',
+          moodIdle: '오늘의 퀘스트를 깨서 마력을 모아줘!',
+          petLines: [
+            '크앙! 오늘도 멋진 하루 만들어보자!',
+            '날 쓰다듬어주니까 마력이 솟아나!',
+            '천천히 해도 괜찮아, 꾸준함이 최고야!',
+            '골드 모아서 새 둥지 배경 사볼래?',
+            '조금만 집중하면 금방 레벨업이야!',
+            '물 한 잔 마시고 잠깐 기지개 펴자!',
+            '너의 루틴이 나를 더 강하게 만들어!',
+            '푸른 마력 구슬이 반짝이고 있어…!',
+            '12월 슬라임킹, 우리 둘이면 거뜬해!',
+            '실패해도 괜찮아, 내일 다시 도전하면 돼!',
+            '오늘 하루도 정말 고생 많았어!',
+            '반짝반짝… 넌 분명 멋진 주인이야!',
+            '수업이랑 공부 집중하면 아케인 힘이 커져!',
+            '운동 열심히 하면 불꽃의 힘이 깨어나!',
+            '생활 루틴 챙기면 숲의 축복이 깃들어!',
+            '배고파… 대형 고기 하나만 있으면 좋겠다!',
+            '밤늦게까지 무리하지 말고 푹 쉬어!',
+            '작은 체크 하나가 큰 전설의 시작이야!',
+            '달력에 초록색이 채워지는 걸 보면 기분 좋아!',
+            '항상 네 편이야. 오늘도 파이팅!'
+          ]
+        },
+        ja: {
+          brand: 'ドラゴンルーティン',
+          date: '2026.12.24 (木)',
+          tabs: { quests: 'クエスト', timetable: '時間割', stats: 'ステータス', nest: '巣' },
+          days: ['月', '火', '水', '木', '金', '土', '日'],
+          weekSun: ['日', '月', '火', '水', '木', '金', '土'],
+          periods: { daily: '毎日', weekly: '毎週', monthly: '毎月' },
+          progLabels: { daily: '今日のクエスト進捗', weekly: '週間クエスト進捗', monthly: '月間クエスト進捗' },
+          monthlyTitle: '12月の達成記録',
+          perfect: '完璧な日',
+          streak: '連続達成',
+          avg: '平均',
+          dayUnit: '日',
+          calOpen: 'カレンダー ›',
+          reset: 'リセット',
+          doneCount: '完了',
+          emptyQuests: 'クエストがまだありません。下から最初のクエストを追加しましょう！',
+          addQuestTitle: '+ 新しいクエスト登録',
+          addQuestBadge: '完了でXP + ゴールド + ボス攻撃',
+          questPlaceholder: '例：講義の復習、英単語30個',
+          addQuestBtn: 'クエストを追加',
+          ttHint: '30分枠タップ→追加 / 予定タップ→編集・削除',
+          addBlockBtn: '+ 予定追加',
+          blockModalAdd: '時間割に予定を追加',
+          blockModalEdit: '時間割の予定を編集',
+          lblTitle: '予定タイトル',
+          titlePlaceholder: '例：会計学の授業、バイト、筋トレ',
+          lblDay: '曜日',
+          lblCat: 'カテゴリ',
+          lblStart: '開始時間',
+          lblEnd: '終了時間',
+          btnSave: '保存する',
+          btnUpdate: '変更を保存',
+          btnDelete: '削除する',
+          statHeroSub: '能力値＆週間活動データ',
+          statTotalH: '週間合計',
+          statRpgTitle: 'RPGステータス',
+          statTimeTitle: '週間時間割の割合 (0.5h単位)',
+          statPeriodTitle: '期間別クエスト完了率',
+          stages: ['ドラゴンの卵', 'ひび割れた卵と赤ちゃん竜', 'ハッチリング', '幼竜', '少年竜', '青年竜', '守護竜', '成体ドラゴン', '古代竜', '伝説の竜王'],
+          attrs: {
+            arcane: { badge: 'アーケイン属性', name: 'ブルーアーケイン竜' },
+            fire: { badge: 'ファイア/鋼属性', name: 'ファイアスチール竜' },
+            forest: { badge: 'エメラルド属性', name: 'エメラルドフォレスト竜' }
+          },
+          attrHint: '授業・勉強↑ アーケイン · 運動↑ ファイア · 生活・余暇・バイト↑ エメラルド',
+          bossTitle: '12月ボスレイド',
+          bossName: '12月の怠けスライムキング',
+          bossProgress: '討伐中',
+          bossCleared: '討伐完了！',
+          bossReward: '討伐で+300G＆12月バッジ獲得！',
+          bossClearedDesc: '🏆 12月の怠けスライムキング討伐完了！（+300G獲得済み）',
+          shopTitle: '巣のショップ',
+          shopGold: '所持',
+          shopBgs: '背景テーマ (6種)',
+          shopProps: 'ドット小物 (12種)',
+          btnBuy: '購入',
+          btnEquip: '装備',
+          btnUnequip: '外す',
+          btnEquipped: '装備中',
+          logTitle: '最近のXP / ゴールド履歴',
+          emptyLog: 'まだ履歴がありません。クエストを達成するとここに表示されます！',
+          setTitle: '設定',
+          setLang: '言語 (Language)',
+          setDanger: 'データ管理',
+          btnResetAll: 'データ初期化',
+          rstTitle: 'すべてのデータを初期化しますか？',
+          rstDesc: 'クエスト、時間割、ドラゴン成長、購入アイテム、記録がすべて初期状態に戻ります。',
+          cancel: 'キャンセル',
+          confirm: '初期化する',
+          calTitle: '2026年12月の達成記録',
+          calAvgL: '平均達成率',
+          calPerfL: '完璧な日',
+          calStrL: '連続達成',
+          calFuture: 'まだこれからの日です！',
+          calNoData: 'まだ記録がありません。',
+          calMsg100: '完璧な一日！ボスに強力な一撃を与えたよ ✨',
+          calMsg80: '素晴らしい！今日も充実していたね 💪',
+          calMsg50: '半分以上達成！継続が力になるよ 🌿',
+          calMsg1: '最初の一歩が一番大事！続けよう 🔥',
+          toastNeedTitle: 'タイトルを入力してください！',
+          toastBadTime: '終了時間は開始時間より後にしてください！',
+          toastNoGold: 'ゴールドが足りません！',
+          toastBought: '購入しました！',
+          toastResetDone: '初期状態にリセットしました！',
+          toastLevelUp: 'レベルアップ！',
+          toastBossDown: 'ボス討伐完了！+300G獲得！',
+          maxLv: '最大レベル',
+          moodSleep: 'Zzz… まだ始まってない？一緒に起きよう！',
+          moodMid: '半分以上達成！すごくいいペースだよ！',
+          moodFull: 'ガオーッ！今日100%完璧達成！最高だね！',
+          moodIdle: '今日のクエストをこなして魔力を集めよう！',
+          petLines: [
+            'ガオー！今日もいい一日にしようね！',
+            'なでてくれて嬉しい！魔力が湧いてきた！',
+            '少しずつでも大丈夫、継続がいちばん！',
+            'ゴールドを貯めて新しい背景を買おうよ！',
+            'もう少し集中したらレベルアップだよ！',
+            'お水を飲んで軽くストレッチしよう！',
+            '君のルーティンが僕をもっと強くするんだ！',
+            '青い魔力オーブがキラキラ輝いてるよ…！',
+            '12月のスライムキング、僕たちなら倒せる！',
+            'うまくいかなくても明日また挑戦すればOK！',
+            '今日も一日おつかれさま！',
+            'きらきら… 君は本当に素敵な相棒だね！',
+            '授業や勉強を頑張るとアーケインの力が育つよ！',
+            '運動すると炎の力が目覚めるんだ！',
+            '生活リズムを整えると森の祝福が宿るよ！',
+            'お腹すいたな… 巨大肉があったら最高かも！',
+            '夜ふかししすぎないで、しっかり休んでね！',
+            '小さなチェックひとつが伝説の始まりさ！',
+            'カレンダーが緑で埋まるのを見るのが好き！',
+            'いつでも君の味方だよ。今日もファイト！'
+          ]
+        }
+      };
+
+      // =====================================================================
+      // 클린 스타트 초기 상태 (샘플 데이터 없음!)
+      // =====================================================================
+      function defaultState() {
+        return {
+          lang: 'ko',
+          xp: 0,
+          gold: 0,
+          bossHp: BOSS_MAX_HP,
+          bossCleared: false,
+          catDone: { 'class': 0, 'study': 0, 'workout': 0, 'life': 0, 'leisure': 0, 'parttime': 0 },
+          ownedBgs: ['meadow'],
+          equippedBg: 'meadow',
+          ownedProps: [],
+          equippedProps: [],
+          quests: [],
+          blocks: [],
+          logs: [],
+          decHistory: {}
+        };
+      }
+
+      var state = readStore() || defaultState();
+      if (!state.lang) state.lang = 'ko';
+      var currentTab = 'quests';
+      var currentPeriod = 'daily';
+      var shopSubTab = 'bgs';
+      var selectedDay = TODAY;
+      var editingBlockId = null;
+      var lockedSpeech = null;
+      var speechTimer = null;
+      var toastTimer = null;
+      var bossHitAnim = false;
+
+      function T() { return I18N[state.lang] || I18N.ko; }
+      function save() { writeStore(state); }
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function getLevel(xp) {
+        var rem = xp;
+        for (var i = 0; i < LEVEL_STEPS.length; i++) {
+          if (rem < LEVEL_STEPS[i]) {
+            return { lv: i + 1, curr: rem, need: LEVEL_STEPS[i], isMax: false };
+          }
+          rem -= LEVEL_STEPS[i];
+        }
+        return { lv: 10, curr: rem, need: 0, isMax: true };
+      }
+
+      function getDragonAttr() {
+        var c = state.catDone || {};
+        var arcane = (c['study'] || 0) + (c['class'] || 0);
+        var fire = c['workout'] || 0;
+        var forest = (c['life'] || 0) + (c['leisure'] || 0) + (c['parttime'] || 0);
+
+        // 레퍼런스 이미지 기반: 다크 차콜/네이비 + 시안 블루/핑크-바이올렛 크리스탈 뿔/날개 + 골드 포인트 + 마나 오브
+        if (arcane >= fire && arcane >= forest) {
+          return {
+            key: 'arcane',
+            outline: '#111118', body: '#4a4354', shade: '#2f2938', belly: '#e9c46a',
+            wing: '#4f7cff', wing2: '#ec4899', horn: '#38bdf8', horn2: '#6366f1',
+            orb: '#38bdf8', orbLight: '#e0f2fe', eye: '#fde047', bg: '#eff6ff', fg: '#1e40af'
+          };
+        }
+        if (fire >= arcane && fire >= forest) {
+          return {
+            key: 'fire',
+            outline: '#111118', body: '#3b242a', shade: '#241418', belly: '#fdba74',
+            wing: '#f97316', wing2: '#ef4444', horn: '#fbbf24', horn2: '#f59e0b',
+            orb: '#f97316', orbLight: '#fef08a', eye: '#fde047', bg: '#fef2f2', fg: '#991b1b'
+          };
+        }
+        return {
+          key: 'forest',
+          outline: '#111118', body: '#27423e', shade: '#192b29', belly: '#fef08a',
+          wing: '#10b981', wing2: '#06b6d4', horn: '#34d399', horn2: '#fbbf24',
+          orb: '#34d399', orbLight: '#dcfce7', eye: '#fef08a', bg: '#ecfdf5', fg: '#065f46'
+        };
+      }
+
+      function getDailyPct() {
+        var list = state.quests.filter(function (q) { return q.period === 'daily'; });
+        if (!list.length) return 0;
+        var done = list.filter(function (q) { return q.done; }).length;
+        return Math.round((done / list.length) * 100);
+      }
+
+      function syncToday() {
+        var list = state.quests.filter(function (q) { return q.period === 'daily'; });
+        if (list.length > 0) state.decHistory[TODAY] = getDailyPct();
+        else delete state.decHistory[TODAY];
+      }
+
+      function getDecStats() {
+        var keys = Object.keys(state.decHistory).map(Number);
+        if (!keys.length) return { avg: 0, perfect: 0, streak: 0 };
+        var sum = 0, perfect = 0, streak = 0;
+        keys.forEach(function (d) {
+          var p = state.decHistory[d] || 0;
+          sum += p;
+          if (p === 100) perfect++;
+        });
+        for (var k = TODAY; k >= 1; k--) {
+          if ((state.decHistory[k] || 0) > 0) streak++;
+          else break;
+        }
+        return { avg: Math.round(sum / keys.length), perfect: perfect, streak: streak };
+      }
+
+      function fmtTime(val) {
+        var h = Math.floor(val);
+        var m = (val % 1 === 0.5) ? '30' : '00';
+        return String(h).padStart(2, '0') + ':' + m;
+      }
+
+      function showToast(msg) {
+        var w = document.getElementById('toast-wrap');
+        w.innerHTML = '<div class="toast">' + esc(msg) + '</div>';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { w.innerHTML = ''; }, 2200);
+      }
+
+      function floatText(text, x, y) {
+        var el = document.createElement('div');
+        el.className = 'float-badge';
+        el.textContent = text;
+        el.style.left = (x || window.innerWidth / 2) + 'px';
+        el.style.top = (y || window.innerHeight / 2) + 'px';
+        document.body.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1220);
+      }
+
+      // =====================================================================
+      // 고퀄리티 도트 SVG 렌더러 (드래곤 10단계 + 보스 + 배경 6종 + 소품 12종)
+      // =====================================================================
+      function px(x, y, w, h, c) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>';
+      }
+
+      function dragonSVG(lv, attr, size, props) {
+        var wearCrown = props && props.indexOf('crown') >= 0;
+        var wearGlasses = props && props.indexOf('glasses') >= 0;
+        var wearScarf = props && props.indexOf('scarf') >= 0;
+        var wearCape = props && props.indexOf('cape') >= 0;
+        var O = attr.outline, B = attr.body, S = attr.shade, G = attr.belly, W = attr.wing, W2 = attr.wing2, H = attr.horn, H2 = attr.horn2, E = attr.eye;
+
+        var s = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 28 28" shape-rendering="crispEdges">';
+
+        //Lv.1: 드래곤 알
+        if (lv === 1) {
+          s += px(10,5,8,2,O)+px(8,7,2,2,O)+px(18,7,2,2,O)+px(6,9,2,10,O)+px(20,9,2,10,O)+px(8,19,2,2,O)+px(18,19,2,2,O)+px(10,21,8,2,O);
+          s += px(10,7,8,14,B)+px(8,9,12,10,B);
+          s += px(10,8,4,3,S)+px(14,12,4,4,S);
+          s += px(11,10,2,2,H)+px(15,15,2,2,H)+px(9,13,2,2,G);
+          s += px(12,7,2,1,'#fff');
+          if (wearCrown) s += px(10,3,8,2,'#fbbf24')+px(10,1,2,2,'#fbbf24')+px(13,1,2,2,'#fbbf24')+px(16,1,2,2,'#fbbf24');
+          return s + '</svg>';
+        }
+
+        //Lv.2: 깨진 알 & 아기 용
+        if (lv === 2) {
+          // 아기 용 머리 peeking
+          s += px(9,6,10,2,O)+px(8,8,12,6,B)+px(10,6,2,2,H)+px(16,6,2,2,H)+px(13,7,2,3,G);
+          s += px(10,10,2,2,E)+px(16,10,2,2,E)+px(7,9,1,5,O)+px(20,9,1,5,O);
+          // 깨진 껍데기 아래
+          s += px(6,13,2,7,O)+px(20,13,2,7,O)+px(8,20,12,2,O);
+          s += px(8,14,12,6,'#f1f5f9')+px(8,13,3,2,'#cbd5e1')+px(12,14,3,2,'#e2e8f0')+px(16,13,4,2,'#cbd5e1');
+          s += px(10,16,3,2,H);
+          if (wearCrown) s += px(10,3,8,2,'#fbbf24')+px(10,1,2,2,'#fbbf24')+px(13,1,2,2,'#fbbf24')+px(16,1,2,2,'#fbbf24');
+          if (wearGlasses) s += '<rect x="9" y="9" width="4" height="4" fill="none" stroke="#111" stroke-width="1"/><rect x="15" y="9" width="4" height="4" fill="none" stroke="#111" stroke-width="1"/>';
+          return s + '</svg>';
+        }
+
+        // 떠다니는 마력 오브 (Lv.5+)
+        if (lv >= 5) {
+          s += px(2,14,5,5,attr.orb)+px(1,15,7,3,attr.orb)+px(3,13,3,7,attr.orb);
+          s += px(2,15,2,2,attr.orbLight)+px(4,16,1,1,'#fff');
+          if (lv >= 7) {
+            s += px(23,11,3,3,attr.orb)+px(24,10,1,5,attr.orbLight);
+          }
+        }
+
+        // 영웅 망토 (뒤쪽 레이어)
+        if (wearCape && lv >= 3) {
+          s += px(17,12,6,9,'#dc2626')+px(18,21,5,2,'#991b1b')+px(19,13,3,6,'#ef4444');
+        }
+
+        // 전설의 왕관 오라 / 룬 링 (Lv.9~10)
+        if (lv >= 9) {
+          s += px(10,1,8,1,'#fde047')+px(7,3,2,1,'#fbbf24')+px(19,3,2,1,'#fbbf24')+px(4,5,2,2,'#fde047')+px(22,5,2,2,'#fde047');
+        }
+
+        // 크리스탈 날개 (Lv.4+)
+        if (lv >= 4) {
+          var wSpan = lv >= 8 ? 10 : (lv >= 6 ? 8 : 5);
+          s += px(18,7,wSpan-2,2,O)+px(19,8,wSpan-3,6,W)+px(20,10,wSpan-4,3,W2)+px(19,9,2,2,H);
+          if (lv >= 8) {
+            s += px(1,5,6,2,O)+px(2,7,5,5,W)+px(3,8,3,3,W2);
+          }
+        }
+
+        // 크리스탈 뿔 (레퍼런스 시안-바이올렛 스타일)
+        var hTop = lv >= 6 ? 2 : 4;
+        s += px(10,hTop,2,5,H)+px(10,hTop,1,2,'#e0f2fe')+px(11,hTop+3,1,2,H2);
+        s += px(16,hTop,2,5,H)+px(16,hTop,1,2,'#e0f2fe')+px(17,hTop+3,1,2,H2);
+
+        // 본체 외곽선 + 셀 쉐이딩 (레퍼런스 기반 다크 차콜 + 골드 이마 무늬 & 복부)
+        s += px(8,6,11,2,O)+px(7,8,2,8,O)+px(19,8,1,7,O);
+        s += px(9,7,10,8,B)+px(8,9,11,6,B);
+        s += px(17,9,2,6,S); // 머리 그림자
+        // 이마 골드 번개 무늬
+        s += px(11,8,2,4,G)+px(12,11,1,2,'#fff');
+        // 눈
+        s += px(9,11,2,2,O)+px(10,11,1,1,E)+px(15,11,2,2,O)+px(15,11,1,1,E);
+
+        // 몸통
+        s += px(9,15,10,7,B)+px(8,16,2,6,O)+px(18,16,2,5,O)+px(17,16,2,5,S);
+        // 배/가슴 골드
+        s += px(11,15,5,5,G)+px(12,16,3,3,'#fde68a');
+        // 꼬리
+        s += px(19,18,4,3,B)+px(22,17,3,2,S)+px(24,15,2,2,H);
+        // 다리/발톱
+        s += px(9,21,3,3,S)+px(9,23,2,1,H)+px(15,21,3,3,S)+px(15,23,2,1,H);
+        s += px(8,24,12,1,O);
+
+        // 붉은 목도리
+        if (wearScarf) {
+          s += px(9,14,10,2,'#e11d48')+px(10,14,8,1,'#fb7185')+px(16,16,2,4,'#e11d48');
+        }
+        // 지식 안경
+        if (wearGlasses) {
+          s += '<rect x="8" y="10" width="4" height="4" fill="none" stroke="#111118" stroke-width="1"/>' +
+               '<rect x="14" y="10" width="4" height="4" fill="none" stroke="#111118" stroke-width="1"/>' +
+               px(12,11,2,1,'#111118');
+        }
+        // 황금 왕관
+        if (wearCrown) {
+          s += px(10,4,8,2,'#fbbf24')+px(10,2,2,2,'#fde047')+px(13,2,2,2,'#fde047')+px(16,2,2,2,'#fde047')+px(13,4,2,1,'#ef4444');
+        }
+
+        return s + '</svg>';
+      }
+
+      function bossSVG(defeated) {
+        if (defeated) {
+          return '<svg width="54" height="54" viewBox="0 0 20 20" shape-rendering="crispEdges">' +
+                 px(5,5,10,2,'#fbbf24')+px(4,7,12,8,'#d97706')+px(6,8,8,5,'#fde047')+px(8,9,4,3,'#fff') +
+                 '</svg>';
+        }
+        return '<svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+               // 왕관
+               px(8,2,8,3,'#fbbf24')+px(8,1,2,1,'#fde047')+px(11,1,2,1,'#fde047')+px(14,1,2,1,'#fde047')+px(11,3,2,1,'#ef4444') +
+               // 슬라임킹 외곽선 + 몸통
+               px(6,5,12,2,'#111118')+px(4,7,2,4,'#111118')+px(18,7,2,4,'#111118')+px(2,11,2,7,'#111118')+px(20,11,2,7,'#111118')+px(4,18,16,2,'#111118') +
+               px(6,7,12,11,'#7e22ce')+px(4,11,16,7,'#9333ea')+px(6,9,4,3,'#c084fc') +
+               // 균열과 빛나는 눈
+               px(7,12,3,2,'#fde047')+px(14,12,3,2,'#fde047')+px(8,12,1,1,'#ef4444')+px(15,12,1,1,'#ef4444') +
+               px(9,16,6,1,'#1e1b4b')+px(10,15,1,1,'#fff')+px(13,15,1,1,'#fff') +
+               '</svg>';
+      }
+
+      // 6종 고퀄리티 도트 배경 SVG
+      function bgSVG(id) {
+        if (id === 'cave') {
+          return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
+                 '<rect width="400" height="248" fill="#1e1318"/>' +
+                 '<polygon points="0,0 130,0 70,115 0,150" fill="#130b0e"/><polygon points="400,0 270,0 330,120 400,155" fill="#130b0e"/>' +
+                 '<rect x="175" y="0" width="50" height="190" fill="#7c2d12"/><rect x="188" y="0" width="24" height="190" fill="#ea580c"/><rect x="196" y="0" width="8" height="190" fill="#fbbf24"/>' +
+                 '<rect x="0" y="182" width="400" height="66" fill="#3a1c17"/><rect x="0" y="182" width="400" height="7" fill="#9a3412"/>' +
+                 '<rect x="40" y="150" width="14" height="32" fill="#dc2626"/><rect x="44" y="140" width="6" height="12" fill="#fbbf24"/>' +
+                 '<rect x="332" y="144" width="16" height="38" fill="#b91c1c"/><rect x="336" y="134" width="8" height="12" fill="#fb923c"/>' +
+                 '<circle cx="80" cy="80" r="3" fill="#fbbf24"/><circle cx="310" cy="95" r="2.5" fill="#fb923c"/>' +
+                 '</svg>';
+        }
+        if (id === 'sky') {
+          return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
+                 '<rect width="400" height="248" fill="#38bdf8"/><rect y="0" width="400" height="90" fill="#0284c7"/>' +
+                 '<rect x="32" y="36" width="76" height="16" fill="#fff"/><rect x="292" y="42" width="82" height="16" fill="#fff"/>' +
+                 '<rect x="135" y="96" width="130" height="92" fill="#f1f5f9"/><rect x="148" y="66" width="24" height="32" fill="#cbd5e1"/><rect x="228" y="66" width="24" height="32" fill="#cbd5e1"/>' +
+                 '<polygon points="145,66 160,38 175,66" fill="#4f46e5"/><polygon points="225,66 240,38 255,66" fill="#4f46e5"/>' +
+                 '<rect x="192" y="128" width="16" height="44" fill="#fbbf24"/>' +
+                 '<rect x="0" y="184" width="400" height="64" fill="#ffffff"/><rect x="0" y="180" width="400" height="8" fill="#e0f2fe"/>' +
+                 '</svg>';
+        }
+        if (id === 'snow') {
+          return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
+                 '<rect width="400" height="248" fill="#1e293b"/>' +
+                 '<path d="M0,60 Q100,20 200,55 T400,45 L400,82 Q300,90 200,72 T0,85 Z" fill="#2dd4bf" opacity="0.28"/>' +
+                 '<polygon points="0,190 110,58 220,190" fill="#475569"/><polygon points="110,58 76,98 144,98" fill="#f8fafc"/>' +
+                 '<polygon points="170,190 305,46 400,190" fill="#64748b"/><polygon points="305,46 270,88 340,88" fill="#f8fafc"/>' +
+                 '<rect x="0" y="184" width="400" height="64" fill="#f1f5f9"/><rect x="0" y="184" width="400" height="6" fill="#bae6fd"/>' +
+                 '<rect x="38" y="148" width="18" height="36" fill="#0f766e"/><rect x="42" y="140" width="10" height="10" fill="#fff"/>' +
+                 '<circle cx="70" cy="40" r="2.5" fill="#fff"/><circle cx="190" cy="30" r="2" fill="#fff"/><circle cx="345" cy="60" r="3" fill="#fff"/>' +
+                 '</svg>';
+        }
+        if (id === 'atlantis') {
+          return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
+                 '<rect width="400" height="248" fill="#0e7490"/><rect y="0" width="400" height="80" fill="#0891b2"/>' +
+                 '<polygon points="60,0 110,0 170,190 90,190" fill="#67e8f9" opacity="0.18"/>' +
+                 '<polygon points="240,0 290,0 330,190 250,190" fill="#67e8f9" opacity="0.15"/>' +
+                 '<rect x="50" y="110" width="22" height="80" fill="#e2e8f0"/><rect x="44" y="102" width="34" height="10" fill="#cbd5e1"/>' +
+                 '<rect x="328" y="100" width="22" height="90" fill="#e2e8f0"/><rect x="322" y="92" width="34" height="10" fill="#cbd5e1"/>' +
+                 '<rect x="0" y="184" width="400" height="64" fill="#155e75"/><rect x="0" y="184" width="400" height="6" fill="#22d3ee"/>' +
+                 '<circle cx="95" cy="140" r="5" fill="#a5f3fc" opacity="0.7"/><circle cx="290" cy="120" r="4" fill="#a5f3fc" opacity="0.7"/>' +
+                 '<rect x="120" y="164" width="12" height="20" fill="#f43f5e"/><rect x="268" y="160" width="12" height="24" fill="#f472b6"/>' +
+                 '</svg>';
+        }
+        if (id === 'pyramid') {
+          return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
+                 '<rect width="400" height="248" fill="#f59e0b"/><rect y="0" width="400" height="88" fill="#ea580c"/>' +
+                 '<circle cx="315" cy="64" r="24" fill="#fef08a"/>' +
+                 '<polygon points="40,188 155,72 270,188" fill="#b45309"/><polygon points="155,72 155,188 270,188" fill="#d97706"/>' +
+                 '<polygon points="210,188 300,104 390,188" fill="#92400e"/><polygon points="300,104 300,188 390,188" fill="#b45309"/>' +
+                 '<rect x="0" y="184" width="400" height="64" fill="#fde68a"/><rect x="0" y="184" width="400" height="6" fill="#f59e0b"/>' +
+                 '<rect x="34" y="138" width="8" height="46" fill="#78350f"/><rect x="22" y="128" width="32" height="12" fill="#15803d"/>' +
+                 '</svg>';
+        }
+        // 초원 (기본)
+        return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
+               '<rect width="400" height="248" fill="#7dd3fc"/><rect x="0" y="0" width="400" height="72" fill="#38bdf8"/>' +
+               '<rect x="30" y="34" width="70" height="16" fill="#fff"/><rect x="285" y="46" width="78" height="16" fill="#fff"/>' +
+               '<polygon points="0,182 95,120 200,182" fill="#86efac"/><polygon points="180,182 300,112 400,182" fill="#4ade80"/>' +
+               '<rect x="0" y="182" width="400" height="66" fill="#22c55e"/><rect x="0" y="182" width="400" height="7" fill="#16a34a"/>' +
+               '<rect x="36" y="166" width="8" height="16" fill="#78350f"/><rect x="52" y="166" width="8" height="16" fill="#78350f"/><rect x="32" y="170" width="32" height="4" fill="#92400e"/>' +
+               '<rect x="320" y="174" width="6" height="6" fill="#fde047"/><rect x="340" y="176" width="6" height="6" fill="#f472b6"/>' +
+               '</svg>';
+      }
+
+      // 서식지 소품 8종 SVG 렌더링
+      function renderHabitatProps() {
+        var ep = state.equippedProps || [];
+        var h = '';
+        if (ep.indexOf('magic_circle') >= 0) {
+          h += '<div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);opacity:0.9;">' +
+               '<svg width="170" height="32" viewBox="0 0 170 32"><ellipse cx="85" cy="16" rx="78" ry="12" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 4"/></svg></div>';
+        }
+        if (ep.indexOf('meat') >= 0) {
+          h += '<div style="position:absolute;bottom:2px;left:18px;">' +
+               '<svg width="36" height="28" viewBox="0 0 18 14" shape-rendering="crispEdges">' + px(1,6,16,2,'#fff')+px(4,3,10,8,'#dc2626')+px(5,4,8,6,'#ef4444')+px(6,5,3,2,'#fca5a5') + '</svg></div>';
+        }
+        if (ep.indexOf('campfire') >= 0) {
+          h += '<div style="position:absolute;bottom:2px;right:20px;animation:flameFlicker 0.8s infinite;">' +
+               '<svg width="32" height="34" viewBox="0 0 16 17" shape-rendering="crispEdges">' + px(2,13,12,2,'#78350f')+px(4,12,8,2,'#92400e')+px(4,6,8,6,'#f97316')+px(6,3,4,6,'#fbbf24')+px(7,8,2,3,'#fef08a') + '</svg></div>';
+        }
+        if (ep.indexOf('chest') >= 0) {
+          h += '<div style="position:absolute;bottom:4px;left:58px;">' +
+               '<svg width="32" height="26" viewBox="0 0 16 13" shape-rendering="crispEdges">' + px(2,4,12,8,'#92400e')+px(2,3,12,2,'#fbbf24')+px(2,7,12,1,'#fbbf24')+px(7,6,2,3,'#fde047') + '</svg></div>';
+        }
+        if (ep.indexOf('crystal') >= 0) {
+          h += '<div style="position:absolute;bottom:14px;right:62px;">' +
+               '<svg width="24" height="34" viewBox="0 0 12 17" shape-rendering="crispEdges">' + px(4,1,4,4,'#7dd3fc')+px(2,5,8,9,'#0284c7')+px(3,6,4,6,'#38bdf8')+px(4,14,4,2,'#0369a1') + '</svg></div>';
+        }
+        if (ep.indexOf('torch') >= 0) {
+          h += '<div style="position:absolute;bottom:10px;left:6px;"><svg width="16" height="38" viewBox="0 0 8 19" shape-rendering="crispEdges">' + px(3,8,2,10,'#78350f')+px(2,3,4,5,'#f97316')+px(3,1,2,4,'#fde047') + '</svg></div>';
+        }
+        if (ep.indexOf('flower') >= 0) {
+          h += '<div style="position:absolute;bottom:2px;right:92px;"><svg width="22" height="28" viewBox="0 0 11 14" shape-rendering="crispEdges">' + px(2,9,7,4,'#b45309')+px(5,5,1,4,'#16a34a')+px(3,2,5,3,'#ec4899')+px(5,3,1,1,'#fde047') + '</svg></div>';
+        }
+        if (ep.indexOf('banner') >= 0) {
+          h += '<div style="position:absolute;bottom:6px;right:4px;"><svg width="24" height="48" viewBox="0 0 12 24" shape-rendering="crispEdges">' + px(2,1,2,23,'#475569')+px(4,2,7,9,'#4f46e5')+px(5,4,4,4,'#fbbf24') + '</svg></div>';
+        }
+        document.getElementById('habitat-props-layer').innerHTML = h;
+      }
+
+      // =====================================================================
+      // 공통 UI 번역 반영
+      // =====================================================================
+      function applyStaticI18n() {
+        var t = T();
+        document.documentElement.lang = state.lang;
+        document.getElementById('header-date').textContent = t.date + ' • ' + t.brand;
+        document.getElementById('header-title').textContent = t.tabs[currentTab];
+        document.getElementById('nav-quests').textContent = t.tabs.quests;
+        document.getElementById('nav-timetable').textContent = t.tabs.timetable;
+        document.getElementById('nav-stats').textContent = t.tabs.stats;
+        document.getElementById('nav-nest').textContent = t.tabs.nest;
+
+        document.getElementById('monthly-card-title').textContent = t.monthlyTitle;
+        document.getElementById('cal-open-label').textContent = t.calOpen;
+        document.getElementById('btn-reset-period').textContent = t.reset;
+        document.getElementById('add-quest-title').textContent = t.addQuestTitle;
+        document.getElementById('add-quest-badge').textContent = t.addQuestBadge;
+        document.getElementById('q-input-title').placeholder = t.questPlaceholder;
+        document.getElementById('btn-add-quest').textContent = t.addQuestBtn;
+
+        document.querySelectorAll('.seg-btn[data-period]').forEach(function (b) {
+          b.textContent = t.periods[b.getAttribute('data-period')];
+        });
+
+        // 퀘스트/시간표 카테고리 옵션
+        var catOpts = '';
+        Object.keys(CATS).forEach(function (k) {
+          catOpts += '<option value="' + k + '">' + (state.lang === 'ja' ? CATS[k].ja : CATS[k].ko) + '</option>';
+        });
+        document.getElementById('q-input-cat').innerHTML = catOpts;
+        document.getElementById('b-cat').innerHTML = catOpts;
+
+        var perOpts = '';
+        ['daily', 'weekly', 'monthly'].forEach(function (p) {
+          perOpts += '<option value="' + p + '">' + t.periods[p] + '</option>';
+        });
+        document.getElementById('q-input-period').innerHTML = perOpts;
+
+        var dayOpts = '';
+        t.days.forEach(function (d, idx) {
+          dayOpts += '<option value="' + idx + '">' + d + '</option>';
+        });
+        document.getElementById('b-day').innerHTML = dayOpts;
+
+        document.getElementById('tt-hint').textContent = t.ttHint;
+        document.getElementById('btn-add-block').textContent = t.addBlockBtn;
+        document.getElementById('b-lbl-title').textContent = t.lblTitle;
+        document.getElementById('b-title').placeholder = t.titlePlaceholder;
+        document.getElementById('b-lbl-day').textContent = t.lblDay;
+        document.getElementById('b-lbl-cat').textContent = t.lblCat;
+        document.getElementById('b-lbl-start').textContent = t.lblStart;
+        document.getElementById('b-lbl-end').textContent = t.lblEnd;
+        document.getElementById('b-btn-del').textContent = t.btnDelete;
+
+        document.getElementById('stat-hero-sub').textContent = t.statHeroSub;
+        document.getElementById('stat-rpg-title').textContent = t.statRpgTitle;
+        document.getElementById('stat-time-title').textContent = t.statTimeTitle;
+        document.getElementById('stat-period-title').textContent = t.statPeriodTitle;
+
+        document.getElementById('nest-attr-hint').textContent = t.attrHint;
+        document.getElementById('boss-section-title').textContent = '⚔️ ' + t.bossTitle;
+        document.getElementById('boss-name').textContent = t.bossName;
+        document.getElementById('shop-title').textContent = '🛒 ' + t.shopTitle;
+        document.getElementById('shop-tab-bgs').textContent = t.shopBgs;
+        document.getElementById('shop-tab-props').textContent = t.shopProps;
+        document.getElementById('log-title').textContent = t.logTitle;
+
+        document.getElementById('set-title').textContent = '⚙️ ' + t.setTitle;
+        document.getElementById('set-lang-label').textContent = t.setLang;
+        document.getElementById('set-danger-label').textContent = t.setDanger;
+        document.getElementById('btn-open-reset').textContent = t.btnResetAll;
+        document.getElementById('lang-ko').classList.toggle('active', state.lang === 'ko');
+        document.getElementById('lang-ja').classList.toggle('active', state.lang === 'ja');
+
+        document.getElementById('rst-title').textContent = t.rstTitle;
+        document.getElementById('rst-desc').textContent = t.rstDesc;
+        document.getElementById('rst-cancel').textContent = t.cancel;
+        document.getElementById('rst-confirm').textContent = t.confirm;
+
+        document.getElementById('cal-modal-title').textContent = t.calTitle;
+        document.getElementById('cal-kpi-avg-l').textContent = t.calAvgL;
+        document.getElementById('cal-kpi-perf-l').textContent = t.calPerfL;
+        document.getElementById('cal-kpi-str-l').textContent = t.calStrL;
+        document.getElementById('cal-week-row').innerHTML = t.weekSun.map(function (w, i) {
+          var clr = i === 0 ? '#e11d48' : (i === 6 ? '#2563eb' : 'inherit');
+          return '<div style="color:' + clr + ';">' + w + '</div>';
+        }).join('');
+      }
+
+      window.openSettingsModal = function () { document.getElementById('settings-modal').classList.add('open'); };
+      window.setLanguage = function (lang) {
+        state.lang = lang;
+        save();
+        applyStaticI18n();
+        updateHeader();
+        if (currentTab === 'quests') renderQuests();
+        if (currentTab === 'timetable') renderTimetable();
+        if (currentTab === 'stats') renderStats();
+        if (currentTab === 'nest') renderNest();
+      };
+
+      function updateHeader() {
+        var info = getLevel(state.xp);
+        var attr = getDragonAttr();
+        var pct = info.isMax ? 100 : Math.round((info.curr / info.need) * 100);
+        document.getElementById('header-lv').textContent = 'Lv.' + info.lv;
+        document.getElementById('header-gold').textContent = state.gold + 'G';
+        document.getElementById('header-xp-fill').style.width = pct + '%';
+        document.getElementById('header-dragon-mini').innerHTML = dragonSVG(info.lv, attr, 24, state.equippedProps);
+      }
+
+      window.switchTab = function (tab) {
+        currentTab = tab;
+        document.getElementById('header-title').textContent = T().tabs[tab];
+        document.querySelectorAll('.tab-panel').forEach(function (el) { el.classList.toggle('active', el.id === 'tab-' + tab); });
+        document.querySelectorAll('.nav-btn').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-tab') === tab); });
+        if (tab === 'quests') renderQuests();
+        if (tab === 'timetable') renderTimetable();
+        if (tab === 'stats') renderStats();
+        if (tab === 'nest') renderNest();
+      };
+
+      // =====================================================================
+      // TAB 1: 퀘스트
+      // =====================================================================
+      window.setPeriod = function (p) {
+        currentPeriod = p;
+        document.getElementById('q-input-period').value = p;
+        renderQuests();
+      };
+
+      function renderQuests() {
+        var t = T();
+        syncToday();
+        var dec = getDecStats();
+        document.getElementById('sum-perfect').textContent = t.perfect + ' ' + dec.perfect + t.dayUnit;
+        document.getElementById('sum-streak').textContent = t.streak + ' ' + dec.streak + t.dayUnit;
+        document.getElementById('sum-avg').textContent = t.avg + ' ' + dec.avg + '%';
+
+        document.querySelectorAll('.seg-btn[data-period]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-period') === currentPeriod);
+        });
+
+        var list = state.quests.filter(function (q) { return q.period === currentPeriod; });
+        var done = list.filter(function (q) { return q.done; }).length;
+        var pct = list.length ? Math.round((done / list.length) * 100) : 0;
+
+        document.getElementById('prog-label').textContent = t.progLabels[currentPeriod];
+        document.getElementById('prog-pct').textContent = pct + '%';
+        document.getElementById('prog-cnt').textContent = done + ' / ' + list.length + ' ' + t.doneCount;
+
+        var el = document.getElementById('quest-list');
+        if (!list.length) {
+          el.innerHTML = '<div class="px-card-soft"><div style="font-size:24px;margin-bottom:6px;">🥚</div><div style="font-size:12px;font-weight:800;color:var(--ink-sub);line-height:1.4;">' + t.emptyQuests + '</div></div>';
+          return;
+        }
+        el.innerHTML = list.map(function (q) {
+          var m = CATS[q.category] || CATS['study'];
+          var catLabel = state.lang === 'ja' ? m.ja : m.ko;
+          var gold = q.period === 'monthly' ? 120 : (q.period === 'weekly' ? 45 : Math.max(10, Math.round(q.xp * 0.6)));
+          return '<div class="quest-item ' + (q.done ? 'done' : '') + '">' +
+            '<button type="button" class="quest-check" onclick="toggleQuest(\'' + q.id + '\', event)">' + (q.done ? '✓' : '') + '</button>' +
+            '<button type="button" class="quest-body" onclick="toggleQuest(\'' + q.id + '\', event)">' +
+              '<div class="quest-title">' + esc(q.title) + '</div>' +
+              '<div class="quest-meta">' +
+                '<span class="q-tag" style="background:' + m.soft + ';color:' + m.text + ';">' + catLabel + '</span>' +
+                '<span class="q-tag" style="background:#eef2ff;color:#3730a3;">+' + q.xp + ' XP</span>' +
+                '<span class="q-tag" style="background:#fef3c7;color:#92400e;">+' + gold + 'G</span>' +
+              '</div>' +
+            '</button>' +
+            '<button type="button" class="quest-del" onclick="deleteQuest(\'' + q.id + '\')">✕</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      window.toggleQuest = function (id, evt) {
+        var t = T();
+        var q = state.quests.filter(function (x) { return x.id === id; })[0];
+        if (!q) return;
+        q.done = !q.done;
+        if (q.done) {
+          var gold = q.period === 'monthly' ? 120 : (q.period === 'weekly' ? 45 : Math.max(10, Math.round(q.xp * 0.6)));
+          var beforeLv = getLevel(state.xp).lv;
+          state.xp += q.xp;
+          state.gold += gold;
+          state.catDone[q.category] = (state.catDone[q.category] || 0) + 1;
+
+          var msg = '+' + q.xp + 'XP +' + gold + 'G';
+          if (!state.bossCleared) {
+            state.bossHp = Math.max(0, state.bossHp - q.xp);
+            bossHitAnim = true;
+            setTimeout(function () { bossHitAnim = false; }, 400);
+            msg += ' · -' + q.xp + 'HP';
+            if (state.bossHp === 0) {
+              state.bossCleared = true;
+              state.gold += 300;
+              showToast('🎉 ' + t.toastBossDown);
+            }
+          }
+          var afterLv = getLevel(state.xp).lv;
+          if (afterLv > beforeLv) showToast('✨ ' + t.toastLevelUp + ' Lv.' + afterLv);
+
+          var now = new Date();
+          var hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+          state.logs.unshift({ text: q.title, meta: '+' + q.xp + 'XP · +' + gold + 'G', time: hm });
+          if (state.logs.length > 25) state.logs.pop();
+
+          var x = window.innerWidth / 2, y = window.innerHeight / 2;
+          if (evt && evt.currentTarget && evt.currentTarget.getBoundingClientRect) {
+            var r = evt.currentTarget.getBoundingClientRect();
+            x = r.left + r.width / 2; y = r.top;
+          }
+          floatText(msg, x, y);
+        }
+        syncToday(); save(); updateHeader(); renderQuests();
+      };
+
+      window.addQuest = function () {
+        var inp = document.getElementById('q-input-title');
+        var title = inp.value.trim();
+        if (!title) { showToast(T().toastNeedTitle); inp.focus(); return; }
+        state.quests.push({
+          id: 'q_' + Date.now(), title: title,
+          category: document.getElementById('q-input-cat').value,
+          xp: Number(document.getElementById('q-input-xp').value) || 25,
+          period: document.getElementById('q-input-period').value,
+          done: false
+        });
+        inp.value = '';
+        currentPeriod = document.getElementById('q-input-period').value;
+        syncToday(); save(); renderQuests();
+      };
+
+      window.deleteQuest = function (id) {
+        state.quests = state.quests.filter(function (q) { return q.id !== id; });
+        syncToday(); save(); renderQuests();
+      };
+
+      window.resetCurrentPeriod = function () {
+        state.quests.forEach(function (q) { if (q.period === currentPeriod) q.done = false; });
+        syncToday(); save(); renderQuests();
+      };
+
+      // =====================================================================
+      // 12월 성취도 히트맵
+      // =====================================================================
+      function heatStyle(p, future, hasData) {
+        if (future || !hasData) return { bg: '#f8fafc', fg: '#cbd5e1', cls: '' };
+        if (p === 100) return { bg: '#047857', fg: '#fff', cls: 'perfect' };
+        if (p >= 80) return { bg: '#16a34a', fg: '#fff', cls: '' };
+        if (p >= 50) return { bg: '#4ade80', fg: '#064e3b', cls: '' };
+        if (p >= 1) return { bg: '#bbf7d0', fg: '#065f46', cls: '' };
+        return { bg: '#e5e7eb', fg: '#6b7280', cls: '' };
+      }
+
+      window.openCalendarModal = function () {
+        syncToday(); selectedDay = TODAY; renderCalendar();
+        document.getElementById('calendar-modal').classList.add('open');
+      };
+      window.pickCalDay = function (d) { selectedDay = d; renderCalendar(); };
+
+      function renderCalendar() {
+        var t = T();
+        var st = getDecStats();
+        document.getElementById('cal-avg').textContent = st.avg + '%';
+        document.getElementById('cal-perfect').textContent = st.perfect + t.dayUnit;
+        document.getElementById('cal-streak').textContent = st.streak + t.dayUnit;
+
+        var firstWd = new Date(YEAR, MONTH, 1).getDay();
+        var html = '';
+        for (var i = 0; i < firstWd; i++) html += '<div></div>';
+        for (var d = 1; d <= 31; d++) {
+          var fut = d > TODAY;
+          var has = Object.prototype.hasOwnProperty.call(state.decHistory, d);
+          var p = has ? state.decHistory[d] : 0;
+          var hs = heatStyle(p, fut, has);
+          var cls = 'cal-day ' + hs.cls + (d === TODAY ? ' today' : '') + (d === selectedDay ? ' selected' : '');
+          html += '<button type="button" class="' + cls + '" onclick="pickCalDay(' + d + ')" style="background:' + hs.bg + ';color:' + hs.fg + ';">' + d + '</button>';
+        }
+        document.getElementById('cal-grid').innerHTML = html;
+
+        var hasSel = Object.prototype.hasOwnProperty.call(state.decHistory, selectedDay);
+        var box = document.getElementById('cal-detail');
+        if (selectedDay > TODAY) {
+          box.innerHTML = '<strong>12/' + selectedDay + '</strong><div style="font-size:11px;color:var(--ink-sub);margin-top:4px;">' + t.calFuture + '</div>';
+        } else if (!hasSel) {
+          box.innerHTML = '<strong>12/' + selectedDay + '</strong><div style="font-size:11px;color:var(--ink-sub);margin-top:4px;">' + t.calNoData + '</div>';
+        } else {
+          var pp = state.decHistory[selectedDay];
+          var hs2 = heatStyle(pp, false, true);
+          var m = pp === 100 ? t.calMsg100 : (pp >= 80 ? t.calMsg80 : (pp >= 50 ? t.calMsg50 : t.calMsg1));
+          box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>12/' + selectedDay + '</strong><span class="q-tag" style="background:' + hs2.bg + ';color:' + hs2.fg + ';">' + pp + '%</span></div><div style="font-size:11px;color:var(--ink-sub);margin-top:4px;font-weight:700;">' + m + '</div>';
+        }
+      }
+
+      // =====================================================================
+      // TAB 2: 시간표 (30분 단위 + 수업 카테고리 + 추가/수정/삭제)
+      // =====================================================================
+      function initTimeSelectors() {
+        var sHtml = '', eHtml = '';
+        for (var v = START_H; v < END_H; v += 0.5) {
+          sHtml += '<option value="' + v + '">' + fmtTime(v) + '</option>';
+        }
+        for (var ev = START_H + 0.5; ev <= END_H; ev += 0.5) {
+          eHtml += '<option value="' + ev + '">' + fmtTime(ev) + '</option>';
+        }
+        document.getElementById('b-start').innerHTML = sHtml;
+        document.getElementById('b-end').innerHTML = eHtml;
+      }
+
+      function renderTimetable() {
+        var t = T();
+        document.getElementById('tt-head-row').innerHTML = '<div></div>' + t.days.map(function (d, i) {
+          var c = i === 5 ? '#2563eb' : (i === 6 ? '#e11d48' : 'var(--ink-sub)');
+          return '<div style="color:' + c + ';">' + d + '</div>';
+        }).join('');
+
+        document.getElementById('tt-legend').innerHTML = Object.keys(CATS).map(function (k) {
+          var m = CATS[k];
+          return '<span class="px-badge" style="background:' + m.soft + ';color:' + m.text + ';border-color:' + m.color + ';">' + (state.lang === 'ja' ? m.ja : m.ko) + '</span>';
+        }).join('');
+
+        var slots = (END_H - START_H) * 2;
+        var html = '<div style="position:relative;height:' + (slots * ROW_H) + 'px;">';
+        for (var i = 0; i < slots; i++) {
+          var timeVal = START_H + i * 0.5;
+          var isHalf = (timeVal % 1 === 0.5);
+          var bColor = isHalf ? '#edf2f7' : '#cbd5e1';
+          html += '<div class="tt-row" style="position:absolute;left:0;right:0;top:' + (i * ROW_H) + 'px;height:' + ROW_H + 'px;border-bottom:1px ' + (isHalf ? 'solid ' : 'solid ') + bColor + ';">' +
+                  '<div class="tt-hour ' + (isHalf ? 'half' : '') + '">' + (isHalf ? '30' : fmtTime(timeVal)) + '</div>';
+          for (var d = 0; d < 7; d++) {
+            html += '<button type="button" class="tt-cell" onclick="openBlockModal(' + d + ',' + timeVal + ',null)"></button>';
+          }
+          html += '</div>';
+        }
+        state.blocks.forEach(function (b) {
+          var m = CATS[b.category] || CATS['class'];
+          var top = (b.start - START_H) * 2 * ROW_H + 1;
+          var dur = b.end - b.start;
+          var h = Math.max(dur * 2 * ROW_H - 2, 18);
+          var left = 'calc(42px + (100% - 42px) * ' + b.day + ' / 7 + 1.5px)';
+          var width = 'calc((100% - 42px) / 7 - 3px)';
+          html += '<button type="button" class="tt-block" onclick="openBlockModal(' + b.day + ',' + b.start + ',\'' + b.id + '\')" ' +
+                  'style="top:' + top + 'px;height:' + h + 'px;left:' + left + ';width:' + width + ';background:' + m.color + ';">' +
+                  '<span class="tt-block-title">' + esc(b.title) + '</span>' +
+                  (dur >= 1 ? '<span class="tt-block-time">' + fmtTime(b.start) + '-' + fmtTime(b.end) + '</span>' : '') +
+                  '</button>';
+        });
+        html += '</div>';
+        document.getElementById('tt-body').innerHTML = html;
+      }
+
+      window.openBlockModal = function (day, startVal, blockId) {
+        var t = T();
+        editingBlockId = blockId || null;
+        if (editingBlockId) {
+          var b = state.blocks.filter(function (x) { return x.id === editingBlockId; })[0];
+          if (!b) return;
+          document.getElementById('b-modal-title').textContent = t.blockModalEdit;
+          document.getElementById('b-title').value = b.title;
+          document.getElementById('b-day').value = String(b.day);
+          document.getElementById('b-cat').value = b.category;
+          document.getElementById('b-start').value = String(b.start);
+          document.getElementById('b-end').value = String(b.end);
+          document.getElementById('b-btn-save').textContent = t.btnUpdate;
+          document.getElementById('b-btn-del').style.display = 'inline-flex';
+        } else {
+          document.getElementById('b-modal-title').textContent = t.blockModalAdd;
+          document.getElementById('b-title').value = '';
+          document.getElementById('b-day').value = String(day);
+          document.getElementById('b-cat').value = 'class';
+          document.getElementById('b-start').value = String(startVal);
+          document.getElementById('b-end').value = String(Math.min(END_H, startVal + 1.5));
+          document.getElementById('b-btn-save').textContent = t.btnSave;
+          document.getElementById('b-btn-del').style.display = 'none';
+        }
+        document.getElementById('block-modal').classList.add('open');
+      };
+
+      window.saveBlock = function () {
+        var t = T();
+        var title = document.getElementById('b-title').value.trim();
+        if (!title) { showToast(t.toastNeedTitle); return; }
+        var day = Number(document.getElementById('b-day').value);
+        var cat = document.getElementById('b-cat').value;
+        var start = Number(document.getElementById('b-start').value);
+        var end = Number(document.getElementById('b-end').value);
+        if (end <= start) { showToast(t.toastBadTime); return; }
+
+        if (editingBlockId) {
+          var b = state.blocks.filter(function (x) { return x.id === editingBlockId; })[0];
+          if (b) { b.title = title; b.day = day; b.category = cat; b.start = start; b.end = end; }
+        } else {
+          state.blocks.push({ id: 'b_' + Date.now(), title: title, day: day, category: cat, start: start, end: end });
+        }
+        editingBlockId = null;
+        save(); closeModal('block-modal'); renderTimetable();
+      };
+
+      window.deleteEditingBlock = function () {
+        if (!editingBlockId) return;
+        state.blocks = state.blocks.filter(function (x) { return x.id !== editingBlockId; });
+        editingBlockId = null;
+        save(); closeModal('block-modal'); renderTimetable();
+      };
+
+      // =====================================================================
+      // TAB 3: 스탯 (0.5h 단위 + 수업 반영)
+      // =====================================================================
+      function renderStats() {
+        var t = T();
+        var info = getLevel(state.xp);
+        var attr = getDragonAttr();
+        document.getElementById('stat-hero-lv').textContent = info.lv;
+        document.getElementById('stat-hero-attr').textContent = '• ' + t.attrs[attr.key].badge;
+
+        var hours = {};
+        Object.keys(CATS).forEach(function (k) { hours[k] = 0; });
+        var totalH = 0;
+        state.blocks.forEach(function (b) {
+          var dur = b.end - b.start;
+          hours[b.category] = (hours[b.category] || 0) + dur;
+          totalH += dur;
+        });
+        document.getElementById('stat-total-h-wrap').textContent = t.statTotalH + ' ' + totalH + 'h';
+
+        var statGroups = [
+          { label: state.lang === 'ja' ? '知力 (授業・勉強)' : '지력 (수업·공부)', color: '#4f46e5', val: ((state.catDone['class']||0)+(state.catDone['study']||0))*15 + (hours['class']+hours['study'])*5 },
+          { label: state.lang === 'ja' ? '筋力 (運動)' : '근력 (운동)', color: '#ef4444', val: (state.catDone['workout']||0)*15 + hours['workout']*5 },
+          { label: state.lang === 'ja' ? '生活力 (生活・バイト)' : '생활력 (생활·알바)', color: '#10b981', val: ((state.catDone['life']||0)+(state.catDone['parttime']||0))*15 + (hours['life']+hours['parttime'])*5 },
+          { label: state.lang === 'ja' ? '余裕 (余暇)' : '여유 (여가)', color: '#8b5cf6', val: (state.catDone['leisure']||0)*15 + hours['leisure']*5 }
+        ];
+        document.getElementById('rpg-stats-bars').innerHTML = statGroups.map(function (g) {
+          var slv = Math.floor(g.val / 50) + 1;
+          var pct = Math.min(100, Math.round((g.val % 50) / 50 * 100));
+          return '<div class="stat-row"><div class="stat-head"><span>' + g.label + '</span><span style="color:' + g.color + ';">Lv.' + slv + ' (' + Math.round(g.val) + 'pt)</span></div><div class="px-bar-track"><div class="px-bar-fill" style="width:' + pct + '%;background:' + g.color + ';"></div></div></div>';
+        }).join('');
+
+        var r = 64, circ = 2 * Math.PI * r, off = 0;
+        var svg = '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="#e2e8f0" stroke-width="24"></circle>';
+        Object.keys(CATS).forEach(function (k) {
+          var val = hours[k] || 0;
+          if (!val || !totalH) return;
+          var dash = (val / totalH) * circ;
+          svg += '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="' + CATS[k].color + '" stroke-width="24" stroke-dasharray="' + dash + ' ' + circ + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 90 90)"></circle>';
+          off += dash;
+        });
+        svg += '<text x="90" y="95" text-anchor="middle" fill="#1e2430" font-size="22" font-weight="900">' + totalH + 'h</text>';
+        document.getElementById('stats-donut').innerHTML = svg;
+
+        document.getElementById('stats-time-bars').innerHTML = Object.keys(CATS).map(function (k) {
+          var val = hours[k] || 0;
+          var pct = totalH ? Math.round((val / totalH) * 100) : 0;
+          return '<div class="stat-row"><div class="stat-head"><span>' + (state.lang === 'ja' ? CATS[k].ja : CATS[k].ko) + '</span><span style="color:var(--ink-sub);">' + val + 'h (' + pct + '%)</span></div><div class="px-bar-track"><div class="px-bar-fill" style="width:' + pct + '%;background:' + CATS[k].color + ';"></div></div></div>';
+        }).join('');
+
+        document.getElementById('stats-period-bars').innerHTML = ['daily', 'weekly', 'monthly'].map(function (pk) {
+          var arr = state.quests.filter(function (q) { return q.period === pk; });
+          var done = arr.filter(function (q) { return q.done; }).length;
+          var pct = arr.length ? Math.round((done / arr.length) * 100) : 0;
+          return '<div class="stat-row"><div class="stat-head"><span>' + t.periods[pk] + '</span><span style="color:#4f46e5;">' + done + '/' + arr.length + ' (' + pct + '%)</span></div><div class="px-bar-track"><div class="px-bar-fill" style="width:' + pct + '%;background:#4f46e5;"></div></div></div>';
+        }).join('');
+      }
+
+      // =====================================================================
+      // TAB 4: 둥지 (드래곤 10단계 + 보스 + 상점 6배경/12소품)
+      // =====================================================================
+      window.setShopTab = function (st) { shopSubTab = st; renderNest(); };
+
+      function renderNest() {
+        var t = T();
+        var info = getLevel(state.xp);
+        var attr = getDragonAttr();
+        var pct = getDailyPct();
+
+        document.getElementById('habitat-bg-layer').innerHTML = bgSVG(state.equippedBg);
+        document.getElementById('nest-stage-badge').textContent = 'Lv.' + info.lv + ' ' + t.stages[info.lv - 1];
+        var ab = document.getElementById('nest-attr-badge');
+        ab.textContent = t.attrs[attr.key].badge;
+        ab.style.background = attr.bg; ab.style.color = attr.fg; ab.style.borderColor = attr.fg;
+
+        document.getElementById('nest-dragon-name').textContent = t.attrs[attr.key].name;
+        document.getElementById('nest-xp-text').textContent = info.isMax ? t.maxLv : (info.curr + ' / ' + info.need + ' XP');
+        document.getElementById('nest-xp-fill').style.width = (info.isMax ? 100 : Math.round((info.curr / info.need) * 100)) + '%';
+
+        // 말풍선 (터치 대사 5초 유지 락!)
+        var condLine = pct === 0 ? t.moodSleep : (pct === 100 ? t.moodFull : (pct >= 50 ? t.moodMid : t.moodIdle));
+        document.getElementById('dragon-speech').textContent = lockedSpeech || condLine;
+
+        var animCls = pct === 0 ? 'anim-sleep' : (pct === 100 ? 'anim-ecstatic' : 'anim-active');
+        var zzz = pct === 0 ? '<span class="zzz-text">Zzz</span>' : '';
+        document.getElementById('dragon-sprite-wrap').innerHTML =
+          '<div class="' + animCls + '" style="position:relative;">' + zzz + dragonSVG(info.lv, attr, 128, state.equippedProps) + '</div>';
+        renderHabitatProps();
+
+        // 보스 레이드
+        document.getElementById('boss-sprite-box').innerHTML = '<div class="' + (bossHitAnim ? 'anim-hit' : '') + '">' + bossSVG(state.bossCleared) + '</div>';
+        document.getElementById('boss-hp-text').textContent = state.bossHp + ' / ' + BOSS_MAX_HP + ' HP';
+        document.getElementById('boss-hp-fill').style.width = Math.round((state.bossHp / BOSS_MAX_HP) * 100) + '%';
+        var bb = document.getElementById('boss-status-badge');
+        if (state.bossCleared) {
+          bb.textContent = t.bossCleared; bb.style.background = '#dcfce7'; bb.style.color = '#065f46'; bb.style.borderColor = '#16a34a';
+          document.getElementById('boss-reward-text').textContent = t.bossClearedDesc;
+        } else {
+          bb.textContent = t.bossProgress; bb.style.background = '#fee2e2'; bb.style.color = '#991b1b'; bb.style.borderColor = '#ef4444';
+          document.getElementById('boss-reward-text').textContent = t.bossReward;
+        }
+
+        // 상점
+        document.getElementById('shop-gold-badge').textContent = t.shopGold + ' ' + state.gold + 'G';
+        document.getElementById('shop-tab-bgs').classList.toggle('active', shopSubTab === 'bgs');
+        document.getElementById('shop-tab-props').classList.toggle('active', shopSubTab === 'props');
+
+        var gridHtml = '';
+        if (shopSubTab === 'bgs') {
+          SHOP_BGS.forEach(function (item) {
+            var owned = state.ownedBgs.indexOf(item.id) >= 0;
+            var eq = state.equippedBg === item.id;
+            gridHtml += '<div class="shop-item ' + (eq ? 'equipped' : '') + '">' +
+              '<div class="shop-item-top"><span>' + item.icon + ' ' + (state.lang === 'ja' ? item.ja : item.ko) + '</span>' + (owned ? '' : '<span style="color:#b45309;font-size:10px;">' + item.price + 'G</span>') + '</div>' +
+              '<div class="shop-item-desc">' + (state.lang === 'ja' ? item.descJa : item.descKo) + '</div>' +
+              '<button type="button" class="shop-btn ' + (owned ? (eq ? 'equip' : '') : 'buy') + '" onclick="shopBg(\'' + item.id + '\')">' + (owned ? (eq ? t.btnEquipped : t.btnEquip) : t.btnBuy) + '</button>' +
+            '</div>';
+          });
+        } else {
+          SHOP_PROPS.forEach(function (item) {
+            var owned = state.ownedProps.indexOf(item.id) >= 0;
+            var eq = state.equippedProps.indexOf(item.id) >= 0;
+            gridHtml += '<div class="shop-item ' + (eq ? 'equipped' : '') + '">' +
+              '<div class="shop-item-top"><span>' + item.icon + ' ' + (state.lang === 'ja' ? item.ja : item.ko) + '</span>' + (owned ? '' : '<span style="color:#b45309;font-size:10px;">' + item.price + 'G</span>') + '</div>' +
+              '<div class="shop-item-desc">' + (state.lang === 'ja' ? item.descJa : item.descKo) + '</div>' +
+              '<button type="button" class="shop-btn ' + (owned ? (eq ? 'equip' : '') : 'buy') + '" onclick="shopProp(\'' + item.id + '\')">' + (owned ? (eq ? t.btnUnequip : t.btnEquip) : t.btnBuy) + '</button>' +
+            '</div>';
+          });
+        }
+        document.getElementById('shop-grid').innerHTML = gridHtml;
+
+        // 로그
+        var logEl = document.getElementById('xp-log');
+        if (!state.logs.length) {
+          logEl.innerHTML = '<div style="text-align:center;font-size:11px;font-weight:700;color:var(--ink-muted);padding:12px 4px;">' + t.emptyLog + '</div>';
+        } else {
+          logEl.innerHTML = state.logs.map(function (l) {
+            return '<div class="log-row"><div style="min-width:0;"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(l.text) + '</div><div style="font-size:9.5px;color:var(--ink-muted);">' + l.time + '</div></div><span style="font-weight:900;color:#4f46e5;white-space:nowrap;">' + l.meta + '</span></div>';
+          }).join('');
+        }
+      }
+
+      // 터치 대사 5.0초 고정 락
+      window.petDragon = function (evt) {
+        var lines = T().petLines;
+        var pick = lines[Math.floor(Math.random() * lines.length)];
+        lockedSpeech = pick;
+        document.getElementById('dragon-speech').textContent = pick;
+
+        var x = window.innerWidth / 2, y = 230;
+        if (evt && evt.clientX) { x = evt.clientX; y = evt.clientY; }
+        floatText('♥ ✨', x, y);
+
+        if (speechTimer) clearTimeout(speechTimer);
+        speechTimer = setTimeout(function () {
+          lockedSpeech = null;
+          if (currentTab === 'nest') renderNest();
+        }, 5000);
+      };
+
+      window.shopBg = function (id) {
+        var t = T();
+        var item = SHOP_BGS.filter(function (x) { return x.id === id; })[0];
+        if (!item) return;
+        if (state.ownedBgs.indexOf(id) < 0) {
+          if (state.gold < item.price) { showToast(t.toastNoGold); return; }
+          state.gold -= item.price;
+          state.ownedBgs.push(id);
+          showToast(t.toastBought);
+        }
+        state.equippedBg = id;
+        save(); updateHeader(); renderNest();
+      };
+
+      window.shopProp = function (id) {
+        var t = T();
+        var item = SHOP_PROPS.filter(function (x) { return x.id === id; })[0];
+        if (!item) return;
+        if (state.ownedProps.indexOf(id) < 0) {
+          if (state.gold < item.price) { showToast(t.toastNoGold); return; }
+          state.gold -= item.price;
+          state.ownedProps.push(id);
+          state.equippedProps.push(id);
+          showToast(t.toastBought);
+        } else {
+          var idx = state.equippedProps.indexOf(id);
+          if (idx >= 0) state.equippedProps.splice(idx, 1);
+          else state.equippedProps.push(id);
+        }
+        save(); updateHeader(); renderNest();
+      };
+
+      window.closeModal = function (id) { document.getElementById(id).classList.remove('open'); };
+      window.backdropClose = function (e, id) { if (e.target && e.target.id === id) closeModal(id); };
+      window.openResetModal = function () { closeModal('settings-modal'); document.getElementById('reset-modal').classList.add('open'); };
+      window.confirmFullReset = function () {
+        var langKeep = state.lang;
+        state = defaultState();
+        state.lang = langKeep;
+        save();
+        closeModal('reset-modal');
+        applyStaticI18n();
+        updateHeader();
+        switchTab(currentTab);
+        showToast(T().toastResetDone);
+      };
+
+      document.getElementById('q-input-title').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') addQuest();
+      });
+
+      initTimeSelectors();
+      applyStaticI18n();
+      updateHeader();
+      renderQuests();
+    })();
+  </script>
+</body>
+</html>
