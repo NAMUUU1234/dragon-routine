@@ -730,9 +730,14 @@
       // 10단계 드래곤 레벨 곡선 (총 12,410 XP -> 하루 약 120 XP 기준 3개월+)
       // =====================================================================
       var LEVEL_STEPS = [80, 180, 350, 600, 950, 1450, 2100, 2900, 3800];
-      var YEAR = 2026;
-      var MONTH = 11; // 12월
-      var TODAY = 24;
+     var NOW = new Date();
+var YEAR = NOW.getFullYear();
+var MONTH = NOW.getMonth(); // 0=1월, 11=12월
+var TODAY = NOW.getDate();
+var _pad = function(n){ return String(n).padStart(2, '0'); };
+var _DATE_BASE = YEAR + '.' + _pad(MONTH + 1) + '.' + _pad(TODAY);
+var _WD_KO = ['일', '월', '화', '수', '목', '금', '토'][NOW.getDay()];
+var _WD_JA = ['日', '月', '火', '水', '木', '金', '土'][NOW.getDay()];
       var START_H = 7;
       var END_H = 24;
       var ROW_H = 22; // 30분 슬롯 1칸 높이 (34행 = 748px)
@@ -777,13 +782,13 @@
       var I18N = {
         ko: {
           brand: '드래곤 루틴',
-          date: '2026.12.24 (목)',
+          date: _DATE_BASE + ' (' + _WD_KO + ')',
           tabs: { quests: '퀘스트', timetable: '시간표', stats: '스탯', nest: '둥지' },
           days: ['월', '화', '수', '목', '금', '토', '일'],
           weekSun: ['일', '월', '화', '수', '목', '금', '토'],
           periods: { daily: '일일', weekly: '주간', monthly: '월간' },
           progLabels: { daily: '오늘의 퀘스트 진행률', weekly: '주간 퀘스트 진행률', monthly: '월간 퀘스트 진행률' },
-          monthlyTitle: '12월 성취 기록',
+          monthlyTitle: (MONTH + 1) + '월 성취 기록',
           perfect: '완벽한 날',
           streak: '연속 출석',
           avg: '평균',
@@ -845,7 +850,7 @@
           rstDesc: '퀘스트, 시간표, 드래곤 성장, 상점 아이템, 성취 기록이 모두 처음 상태로 돌아갑니다.',
           cancel: '취소',
           confirm: '초기화',
-          calTitle: '2026년 12월 성취 기록',
+          calTitle: YEAR + '년 ' + (MONTH + 1) + '월 성취 기록',
           calAvgL: '평균 달성률',
           calPerfL: '완벽한 날',
           calStrL: '연속 출석',
@@ -892,13 +897,13 @@
         },
         ja: {
           brand: 'ドラゴンルーティン',
-          date: '2026.12.24 (木)',
+          date: _DATE_BASE + ' (' + _WD_JA + ')',
           tabs: { quests: 'クエスト', timetable: '時間割', stats: 'ステータス', nest: '巣' },
           days: ['月', '火', '水', '木', '金', '土', '日'],
           weekSun: ['日', '月', '火', '水', '木', '金', '土'],
           periods: { daily: '毎日', weekly: '毎週', monthly: '毎月' },
           progLabels: { daily: '今日のクエスト進捗', weekly: '週間クエスト進捗', monthly: '月間クエスト進捗' },
-          monthlyTitle: '12月の達成記録',
+          monthlyTitle: (MONTH + 1) + '月の達成記録',
           perfect: '完璧な日',
           streak: '連続達成',
           avg: '平均',
@@ -960,7 +965,7 @@
           rstDesc: 'クエスト、時間割、ドラゴン成長、購入アイテム、記録がすべて初期状態に戻ります。',
           cancel: 'キャンセル',
           confirm: '初期化する',
-          calTitle: '2026年12月の達成記録',
+          calTitle: YEAR + '年' + (MONTH + 1) + '月の達成記録',
           calAvgL: '平均達成率',
           calPerfL: '完璧な日',
           calStrL: '連続達成',
