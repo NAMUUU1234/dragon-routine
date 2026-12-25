@@ -333,6 +333,8 @@
     .cal-day.today { outline: 2px solid #1e293b; outline-offset: 1px; }
     .cal-day.perfect { border: 2px solid #f59e0b; }
     .cal-day.selected { box-shadow: 0 0 0 2px #4f46e5 inset; }
+    .cal-nav-btn { padding: 3px 9px; font-size: 14px; line-height: 1.2; }
+    .cal-nav-btn.disabled { opacity: 0.35; pointer-events: none; }
 
     /* 플로팅 & 토스트 */
     @keyframes floatPop {
@@ -636,7 +638,11 @@
   <div id="calendar-modal" class="modal-backdrop" onclick="backdropClose(event,'calendar-modal')">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="cal-modal-title" class="modal-title"></h3>
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+          <button type="button" id="cal-prev-btn" class="px-btn cal-nav-btn" onclick="shiftCalMonth(-1)" aria-label="prev">‹</button>
+          <h3 id="cal-modal-title" class="modal-title" style="white-space:nowrap;font-size:14px;"></h3>
+          <button type="button" id="cal-next-btn" class="px-btn cal-nav-btn" onclick="shiftCalMonth(1)" aria-label="next">›</button>
+        </div>
         <button type="button" class="px-btn" style="padding:4px 9px;" onclick="closeModal('calendar-modal')">✕</button>
       </div>
       <div class="cal-kpis">
@@ -753,6 +759,8 @@
       var MONTH = NOW.getMonth(); // 0=1월, 11=12월
       var TODAY = NOW.getDate();
       var _pad = function (n) { return String(n).padStart(2, '0'); };
+      function makeMonthKey(y, m) { return y + '-' + _pad(m + 1); }
+      var MONTH_KEY = makeMonthKey(YEAR, MONTH);
       var _DATE_BASE = YEAR + '.' + _pad(MONTH + 1) + '.' + _pad(TODAY);
       var _WD_KO = ['일', '월', '화', '수', '목', '금', '토'][NOW.getDay()];
       var _WD_JA = ['日', '月', '火', '水', '木', '金', '土'][NOW.getDay()];
@@ -764,6 +772,23 @@
       var END_H = 24;
       var ROW_H = 22;
       var BOSS_MAX_HP = 1000;
+
+      // 4종 월간 보스 로테이션 (12월=슬라임킹, 1월=빙결 골렘, 2월=섀도우 나이트, 3월=화염 드레이크)
+      var BOSSES = [
+        { id: 'golem',  ko: '작심삼일 빙결 골렘',   shortKo: '빙결 골렘',     ja: '三日坊主の氷結ゴーレム', shortJa: '氷結ゴーレム', bg: '#eff6ff' }, // 1, 5, 9월
+        { id: 'knight', ko: '미루기 섀도우 나이트', shortKo: '섀도우 나이트', ja: '先延ばしシャドウナイト', shortJa: 'シャドウナイト', bg: '#f1f5f9' }, // 2, 6, 10월
+        { id: 'drake',  ko: '방심의 화염 드레이크', shortKo: '화염 드레이크', ja: '油断の炎ドレイク',       shortJa: '炎ドレイク',   bg: '#fff7ed' }, // 3, 7, 11월
+        { id: 'slime',  ko: '게으름 슬라임킹',     shortKo: '슬라임킹',     ja: '怠けスライムキング',     shortJa: 'スライムキング', bg: '#fdf2f8' }  // 4, 8, 12월
+      ];
+
+      function getCurrentBoss() {
+        return BOSSES[MONTH % BOSSES.length];
+      }
+      function getBossFullName() {
+        var b = getCurrentBoss();
+        var m = MONTH + 1;
+        return state.lang === 'ja' ? (m + '月の' + b.ja) : (m + '월 ' + b.ko);
+      }
 
       function isWeekdayKey(p) {
         return WEEKDAY_KEYS.indexOf(p) >= 0;
@@ -866,12 +891,10 @@
             forest: { badge: '에메랄드 속성', name: '에메랄드 포레스트 드래곤' }
           },
           attrHint: '수업·공부↑ 아케인 · 운동↑ 파이어 · 생활·여가·알바↑ 에메랄드',
-          bossTitle: '12월 보스 레이드',
-          bossName: '12월 게으름 슬라임킹',
+          bossTitle: (MONTH + 1) + '월 보스 레이드',
           bossProgress: '진행 중',
           bossCleared: '토벌 완료!',
-          bossReward: '토벌 시 +300G & 12월 클리어 배지!',
-          bossClearedDesc: '🏆 12월 게으름 슬라임킹 토벌 완료! (+300G 지급됨)',
+          bossReward: '토벌 시 +300G & ' + (MONTH + 1) + '월 클리어 배지!',
           shopTitle: '둥지 상점',
           shopGold: '보유',
           shopBgs: '배경 테마 (6종)',
@@ -890,7 +913,6 @@
           rstDesc: '퀘스트, 시간표, 드래곤 성장, 상점 아이템, 성취 기록이 모두 처음 상태로 돌아갑니다.',
           cancel: '취소',
           confirm: '초기화',
-          calTitle: YEAR + '년 ' + (MONTH + 1) + '월 성취 기록',
           calAvgL: '평균 달성률',
           calPerfL: '완벽한 날',
           calStrL: '연속 출석',
@@ -921,7 +943,7 @@
             '물 한 잔 마시고 잠깐 기지개 펴자!',
             '너의 루틴이 나를 더 강하게 만들어!',
             '푸른 마력 구슬이 반짝이고 있어…!',
-            '12월 슬라임킹, 우리 둘이면 거뜬해!',
+            (MONTH + 1) + '월 {boss}, 우리 둘이면 거뜬해!',
             '실패해도 괜찮아, 내일 다시 도전하면 돼!',
             '오늘 하루도 정말 고생 많았어!',
             '반짝반짝… 넌 분명 멋진 주인이야!',
@@ -989,12 +1011,10 @@
             forest: { badge: 'エメラルド属性', name: 'エメラルドフォレスト竜' }
           },
           attrHint: '授業・勉強↑ アーケイン · 運動↑ ファイア · 生活・余暇・バイト↑ エメラルド',
-          bossTitle: '12月ボスレイド',
-          bossName: '12月の怠けスライムキング',
+          bossTitle: (MONTH + 1) + '月ボスレイド',
           bossProgress: '討伐中',
           bossCleared: '討伐完了！',
-          bossReward: '討伐で+300G＆12月バッジ獲得！',
-          bossClearedDesc: '🏆 12月の怠けスライムキング討伐完了！（+300G獲得済み）',
+          bossReward: '討伐で+300G＆' + (MONTH + 1) + '月バッジ獲得！',
           shopTitle: '巣のショップ',
           shopGold: '所持',
           shopBgs: '背景テーマ (6種)',
@@ -1013,7 +1033,6 @@
           rstDesc: 'クエスト、時間割、ドラゴン成長、購入アイテム、記録がすべて初期状態に戻ります。',
           cancel: 'キャンセル',
           confirm: '初期化する',
-          calTitle: YEAR + '年' + (MONTH + 1) + '月の達成記録',
           calAvgL: '平均達成率',
           calPerfL: '完璧な日',
           calStrL: '連続達成',
@@ -1044,7 +1063,7 @@
             'お水を飲んで軽くストレッチしよう！',
             '君のルーティンが僕をもっと強くするんだ！',
             '青い魔力オーブがキラキラ輝いてるよ…！',
-            '12月のスライムキング、僕たちなら倒せる！',
+            (MONTH + 1) + '月の{boss}、僕たちなら倒せる！',
             'うまくいかなくても明日また挑戦すればOK！',
             '今日も一日おつかれさま！',
             'きらきら… 君は本当に素敵な相棒だね！',
@@ -1065,6 +1084,7 @@
           lang: 'ko',
           xp: 0,
           gold: 0,
+          bossMonth: MONTH_KEY,
           bossHp: BOSS_MAX_HP,
           bossCleared: false,
           catDone: { 'class': 0, 'study': 0, 'workout': 0, 'life': 0, 'leisure': 0, 'parttime': 0 },
@@ -1075,7 +1095,7 @@
           quests: [],
           blocks: [],
           logs: [],
-          decHistory: {}
+          monthlyHistory: {}
         };
       }
 
@@ -1085,6 +1105,8 @@
       var currentPeriod = 'daily';
       var showAllDays = false;
       var shopSubTab = 'bgs';
+      var calViewYear = YEAR;
+      var calViewMonth = MONTH;
       var selectedDay = TODAY;
       var editingBlockId = null;
       var lockedSpeech = null;
@@ -1097,6 +1119,44 @@
       function esc(s) {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
+
+      // 기존 decHistory -> monthlyHistory['2026-12'] 마이그레이션 + 월 변경 시 보스 초기화
+      function ensureMonthlyData() {
+        var changed = false;
+        if (!state.monthlyHistory || typeof state.monthlyHistory !== 'object') {
+          state.monthlyHistory = {};
+          changed = true;
+        }
+        if (state.decHistory && typeof state.decHistory === 'object') {
+          var oldKeys = Object.keys(state.decHistory);
+          if (oldKeys.length > 0) {
+            if (!state.monthlyHistory['2026-12']) state.monthlyHistory['2026-12'] = {};
+            oldKeys.forEach(function (k) {
+              if (!Object.prototype.hasOwnProperty.call(state.monthlyHistory['2026-12'], k)) {
+                state.monthlyHistory['2026-12'][k] = state.decHistory[k];
+              }
+            });
+          }
+          delete state.decHistory;
+          changed = true;
+        }
+        if (!state.monthlyHistory[MONTH_KEY]) {
+          state.monthlyHistory[MONTH_KEY] = {};
+          changed = true;
+        }
+        if (!state.bossMonth) {
+          state.bossMonth = MONTH_KEY;
+          changed = true;
+        } else if (state.bossMonth !== MONTH_KEY) {
+          state.bossMonth = MONTH_KEY;
+          state.bossHp = BOSS_MAX_HP;
+          state.bossCleared = false;
+          changed = true;
+        }
+        if (changed) save();
+      }
+
+      ensureMonthlyData();
 
       function getLevel(xp) {
         var rem = xp;
@@ -1146,23 +1206,32 @@
         return Math.round((done / list.length) * 100);
       }
 
-      function syncToday() {
-        var list = state.quests.filter(isTodayQuest);
-        if (list.length > 0) state.decHistory[TODAY] = getDailyPct();
-        else delete state.decHistory[TODAY];
+      function getHistoryMap(y, m) {
+        var k = makeMonthKey(y, m);
+        return (state.monthlyHistory && state.monthlyHistory[k]) ? state.monthlyHistory[k] : {};
       }
 
-      function getDecStats() {
-        var keys = Object.keys(state.decHistory).map(Number);
+      function syncToday() {
+        if (!state.monthlyHistory) state.monthlyHistory = {};
+        if (!state.monthlyHistory[MONTH_KEY]) state.monthlyHistory[MONTH_KEY] = {};
+        var list = state.quests.filter(isTodayQuest);
+        if (list.length > 0) state.monthlyHistory[MONTH_KEY][TODAY] = getDailyPct();
+        else delete state.monthlyHistory[MONTH_KEY][TODAY];
+      }
+
+      function getMonthStats(y, m) {
+        var map = getHistoryMap(y, m);
+        var keys = Object.keys(map).map(Number);
         if (!keys.length) return { avg: 0, perfect: 0, streak: 0 };
         var sum = 0, perfect = 0, streak = 0;
         keys.forEach(function (d) {
-          var p = state.decHistory[d] || 0;
+          var p = map[d] || 0;
           sum += p;
           if (p === 100) perfect++;
         });
-        for (var k = TODAY; k >= 1; k--) {
-          if ((state.decHistory[k] || 0) > 0) streak++;
+        var startDay = (y === YEAR && m === MONTH) ? TODAY : new Date(y, m + 1, 0).getDate();
+        for (var k = startDay; k >= 1; k--) {
+          if ((map[k] || 0) > 0) streak++;
           else break;
         }
         return { avg: Math.round(sum / keys.length), perfect: perfect, streak: streak };
@@ -1280,12 +1349,60 @@
         return s + '</svg>';
       }
 
-      function bossSVG(defeated) {
+      // 4종 월간 보스 도트 SVG 렌더러
+      function bossSVG(defeated, bossId) {
         if (defeated) {
           return '<svg width="54" height="54" viewBox="0 0 20 20" shape-rendering="crispEdges">' +
                  px(5,5,10,2,'#fbbf24')+px(4,7,12,8,'#d97706')+px(6,8,8,5,'#fde047')+px(8,9,4,3,'#fff') +
                  '</svg>';
         }
+        if (bossId === 'golem') {
+          // 1월: 작심삼일 빙결 골렘
+          return '<svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+                 px(6,2,2,3,'#7dd3fc')+px(6,1,1,2,'#e0f2fe')+px(11,1,2,3,'#38bdf8')+px(11,1,1,1,'#fff')+px(16,2,2,3,'#7dd3fc')+px(17,2,1,2,'#e0f2fe') +
+                 px(5,4,14,15,'#111118')+px(2,8,20,10,'#111118')+px(5,18,5,4,'#111118')+px(14,18,5,4,'#111118') +
+                 px(7,6,10,4,'#0284c7')+px(7,6,8,1,'#bae6fd')+px(15,6,2,4,'#0369a1') +
+                 px(7,10,10,1,'#1e3a5f') +
+                 px(8,7,3,2,'#111118')+px(9,7,2,1,'#fde047')+px(13,7,3,2,'#111118')+px(13,7,2,1,'#fde047') +
+                 px(3,10,3,6,'#38bdf8')+px(3,15,3,1,'#e0f2fe')+px(18,10,3,6,'#0369a1')+px(18,15,3,1,'#7dd3fc') +
+                 px(7,11,10,6,'#0ea5e9')+px(14,11,3,6,'#0369a1')+px(10,13,4,2,'#bae6fd')+px(11,12,2,4,'#e0f2fe') +
+                 px(6,19,3,2,'#0284c7')+px(15,19,3,2,'#0369a1') +
+                 '</svg>';
+        }
+        if (bossId === 'knight') {
+          // 2월: 미루기 섀도우 나이트
+          return '<svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+                 px(10,1,4,2,'#e11d48')+px(12,2,5,2,'#e11d48')+px(15,3,2,2,'#fb7185')+px(11,1,2,1,'#fda4af') +
+                 px(4,5,2,2,'#cbd5e1')+px(16,5,2,2,'#cbd5e1') +
+                 px(6,4,10,9,'#111118')+px(4,6,2,3,'#111118')+px(16,6,2,3,'#111118') +
+                 px(4,12,14,9,'#111118')+px(2,13,2,6,'#111118')+px(5,20,4,2,'#111118')+px(12,20,4,2,'#111118') +
+                 px(3,13,2,5,'#be123c')+px(3,13,1,4,'#e11d48') +
+                 px(7,5,8,6,'#334155')+px(7,5,3,3,'#64748b')+px(13,5,2,6,'#1e293b') +
+                 px(7,8,8,2,'#0f172a')+px(8,8,2,1,'#fb7185')+px(12,8,2,1,'#fb7185')+px(8,9,1,1,'#e11d48')+px(13,9,1,1,'#e11d48') +
+                 px(5,13,12,6,'#334155')+px(6,13,4,4,'#475569')+px(14,13,3,6,'#1e293b')+px(9,14,3,3,'#fbbf24')+px(10,15,1,1,'#e11d48') +
+                 px(6,19,2,2,'#1e293b')+px(13,19,2,2,'#1e293b') +
+                 px(16,13,3,3,'#475569')+px(19,3,4,12,'#111118')+px(20,4,2,10,'#cbd5e1')+px(20,4,1,10,'#f8fafc') +
+                 px(18,13,6,2,'#fbbf24')+px(20,15,2,3,'#78350f')+px(20,17,2,1,'#fbbf24') +
+                 '</svg>';
+        }
+        if (bossId === 'drake') {
+          // 3월: 방심의 화염 드레이크
+          return '<svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+                 px(1,6,7,2,'#111118')+px(1,8,6,5,'#111118')+px(2,13,4,2,'#111118') +
+                 px(16,6,7,2,'#111118')+px(17,8,6,5,'#111118')+px(18,13,4,2,'#111118') +
+                 px(2,8,5,4,'#ea580c')+px(2,9,3,2,'#fbbf24')+px(17,8,5,4,'#ea580c')+px(19,9,3,2,'#fbbf24') +
+                 px(7,2,2,4,'#fbbf24')+px(7,2,1,2,'#fef08a')+px(15,2,2,4,'#fbbf24')+px(16,2,1,2,'#fef08a') +
+                 px(11,1,2,4,'#f97316')+px(11,2,2,2,'#fde047') +
+                 px(7,5,10,8,'#111118')+px(6,7,12,5,'#111118')+px(6,13,12,7,'#111118')+px(7,19,4,3,'#111118')+px(13,19,4,3,'#111118') +
+                 px(8,6,8,6,'#dc2626')+px(7,8,10,4,'#b91c1c')+px(8,6,4,2,'#ef4444') +
+                 px(8,8,3,2,'#111118')+px(9,8,2,1,'#fde047')+px(13,8,3,2,'#111118')+px(13,8,2,1,'#fde047') +
+                 px(9,10,6,2,'#ef4444')+px(10,11,1,1,'#450a0a')+px(13,11,1,1,'#450a0a') +
+                 px(7,13,10,6,'#b91c1c')+px(9,13,6,5,'#f97316')+px(10,14,4,4,'#fbbf24')+px(11,15,2,2,'#fef08a') +
+                 px(8,19,2,2,'#991b1b')+px(7,21,3,1,'#fbbf24')+px(14,19,2,2,'#991b1b')+px(14,21,3,1,'#fbbf24') +
+                 px(17,17,3,2,'#b91c1c')+px(19,15,3,3,'#f97316')+px(20,14,2,2,'#fde047') +
+                 '</svg>';
+        }
+        // 12월(기본): 게으름 슬라임킹
         return '<svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
                px(8,2,8,3,'#fbbf24')+px(8,1,2,1,'#fde047')+px(11,1,2,1,'#fde047')+px(14,1,2,1,'#fde047')+px(11,3,2,1,'#ef4444') +
                px(6,5,12,2,'#111118')+px(4,7,2,4,'#111118')+px(18,7,2,4,'#111118')+px(2,11,2,7,'#111118')+px(20,11,2,7,'#111118')+px(4,18,16,2,'#111118') +
@@ -1453,7 +1570,7 @@
 
         document.getElementById('nest-attr-hint').textContent = t.attrHint;
         document.getElementById('boss-section-title').textContent = '⚔️ ' + t.bossTitle;
-        document.getElementById('boss-name').textContent = t.bossName;
+        document.getElementById('boss-name').textContent = getBossFullName();
         document.getElementById('shop-title').textContent = '🛒 ' + t.shopTitle;
         document.getElementById('shop-tab-bgs').textContent = t.shopBgs;
         document.getElementById('shop-tab-props').textContent = t.shopProps;
@@ -1471,7 +1588,6 @@
         document.getElementById('rst-cancel').textContent = t.cancel;
         document.getElementById('rst-confirm').textContent = t.confirm;
 
-        document.getElementById('cal-modal-title').textContent = t.calTitle;
         document.getElementById('cal-kpi-avg-l').textContent = t.calAvgL;
         document.getElementById('cal-kpi-perf-l').textContent = t.calPerfL;
         document.getElementById('cal-kpi-str-l').textContent = t.calStrL;
@@ -1531,10 +1647,10 @@
       function renderQuests() {
         var t = T();
         syncToday();
-        var dec = getDecStats();
-        document.getElementById('sum-perfect').textContent = t.perfect + ' ' + dec.perfect + t.dayUnit;
-        document.getElementById('sum-streak').textContent = t.streak + ' ' + dec.streak + t.dayUnit;
-        document.getElementById('sum-avg').textContent = t.avg + ' ' + dec.avg + '%';
+        var ms = getMonthStats(YEAR, MONTH);
+        document.getElementById('sum-perfect').textContent = t.perfect + ' ' + ms.perfect + t.dayUnit;
+        document.getElementById('sum-streak').textContent = t.streak + ' ' + ms.streak + t.dayUnit;
+        document.getElementById('sum-avg').textContent = t.avg + ' ' + ms.avg + '%';
 
         document.querySelectorAll('.seg-btn[data-period]').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-period') === currentPeriod);
@@ -1551,7 +1667,6 @@
           filterBar.style.display = 'none';
         }
 
-        // 진행률 계산 대상: 일일 탭은 오늘 해당 퀘스트만 (일일 + 오늘 요일)
         var progList = currentPeriod === 'daily'
           ? state.quests.filter(isTodayQuest)
           : state.quests.filter(function (q) { return q.period === currentPeriod; });
@@ -1562,7 +1677,6 @@
         document.getElementById('prog-pct').textContent = pct + '%';
         document.getElementById('prog-cnt').textContent = done + ' / ' + progList.length + ' ' + t.doneCount;
 
-        // 화면 표시 목록
         var viewList = currentPeriod === 'daily'
           ? (showAllDays ? state.quests.filter(isDailyGroupQuest) : progList)
           : progList;
@@ -1679,7 +1793,7 @@
       };
 
       // =====================================================================
-      // 월간 성취도 히트맵
+      // 월간 성취도 히트맵 (YYYY-MM 분리 + 이전/다음 달 보기)
       // =====================================================================
       function heatStyle(p, future, hasData) {
         if (future || !hasData) return { bg: '#f8fafc', fg: '#cbd5e1', cls: '' };
@@ -1691,41 +1805,64 @@
       }
 
       window.openCalendarModal = function () {
-        syncToday(); selectedDay = TODAY; renderCalendar();
+        syncToday();
+        calViewYear = YEAR;
+        calViewMonth = MONTH;
+        selectedDay = TODAY;
+        renderCalendar();
         document.getElementById('calendar-modal').classList.add('open');
       };
+
+      window.shiftCalMonth = function (delta) {
+        var d = new Date(calViewYear, calViewMonth + delta, 1);
+        var ny = d.getFullYear(), nm = d.getMonth();
+        if (ny > YEAR || (ny === YEAR && nm > MONTH)) return;
+        calViewYear = ny;
+        calViewMonth = nm;
+        selectedDay = (ny === YEAR && nm === MONTH) ? TODAY : 1;
+        renderCalendar();
+      };
+
       window.pickCalDay = function (d) { selectedDay = d; renderCalendar(); };
 
       function renderCalendar() {
         var t = T();
-        var st = getDecStats();
+        var map = getHistoryMap(calViewYear, calViewMonth);
+        var st = getMonthStats(calViewYear, calViewMonth);
+        var isCurrentMonth = (calViewYear === YEAR && calViewMonth === MONTH);
+
+        document.getElementById('cal-modal-title').textContent = state.lang === 'ja'
+          ? (calViewYear + '年' + (calViewMonth + 1) + '月の達成記録')
+          : (calViewYear + '년 ' + (calViewMonth + 1) + '월 성취 기록');
+        document.getElementById('cal-next-btn').classList.toggle('disabled', isCurrentMonth);
+
         document.getElementById('cal-avg').textContent = st.avg + '%';
         document.getElementById('cal-perfect').textContent = st.perfect + t.dayUnit;
         document.getElementById('cal-streak').textContent = st.streak + t.dayUnit;
 
-        var firstWd = new Date(YEAR, MONTH, 1).getDay();
-        var daysInMonth = new Date(YEAR, MONTH + 1, 0).getDate();
+        var firstWd = new Date(calViewYear, calViewMonth, 1).getDay();
+        var daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
         var html = '';
         for (var i = 0; i < firstWd; i++) html += '<div></div>';
         for (var d = 1; d <= daysInMonth; d++) {
-          var fut = d > TODAY;
-          var has = Object.prototype.hasOwnProperty.call(state.decHistory, d);
-          var p = has ? state.decHistory[d] : 0;
+          var fut = isCurrentMonth && d > TODAY;
+          var has = Object.prototype.hasOwnProperty.call(map, d);
+          var p = has ? map[d] : 0;
           var hs = heatStyle(p, fut, has);
-          var cls = 'cal-day ' + hs.cls + (d === TODAY ? ' today' : '') + (d === selectedDay ? ' selected' : '');
+          var cls = 'cal-day ' + hs.cls + (isCurrentMonth && d === TODAY ? ' today' : '') + (d === selectedDay ? ' selected' : '');
           html += '<button type="button" class="' + cls + '" onclick="pickCalDay(' + d + ')" style="background:' + hs.bg + ';color:' + hs.fg + ';">' + d + '</button>';
         }
         document.getElementById('cal-grid').innerHTML = html;
 
-        var hasSel = Object.prototype.hasOwnProperty.call(state.decHistory, selectedDay);
+        var hasSel = Object.prototype.hasOwnProperty.call(map, selectedDay);
         var box = document.getElementById('cal-detail');
-        var mLabel = (MONTH + 1) + '/' + selectedDay;
-        if (selectedDay > TODAY) {
+        var mLabel = (calViewMonth + 1) + '/' + selectedDay;
+        if (isCurrentMonth && selectedDay > TODAY) {
           box.innerHTML = '<strong>' + mLabel + '</strong><div style="font-size:11px;color:var(--ink-sub);margin-top:4px;">' + t.calFuture + '</div>';
         } else if (!hasSel) {
           box.innerHTML = '<strong>' + mLabel + '</strong><div style="font-size:11px;color:var(--ink-sub);margin-top:4px;">' + t.calNoData + '</div>';
         } else {
-          var pp = state.decHistory[selectedDay];
+          var pp = map[selectedDay];
           var hs2 = heatStyle(pp, false, true);
           var m = pp === 100 ? t.calMsg100 : (pp >= 80 ? t.calMsg80 : (pp >= 50 ? t.calMsg50 : t.calMsg1));
           box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + mLabel + '</strong><span class="q-tag" style="background:' + hs2.bg + ';color:' + hs2.fg + ';">' + pp + '%</span></div><div style="font-size:11px;color:var(--ink-sub);margin-top:4px;font-weight:700;">' + m + '</div>';
@@ -1913,6 +2050,8 @@
         var info = getLevel(state.xp);
         var attr = getDragonAttr();
         var pct = getDailyPct();
+        var boss = getCurrentBoss();
+        var bossFullName = getBossFullName();
 
         document.getElementById('habitat-bg-layer').innerHTML = bgSVG(state.equippedBg);
         document.getElementById('nest-stage-badge').textContent = 'Lv.' + info.lv + ' ' + t.stages[info.lv - 1];
@@ -1933,13 +2072,18 @@
           '<div class="' + animCls + '" style="position:relative;">' + zzz + dragonSVG(info.lv, attr, 128, state.equippedProps) + '</div>';
         renderHabitatProps();
 
-        document.getElementById('boss-sprite-box').innerHTML = '<div class="' + (bossHitAnim ? 'anim-hit' : '') + '">' + bossSVG(state.bossCleared) + '</div>';
+        document.getElementById('boss-name').textContent = bossFullName;
+        var bossBox = document.getElementById('boss-sprite-box');
+        bossBox.style.background = boss.bg;
+        bossBox.innerHTML = '<div class="' + (bossHitAnim ? 'anim-hit' : '') + '">' + bossSVG(state.bossCleared, boss.id) + '</div>';
         document.getElementById('boss-hp-text').textContent = state.bossHp + ' / ' + BOSS_MAX_HP + ' HP';
         document.getElementById('boss-hp-fill').style.width = Math.round((state.bossHp / BOSS_MAX_HP) * 100) + '%';
         var bb = document.getElementById('boss-status-badge');
         if (state.bossCleared) {
           bb.textContent = t.bossCleared; bb.style.background = '#dcfce7'; bb.style.color = '#065f46'; bb.style.borderColor = '#16a34a';
-          document.getElementById('boss-reward-text').textContent = t.bossClearedDesc;
+          document.getElementById('boss-reward-text').textContent = state.lang === 'ja'
+            ? ('🏆 ' + bossFullName + '討伐完了！（+300G獲得済み）')
+            : ('🏆 ' + bossFullName + ' 토벌 완료! (+300G 지급됨)');
         } else {
           bb.textContent = t.bossProgress; bb.style.background = '#fee2e2'; bb.style.color = '#991b1b'; bb.style.borderColor = '#ef4444';
           document.getElementById('boss-reward-text').textContent = t.bossReward;
@@ -1985,7 +2129,9 @@
 
       window.petDragon = function (evt) {
         var lines = T().petLines;
-        var pick = lines[Math.floor(Math.random() * lines.length)];
+        var boss = getCurrentBoss();
+        var pick = lines[Math.floor(Math.random() * lines.length)]
+          .replace('{boss}', state.lang === 'ja' ? boss.shortJa : boss.shortKo);
         lockedSpeech = pick;
         document.getElementById('dragon-speech').textContent = pick;
 
