@@ -24,6 +24,8 @@
       --gold-bg: #fef3c7;
       --emerald: #059669;
       --rose: #e11d48;
+      --ice: #0284c7;
+      --ice-bg: #e0f2fe;
       --shadow-px: 0 3px 0 #232836;
       --shadow-px-sm: 0 2px 0 #232836;
     }
@@ -101,7 +103,7 @@
     }
     .px-card-soft {
       background: var(--surface); border: 2px dashed #cbd5e1;
-      border-radius: 14px; padding: 18px 14px; text-align: center;
+      border-radius: 14px; padding: 16px 13px; text-align: center;
     }
     .section-title {
       margin: 0 0 9px; font-size: 13px; font-weight: 900;
@@ -127,6 +129,7 @@
     .px-badge-green { background: #dcfce7; color: #065f46; border-color: #16a34a; }
     .px-badge-amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
     .px-badge-indigo { background: #eef2ff; color: #3730a3; border-color: #6366f1; }
+    .px-badge-ice { background: var(--ice-bg); color: #075985; border-color: #38bdf8; }
 
     /* 월간 성취 카드 */
     .monthly-btn {
@@ -145,9 +148,11 @@
     /* 세그먼트 */
     .segment-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .segment-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+    .segment-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; }
     .seg-btn {
-      padding: 8px 6px; border-radius: 10px; background: #e2e8f0;
-      border: 2px solid var(--border); font-size: 12px; font-weight: 900; color: var(--ink-sub);
+      padding: 8px 4px; border-radius: 10px; background: #e2e8f0;
+      border: 2px solid var(--border); font-size: 11px; font-weight: 900; color: var(--ink-sub);
+      white-space: nowrap;
     }
     .seg-btn.active { background: #4f46e5; color: #fff; box-shadow: var(--shadow-px-sm); }
 
@@ -169,7 +174,7 @@
     .quest-list { display: flex; flex-direction: column; gap: 8px; }
     .quest-item {
       background: var(--surface); border: 2px solid var(--border);
-      border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 9px;
+      border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 8px;
       box-shadow: var(--shadow-px-sm);
     }
     .quest-item.done { background: #f3f4f6; opacity: 0.78; border-color: #94a3b8; box-shadow: none; }
@@ -185,7 +190,24 @@
     .quest-item.done .quest-title { text-decoration: line-through; color: var(--ink-muted); }
     .quest-meta { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
     .q-tag { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.08); }
-    .quest-del { width: 28px; height: 28px; border-radius: 8px; color: #94a3b8; display: flex; align-items: center; justify-content: center; }
+    .quest-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .quest-edit, .quest-del {
+      width: 26px; height: 28px; border-radius: 7px; color: #64748b;
+      display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900;
+    }
+    .quest-del { color: #94a3b8; }
+
+    /* 스타터 팩 (첫 화면 빈 상태) */
+    .starter-title { font-size: 11px; font-weight: 900; color: var(--accent); margin: 12px 0 7px; }
+    .starter-grid { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .starter-btn {
+      width: 100%; background: #f8fafc; border: 2px solid var(--border);
+      border-radius: 10px; padding: 9px 10px; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; box-shadow: var(--shadow-px-sm);
+    }
+    .starter-btn-name { font-size: 11.5px; font-weight: 900; color: var(--ink); }
+    .starter-btn-desc { font-size: 9.5px; font-weight: 700; color: var(--ink-sub); margin-top: 2px; }
+    .starter-btn-cta { font-size: 10px; font-weight: 900; color: var(--accent); white-space: nowrap; }
 
     /* 폼 */
     .field-label { display: block; font-size: 11px; font-weight: 800; color: var(--ink-sub); margin-bottom: 4px; }
@@ -197,6 +219,7 @@
     .field-input:focus, .field-select:focus { border-color: var(--accent); background: #fff; }
     .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
     .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .form-note { font-size: 10px; font-weight: 700; color: var(--ink-muted); margin-top: 7px; line-height: 1.35; }
 
     /* 시간표 (30분 단위) */
     .tt-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -210,11 +233,11 @@
     .tt-cell:hover { background: rgba(79, 70, 229, 0.08); }
     .tt-block {
       position: absolute; border-radius: 5px; border: 1.5px solid var(--border);
-      color: #fff; padding: 2px 3px; text-align: left; overflow: hidden; z-index: 5;
+      color: #fff; padding: 2px 2px; text-align: left; overflow: hidden; z-index: 5;
       display: flex; flex-direction: column; justify-content: flex-start;
     }
-    .tt-block-title { font-size: 8.8px; font-weight: 900; line-height: 1.1; word-break: break-all; }
-    .tt-block-time { font-size: 7.5px; font-weight: 700; opacity: 0.92; margin-top: 1px; }
+    .tt-block-title { font-size: 8.2px; font-weight: 900; line-height: 1.08; word-break: break-all; }
+    .tt-block-time { font-size: 7px; font-weight: 700; opacity: 0.92; margin-top: 1px; white-space: nowrap; }
 
     /* 스탯 */
     .stat-row { margin-bottom: 10px; }
@@ -244,7 +267,7 @@
     }
     .habitat-floor-props {
       position: absolute; bottom: 10px; left: 8px; right: 8px;
-      height: 60px; pointer-events: none; z-index: 5;
+      height: 60px; pointer-events: none; z-index: 3;
     }
     .dragon-sprite-wrap { position: relative; z-index: 4; display: flex; align-items: flex-end; justify-content: center; }
 
@@ -274,21 +297,38 @@
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
-    /* 상점 */
+    /* 보스 토벌 배지 도감 */
+    .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .badge-item {
+      border: 2px solid #f59e0b; border-radius: 10px; padding: 7px 5px;
+      background: linear-gradient(135deg, #fffbeb, #ffffff);
+      display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center;
+    }
+    .badge-month { font-size: 9.5px; font-weight: 900; color: #b45309; }
+    .badge-name { font-size: 9px; font-weight: 800; color: var(--ink-sub); line-height: 1.2; word-break: keep-all; }
+
+    /* 상점 & 도트 미리보기 */
     .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .shop-item {
-      border: 2px solid var(--border-soft); border-radius: 11px; padding: 9px 8px;
+      border: 2px solid var(--border-soft); border-radius: 11px; padding: 8px;
       background: #f8fafc; display: flex; flex-direction: column; gap: 5px;
     }
     .shop-item.equipped { border-color: #10b981; background: #ecfdf5; }
-    .shop-item-top { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 900; gap: 4px; }
-    .shop-item-desc { font-size: 9.5px; font-weight: 700; color: var(--ink-sub); line-height: 1.25; }
+    .shop-preview {
+      width: 100%; height: 56px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .shop-preview.bg-prev { display: block; padding: 0; }
+    .shop-preview.bg-prev svg { width: 100%; height: 100%; display: block; }
+    .shop-item-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 900; gap: 4px; }
+    .shop-item-desc { font-size: 9.2px; font-weight: 700; color: var(--ink-sub); line-height: 1.25; flex: 1; }
     .shop-btn {
       width: 100%; padding: 6px; border-radius: 7px; border: 1.5px solid var(--border);
       font-size: 10.5px; font-weight: 900; background: #fff;
     }
     .shop-btn.buy { background: #f59e0b; color: #fff; }
     .shop-btn.equip { background: #10b981; color: #fff; }
+    .shop-btn.disabled { opacity: 0.48; }
 
     /* 하단 내비 */
     .bottom-nav {
@@ -332,11 +372,12 @@
     }
     .cal-day.today { outline: 2px solid #1e293b; outline-offset: 1px; }
     .cal-day.perfect { border: 2px solid #f59e0b; }
+    .cal-day.frozen { border: 2px solid #0284c7; background: #e0f2fe !important; color: #0369a1 !important; }
     .cal-day.selected { box-shadow: 0 0 0 2px #4f46e5 inset; }
     .cal-nav-btn { padding: 3px 9px; font-size: 14px; line-height: 1.2; }
     .cal-nav-btn.disabled { opacity: 0.35; pointer-events: none; }
 
-    /* 플로팅 & 토스트 */
+    /* 플로팅 & 토스트 (되돌리기 버튼 클릭 지원) */
     @keyframes floatPop {
       0% { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
       20% { opacity: 1; transform: translate(-50%, -10px) scale(1.06); }
@@ -348,10 +389,16 @@
       font-size: 11px; font-weight: 900; padding: 4px 9px; border-radius: 8px;
       white-space: nowrap; animation: floatPop 1.2s ease forwards;
     }
-    .toast-wrap { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 120; pointer-events: none; }
+    .toast-wrap { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 120; pointer-events: none; max-width: 92vw; }
     .toast {
       background: #1e2430; color: #fff; border: 2px solid #f59e0b;
-      font-size: 11.5px; font-weight: 800; padding: 8px 13px; border-radius: 10px; white-space: nowrap;
+      font-size: 11.2px; font-weight: 800; padding: 8px 12px; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(15,23,42,0.3);
+      pointer-events: auto;
+    }
+    .toast-undo-btn {
+      background: #f59e0b; color: #1e2430; font-size: 10.5px; font-weight: 900;
+      padding: 3px 8px; border-radius: 6px; white-space: nowrap;
     }
 
     .log-list { display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto; }
@@ -411,6 +458,7 @@
               <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px;">
                 <span class="px-badge px-badge-green" id="sum-perfect"></span>
                 <span class="px-badge px-badge-amber" id="sum-streak"></span>
+                <span class="px-badge px-badge-ice" id="sum-freeze" style="display:none;"></span>
               </div>
               <div style="display:flex;align-items:center;gap:5px;margin-top:4px;">
                 <span style="display:inline-flex;gap:3px;">
@@ -441,7 +489,7 @@
               <span id="prog-cnt" style="font-size:11px;font-weight:700;color:var(--ink-sub);"></span>
             </div>
           </div>
-          <button type="button" id="btn-reset-period" class="px-btn" onclick="resetCurrentPeriod()"></button>
+          <button type="button" id="btn-reset-period" class="px-btn" onclick="askResetCurrentPeriod()"></button>
         </div>
 
         <div id="day-filter-bar" class="day-filter-bar">
@@ -471,7 +519,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: 시간표 (30분 단위) -->
+      <!-- TAB 2: 시간표 (30분 단위 + 겹침 분할 표시) -->
       <section id="tab-timetable" class="tab-panel">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <span id="tt-hint" style="font-size:10.5px;font-weight:800;color:var(--ink-sub);"></span>
@@ -563,15 +611,25 @@
           </div>
         </div>
 
-        <!-- 둥지 상점 -->
+        <!-- 월간 보스 클리어 배지 도감 -->
+        <div class="px-card">
+          <h2 class="section-title">
+            <span id="badges-title"></span>
+            <span id="badges-count-badge" class="px-badge px-badge-amber"></span>
+          </h2>
+          <div id="badges-grid"></div>
+        </div>
+
+        <!-- 둥지 상점 (배경 / 소품 / 소모품) -->
         <div class="px-card">
           <h2 class="section-title">
             <span id="shop-title"></span>
             <span id="shop-gold-badge" class="px-badge px-badge-amber"></span>
           </h2>
-          <div class="segment-2">
+          <div class="segment-3">
             <button type="button" id="shop-tab-bgs" class="seg-btn active" onclick="setShopTab('bgs')"></button>
             <button type="button" id="shop-tab-props" class="seg-btn" onclick="setShopTab('props')"></button>
+            <button type="button" id="shop-tab-items" class="seg-btn" onclick="setShopTab('items')"></button>
           </div>
           <div id="shop-grid" class="shop-grid"></div>
         </div>
@@ -663,14 +721,51 @@
         <div id="cal-week-row" class="cal-week"></div>
         <div id="cal-grid" class="cal-grid"></div>
       </div>
-      <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:var(--ink-sub);margin:10px 2px;">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:9.2px;font-weight:800;color:var(--ink-sub);margin:10px 2px;">
         <span><span class="dot-sq" style="background:#e5e7eb;"></span> 0%</span>
         <span><span class="dot-sq" style="background:#bbf7d0;"></span> 1~49%</span>
         <span><span class="dot-sq" style="background:#4ade80;"></span> 50~79%</span>
         <span><span class="dot-sq" style="background:#16a34a;"></span> 80~99%</span>
         <span><span class="dot-sq" style="background:#047857;border-color:#f59e0b;"></span> 100%</span>
+        <span><span class="dot-sq" style="background:#e0f2fe;border-color:#0284c7;"></span> ❄</span>
       </div>
       <div id="cal-detail" style="background:#f8fafc;border:2px solid var(--border-soft);border-radius:10px;padding:10px;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 퀘스트 수정 모달 -->
+  <div id="quest-edit-modal" class="modal-backdrop" onclick="backdropClose(event,'quest-edit-modal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="qe-modal-title" class="modal-title"></h3>
+        <button type="button" class="px-btn" style="padding:4px 9px;" onclick="closeModal('quest-edit-modal')">✕</button>
+      </div>
+      <label id="qe-lbl-title" class="field-label" for="qe-title"></label>
+      <input id="qe-title" class="field-input" type="text" />
+      <div class="form-grid-3">
+        <div>
+          <label id="qe-lbl-cat" class="field-label" for="qe-cat"></label>
+          <select id="qe-cat" class="field-select"></select>
+        </div>
+        <div>
+          <label id="qe-lbl-xp" class="field-label" for="qe-xp"></label>
+          <select id="qe-xp" class="field-select">
+            <option value="15">+15 XP</option>
+            <option value="25">+25 XP</option>
+            <option value="40">+40 XP</option>
+            <option value="60">+60 XP</option>
+          </select>
+        </div>
+        <div>
+          <label id="qe-lbl-period" class="field-label" for="qe-period"></label>
+          <select id="qe-period" class="field-select"></select>
+        </div>
+      </div>
+      <div id="qe-note" class="form-note"></div>
+      <div style="margin-top:12px;display:grid;gap:8px;">
+        <button type="button" id="qe-btn-save" class="px-btn px-btn-primary" style="width:100%;padding:11px;" onclick="saveEditingQuest()"></button>
+        <button type="button" id="qe-btn-del" class="px-btn px-btn-danger" style="width:100%;padding:10px;" onclick="deleteEditingQuest()"></button>
+      </div>
     </div>
   </div>
 
@@ -710,7 +805,19 @@
     </div>
   </div>
 
-  <!-- 초기화 확인 모달 -->
+  <!-- 공통 확인 모달 (주기 초기화 등) -->
+  <div id="confirm-modal" class="modal-backdrop" onclick="backdropClose(event,'confirm-modal')">
+    <div class="modal-sheet" style="text-align:center;">
+      <h3 id="cf-title" class="modal-title" style="margin-bottom:6px;"></h3>
+      <p id="cf-desc" style="margin:0 0 14px;font-size:12px;color:var(--ink-sub);font-weight:700;line-height:1.4;"></p>
+      <div class="form-grid-2">
+        <button type="button" id="cf-cancel" class="px-btn" style="padding:10px;" onclick="closeModal('confirm-modal')"></button>
+        <button type="button" id="cf-ok" class="px-btn px-btn-danger" style="padding:10px;" onclick="confirmAction()"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 전체 초기화 확인 모달 -->
   <div id="reset-modal" class="modal-backdrop" onclick="backdropClose(event,'reset-modal')">
     <div class="modal-sheet" style="text-align:center;">
       <h3 id="rst-title" class="modal-title" style="margin-bottom:6px;"></h3>
@@ -723,8 +830,7 @@
   </div>
 
   <div id="toast-wrap" class="toast-wrap"></div>
-
-  <script>
+    <script>
     (function () {
       'use strict';
 
@@ -751,95 +857,175 @@
       }
 
       // =====================================================================
-      // 10단계 드래곤 레벨 곡선 & 날짜 자동 계산
+      // 상수 & 날짜/주기 키 계산 (자정·월 변경 실시간 갱신 지원)
       // =====================================================================
       var LEVEL_STEPS = [80, 180, 350, 600, 950, 1450, 2100, 2900, 3800];
-      var NOW = new Date();
-      var YEAR = NOW.getFullYear();
-      var MONTH = NOW.getMonth(); // 0=1월, 11=12월
-      var TODAY = NOW.getDate();
-      var _pad = function (n) { return String(n).padStart(2, '0'); };
-      function makeMonthKey(y, m) { return y + '-' + _pad(m + 1); }
-      var MONTH_KEY = makeMonthKey(YEAR, MONTH);
-      var _DATE_BASE = YEAR + '.' + _pad(MONTH + 1) + '.' + _pad(TODAY);
-      var _WD_KO = ['일', '월', '화', '수', '목', '금', '토'][NOW.getDay()];
-      var _WD_JA = ['日', '月', '火', '水', '木', '金', '土'][NOW.getDay()];
-      var WEEKDAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-      var TODAY_KEY = WEEKDAY_KEYS[NOW.getDay()];
-      var QUEST_PERIOD_ORDER = ['daily', 'weekly', 'monthly', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-
       var START_H = 7;
       var END_H = 24;
       var ROW_H = 22;
-      var BOSS_MAX_HP = 1000;
+      var BOSS_MAX_HP = 2800; // 일 ~125XP 기준 약 3주+ 페이싱
+      var BOSS_CLEAR_GOLD = 300;
+      var MAX_FREEZE_STACK = 5;
+      var WEEKDAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      var QUEST_PERIOD_ORDER = ['daily', 'weekly', 'monthly', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
-      // 4종 월간 보스 로테이션 (12월=슬라임킹, 1월=빙결 골렘, 2월=섀도우 나이트, 3월=화염 드레이크)
+      var NOW, YEAR, MONTH, TODAY, MONTH_KEY, TODAY_DATE_KEY, WEEK_KEY, TODAY_KEY, _DATE_BASE, _WD_KO, _WD_JA;
+
+      function _pad(n) { return String(n).padStart(2, '0'); }
+      function makeMonthKey(y, m) { return y + '-' + _pad(m + 1); }
+      function makeDateKey(d) { return d.getFullYear() + '-' + _pad(d.getMonth() + 1) + '-' + _pad(d.getDate()); }
+      function parseDateKey(dk) {
+        var p = String(dk).split('-').map(Number);
+        return new Date(p[0], p[1] - 1, p[2]);
+      }
+      function getWeekKey(d) {
+        var copy = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        var diff = (copy.getDay() + 6) % 7; // 월요일 시작
+        copy.setDate(copy.getDate() - diff);
+        return makeDateKey(copy);
+      }
+
+      function syncClockVars() {
+        NOW = new Date();
+        YEAR = NOW.getFullYear();
+        MONTH = NOW.getMonth();
+        TODAY = NOW.getDate();
+        MONTH_KEY = makeMonthKey(YEAR, MONTH);
+        TODAY_DATE_KEY = makeDateKey(NOW);
+        WEEK_KEY = getWeekKey(NOW);
+        TODAY_KEY = WEEKDAY_KEYS[NOW.getDay()];
+        _DATE_BASE = YEAR + '.' + _pad(MONTH + 1) + '.' + _pad(TODAY);
+        _WD_KO = ['일', '월', '화', '수', '목', '금', '토'][NOW.getDay()];
+        _WD_JA = ['日', '月', '火', '水', '木', '金', '土'][NOW.getDay()];
+      }
+      syncClockVars();
+
+      function getQuestResetKey(period) {
+        if (period === 'weekly') return WEEK_KEY;
+        if (period === 'monthly') return MONTH_KEY;
+        return TODAY_DATE_KEY;
+      }
+      function isWeekdayKey(p) { return WEEKDAY_KEYS.indexOf(p) >= 0; }
+      function isTodayQuest(q) { return q.period === 'daily' || q.period === TODAY_KEY; }
+      function isDailyGroupQuest(q) { return q.period === 'daily' || isWeekdayKey(q.period); }
+      function getQuestGold(q) {
+        if (q.period === 'monthly') return 120;
+        if (q.period === 'weekly') return 45;
+        return Math.max(10, Math.round(q.xp * 0.6));
+      }
+
+      // =====================================================================
+      // 4종 월간 보스 (1,5,9=빙결 골렘 / 2,6,10=섀도우 나이트 / 3,7,11=화염 드레이크 / 4,8,12=슬라임킹)
+      // =====================================================================
       var BOSSES = [
-        { id: 'golem',  ko: '작심삼일 빙결 골렘',   shortKo: '빙결 골렘',     ja: '三日坊主の氷結ゴーレム', shortJa: '氷結ゴーレム', bg: '#eff6ff' }, // 1, 5, 9월
-        { id: 'knight', ko: '미루기 섀도우 나이트', shortKo: '섀도우 나이트', ja: '先延ばしシャドウナイト', shortJa: 'シャドウナイト', bg: '#f1f5f9' }, // 2, 6, 10월
-        { id: 'drake',  ko: '방심의 화염 드레이크', shortKo: '화염 드레이크', ja: '油断の炎ドレイク',       shortJa: '炎ドレイク',   bg: '#fff7ed' }, // 3, 7, 11월
-        { id: 'slime',  ko: '게으름 슬라임킹',     shortKo: '슬라임킹',     ja: '怠けスライムキング',     shortJa: 'スライムキング', bg: '#fdf2f8' }  // 4, 8, 12월
+        { id: 'golem',  ko: '작심삼일 빙결 골렘',   shortKo: '빙결 골렘',     ja: '三日坊主の氷結ゴーレム', shortJa: '氷結ゴーレム', bg: '#eff6ff' },
+        { id: 'knight', ko: '미루기 섀도우 나이트', shortKo: '섀도우 나이트', ja: '先延ばしシャドウナイト', shortJa: 'シャドウナイト', bg: '#f1f5f9' },
+        { id: 'drake',  ko: '방심의 화염 드레이크', shortKo: '화염 드레이크', ja: '油断の炎ドレイク',       shortJa: '炎ドレイク',   bg: '#fff7ed' },
+        { id: 'slime',  ko: '게으름 슬라임킹',     shortKo: '슬라임킹',     ja: '怠けスライムキング',     shortJa: 'スライムキング', bg: '#fdf2f8' }
       ];
 
-      function getCurrentBoss() {
-        return BOSSES[MONTH % BOSSES.length];
+      function getBossById(id) {
+        for (var i = 0; i < BOSSES.length; i++) if (BOSSES[i].id === id) return BOSSES[i];
+        return BOSSES[3];
       }
-      function getBossFullName() {
-        var b = getCurrentBoss();
-        var m = MONTH + 1;
+      function getCurrentBoss() { return BOSSES[MONTH % BOSSES.length]; }
+      function getBossFullName(boss, monthNum) {
+        var b = boss || getCurrentBoss();
+        var m = monthNum || (MONTH + 1);
         return state.lang === 'ja' ? (m + '月の' + b.ja) : (m + '월 ' + b.ko);
       }
 
-      function isWeekdayKey(p) {
-        return WEEKDAY_KEYS.indexOf(p) >= 0;
-      }
-      function isTodayQuest(q) {
-        return q.period === 'daily' || q.period === TODAY_KEY;
-      }
-      function isDailyGroupQuest(q) {
-        return q.period === 'daily' || isWeekdayKey(q.period);
-      }
-
       // =====================================================================
-      // 카테고리
+      // 카테고리 & 상점 (초반 1~3일 차에 소품 구매 가능하도록 가격 재조정 + 소모품)
       // =====================================================================
       var CATS = {
-        'class':    { color: '#4f46e5', soft: '#eef2ff', text: '#3730a3', ko: '수업', ja: '授業', statKo: '지력 (INT)', statJa: '知力 (INT)' },
-        'study':    { color: '#2563eb', soft: '#eff6ff', text: '#1d4ed8', ko: '공부', ja: '勉強', statKo: '지력 (INT)', statJa: '知力 (INT)' },
-        'workout':  { color: '#ef4444', soft: '#fef2f2', text: '#b91c1c', ko: '운동', ja: '運動', statKo: '근력 (STR)', statJa: '筋力 (STR)' },
-        'life':     { color: '#10b981', soft: '#ecfdf5', text: '#047857', ko: '생활', ja: '生活', statKo: '생활력 (VIT)', statJa: '生活力 (VIT)' },
-        'leisure':  { color: '#8b5cf6', soft: '#f5f3ff', text: '#6d28d9', ko: '여가', ja: '余暇', statKo: '여유 (CHA)', statJa: '余裕 (CHA)' },
-        'parttime': { color: '#f59e0b', soft: '#fffbeb', text: '#b45309', ko: '알바', ja: 'バイト', statKo: '생활력 (VIT)', statJa: '生活力 (VIT)' }
+        'class':    { color: '#4f46e5', soft: '#eef2ff', text: '#3730a3', ko: '수업', ja: '授業' },
+        'study':    { color: '#2563eb', soft: '#eff6ff', text: '#1d4ed8', ko: '공부', ja: '勉強' },
+        'workout':  { color: '#ef4444', soft: '#fef2f2', text: '#b91c1c', ko: '운동', ja: '運動' },
+        'life':     { color: '#10b981', soft: '#ecfdf5', text: '#047857', ko: '생활', ja: '生活' },
+        'leisure':  { color: '#8b5cf6', soft: '#f5f3ff', text: '#6d28d9', ko: '여가', ja: '余暇' },
+        'parttime': { color: '#f59e0b', soft: '#fffbeb', text: '#b45309', ko: '알바', ja: 'バイト' }
       };
 
       var SHOP_BGS = [
-        { id: 'meadow',   price: 0,    icon: '🌿', ko: '초원', ja: '草原', descKo: '평화로운 시작의 언덕', descJa: '平和な始まりの丘' },
-        { id: 'cave',     price: 1800, icon: '🔥', ko: '불꽃동굴', ja: '炎の洞窟', descKo: '용암과 수정이 빛나는 동굴', descJa: '溶岩と水晶が輝く洞窟' },
-        { id: 'sky',      price: 2400, icon: '🏰', ko: '창공의 성', ja: '天空の城', descKo: '구름 위 황금빛 천공성', descJa: '雲の上の黄金の天空城' },
-        { id: 'snow',     price: 2100, icon: '❄️', ko: '눈 덮인 산', ja: '雪山', descKo: '오로라가 흐르는 설산', descJa: 'オーロラが揺れる雪山' },
-        { id: 'atlantis', price: 2900, icon: '🌊', ko: '아틀란티스', ja: 'アトランティス', descKo: '신비로운 심해 고대신전', descJa: '神秘的な深海の古代神殿' },
-        { id: 'pyramid',  price: 2600, icon: '🏜️', ko: '피라미드', ja: 'ピラミッド', descKo: '노을빛 사막의 왕릉', descJa: '夕焼け砂漠の王墓' }
+        { id: 'meadow',   price: 0,    ko: '초원', ja: '草原', descKo: '평화로운 시작의 언덕', descJa: '平和な始まりの丘' },
+        { id: 'cave',     price: 800,  ko: '불꽃동굴', ja: '炎の洞窟', descKo: '용암과 수정이 빛나는 동굴', descJa: '溶岩と水晶が輝く洞窟' },
+        { id: 'snow',     price: 950,  ko: '눈 덮인 산', ja: '雪山', descKo: '오로라가 흐르는 설산', descJa: 'オーロラが揺れる雪山' },
+        { id: 'pyramid',  price: 1150, ko: '피라미드', ja: 'ピラミッド', descKo: '노을빛 사막의 왕릉', descJa: '夕焼け砂漠の王墓' },
+        { id: 'sky',      price: 1350, ko: '창공의 성', ja: '天空の城', descKo: '구름 위 황금빛 천공성', descJa: '雲の上の黄金の天空城' },
+        { id: 'atlantis', price: 1600, ko: '아틀란티스', ja: 'アトランティス', descKo: '신비로운 심해 고대신전', descJa: '神秘的な深海の古代神殿' }
       ];
 
       var SHOP_PROPS = [
-        { id: 'crown',        type: 'wear',    price: 650,  icon: '👑', ko: '황금 왕관', ja: '黄金の王冠', descKo: '머리 위를 빛내는 왕관', descJa: '頭上で輝く王冠' },
-        { id: 'glasses',      type: 'wear',    price: 420,  icon: '👓', ko: '지식 안경', ja: '知識メガネ', descKo: '똑똑해 보이는 도트 안경', descJa: '知的なドットメガネ' },
-        { id: 'scarf',        type: 'wear',    price: 480,  icon: '🧣', ko: '붉은 목도리', ja: '赤いマフラー', descKo: '용사의 상징 따뜻한 목도리', descJa: '勇者の証・暖かいマフラー' },
-        { id: 'cape',         type: 'wear',    price: 780,  icon: '🦸', ko: '영웅 망토', ja: '英雄のマント', descKo: '등 뒤로 휘날리는 망토', descJa: '背後でなびくマント' },
-        { id: 'meat',         type: 'habitat', price: 380,  icon: '🍖', ko: '대형 고기', ja: '巨大肉', descKo: '드래곤 최애 만화 고기', descJa: 'ドラゴン大好物の骨付き肉' },
-        { id: 'campfire',     type: 'habitat', price: 520,  icon: '🔥', ko: '모닥불', ja: '焚き火', descKo: '둥지를 밝히는 따뜻한 불꽃', descJa: '巣を照らす暖かい炎' },
-        { id: 'chest',        type: 'habitat', price: 950,  icon: '🧰', ko: '보물상자', ja: '宝箱', descKo: '금화가 가득 찬 보물상자', descJa: '金貨いっぱいの宝箱' },
-        { id: 'crystal',      type: 'habitat', price: 820,  icon: '💎', ko: '마력 수정', ja: '魔力水晶', descKo: '푸르게 빛나는 고대 수정', descJa: '青く輝く古代の水晶' },
-        { id: 'torch',        type: 'habitat', price: 450,  icon: '🕯️', ko: '미니 횃불', ja: '松明', descKo: '둥지 입구를 지키는 횃불', descJa: '巣の入口を照らす松明' },
-        { id: 'flower',       type: 'habitat', price: 320,  icon: '🪴', ko: '화분·꽃다발', ja: '植木鉢', descKo: '작은 생명이 피어난 화분', descJa: '小さな花が咲く植木鉢' },
-        { id: 'banner',       type: 'habitat', price: 600,  icon: '🚩', ko: '기사 깃발', ja: '騎士の旗', descKo: '명예로운 드래곤 기사단 깃발', descJa: '栄誉ある竜騎士団の旗' },
-        { id: 'magic_circle', type: 'habitat', price: 1100, icon: '✨', ko: '마법진', ja: '魔法陣', descKo: '바닥에 새겨진 발광 룬', descJa: '床に刻まれた発光ルーン' }
+        { id: 'flower',       type: 'habitat', price: 120, ko: '화분·꽃다발', ja: '植木鉢', descKo: '작은 생명이 피어난 화분', descJa: '小さな花が咲く植木鉢' },
+        { id: 'meat',         type: 'habitat', price: 180, ko: '대형 고기', ja: '巨大肉', descKo: '드래곤 최애 만화 고기', descJa: 'ドラゴン大好物の骨付き肉' },
+        { id: 'glasses',      type: 'wear',    price: 220, ko: '지식 안경', ja: '知識メガネ', descKo: '똑똑해 보이는 도트 안경', descJa: '知的なドットメガネ' },
+        { id: 'torch',        type: 'habitat', price: 240, ko: '미니 횃불', ja: '松明', descKo: '둥지 입구를 지키는 횃불', descJa: '巣の入口を照らす松明' },
+        { id: 'scarf',        type: 'wear',    price: 280, ko: '붉은 목도리', ja: '赤いマフラー', descKo: '용사의 상징 따뜻한 목도리', descJa: '勇者の証・暖かいマフラー' },
+        { id: 'banner',       type: 'habitat', price: 340, ko: '기사 깃발', ja: '騎士の旗', descKo: '드래곤 기사단의 깃발', descJa: '竜騎士団の旗' },
+        { id: 'campfire',     type: 'habitat', price: 360, ko: '모닥불', ja: '焚き火', descKo: '둥지를 밝히는 따뜻한 불꽃', descJa: '巣を照らす暖かい炎' },
+        { id: 'crown',        type: 'wear',    price: 480, ko: '황금 왕관', ja: '黄金の王冠', descKo: '머리 위를 빛내는 왕관', descJa: '頭上で輝く王冠' },
+        { id: 'crystal',      type: 'habitat', price: 560, ko: '마력 수정', ja: '魔力水晶', descKo: '푸르게 빛나는 고대 수정', descJa: '青く輝く古代の水晶' },
+        { id: 'cape',         type: 'wear',    price: 600, ko: '영웅 망토', ja: '英雄のマント', descKo: '등 뒤로 휘날리는 망토', descJa: '背後でなびくマント' },
+        { id: 'chest',        type: 'habitat', price: 680, ko: '보물상자', ja: '宝箱', descKo: '금화가 가득 찬 보물상자', descJa: '金貨いっぱいの宝箱' },
+        { id: 'magic_circle', type: 'habitat', price: 820, ko: '마법진', ja: '魔法陣', descKo: '바닥에 새겨진 발광 룬', descJa: '床に刻まれた発光ルーン' }
       ];
 
+      var SHOP_ITEMS = [
+        { id: 'freeze',    price: 250, ko: '연속 출석 보호권', ja: '連続記録フリーズ', descKo: '하루 쉬어도 연속 출석을 자동 보호 (최대 5개)', descJa: '1日休んでも連続記録を自動保護（最大5個）' },
+        { id: 'snack',     price: 90,  ko: '특제 고기 간식',   ja: '特製おやつ',       descKo: '드래곤에게 먹여 즉시 +30 XP 획득', descJa: 'ドラゴンにあげて即 +30 XP獲得' },
+        { id: 'toy',       price: 140, ko: '마력 공 장난감',   ja: '魔力ボール',       descKo: '신나게 놀아주며 즉시 +50 XP 획득', descJa: '一緒に遊んで即 +50 XP獲得' },
+        { id: 'boss_bomb', price: 200, ko: '화염 미니 폭탄',   ja: 'ミニ火炎ボム',     descKo: '이번 달 보스에게 즉시 150 데미지', descJa: '今月のボスに即150ダメージ' }
+      ];
+
+      var STARTER_PACKS = [
+        {
+          id: 'student',
+          koName: '🎓 대학생 기본 팩', jaName: '🎓 大学生ベーシック',
+          koDesc: '수업 복습 · 단어 암기 · 운동 · 정리 (일일4 + 주간1)',
+          jaDesc: '講義復習 · 単語 · 運動 · 整理 (毎日4 + 毎週1)',
+          quests: [
+            { ko: '오늘 수업 내용 15분 복습', ja: '今日の講義を15分復習', category: 'class', xp: 25, period: 'daily' },
+            { ko: '핵심 단어/개념 20개 암기', ja: '重要単語・用語20個暗記', category: 'study', xp: 25, period: 'daily' },
+            { ko: '가벼운 운동 또는 스트레칭 20분', ja: '軽い運動・ストレッチ20分', category: 'workout', xp: 25, period: 'daily' },
+            { ko: '책상 정리 & 내일 일정 체크', ja: 'デスク整理＆明日の予定確認', category: 'life', xp: 15, period: 'daily' },
+            { ko: '이번 주 과제·마감일 점검', ja: '今週の課題・締切チェック', category: 'class', xp: 40, period: 'weekly' }
+          ]
+        },
+        {
+          id: 'exam',
+          koName: '📚 자격증·시험 집중 팩', jaName: '📚 資格・試験集中パック',
+          koDesc: '강의 · 문제풀이 · 오답 정리 · 휴식 (일일4 + 주간1)',
+          jaDesc: '講義 · 問題演習 · 見直し · 休憩 (毎日4 + 毎週1)',
+          quests: [
+            { ko: '핵심 강의 1~2강 수강', ja: '主要講義を1〜2コマ視聴', category: 'study', xp: 40, period: 'daily' },
+            { ko: '기출·연습문제 1세트 풀기', ja: '過去問・演習1セット解く', category: 'study', xp: 40, period: 'daily' },
+            { ko: '틀린 문제 오답 포인트 정리', ja: '間違えた問題の復習メモ', category: 'study', xp: 25, period: 'daily' },
+            { ko: '눈 휴식 & 15분 산책', ja: '目の休憩＆15分散歩', category: 'life', xp: 15, period: 'daily' },
+            { ko: '이번 주 진도 점검 & 계획 수정', ja: '今週の進捗チェック＆計画調整', category: 'study', xp: 40, period: 'weekly' }
+          ]
+        },
+        {
+          id: 'health',
+          koName: '💪 운동·생활 습관 팩', jaName: '💪 運動・生活習慣パック',
+          koDesc: '물 마시기 · 운동 · 식단 · 수면 루틴 (일일4 + 주간1)',
+          jaDesc: '水分 · 運動 · 食事 · 睡眠ルーティン (毎日4 + 毎週1)',
+          quests: [
+            { ko: '물 1.5L 이상 마시기', ja: '水を1.5L以上飲む', category: 'life', xp: 15, period: 'daily' },
+            { ko: '근력 운동 또는 러닝 30분', ja: '筋トレ・ランニング30分', category: 'workout', xp: 40, period: 'daily' },
+            { ko: '단백질 챙긴 식사 기록하기', ja: 'タンパク質意識の食事', category: 'life', xp: 25, period: 'daily' },
+            { ko: '자기 전 폰 내려놓고 10분 휴식', ja: '寝る前スマホオフで10分休憩', category: 'leisure', xp: 15, period: 'daily' },
+            { ko: '방 청소 & 다음 주 장보기 목록 정리', ja: '部屋掃除＆来週の買い物メモ', category: 'life', xp: 40, period: 'weekly' }
+          ]
+        }
+      ];
+
+      // =====================================================================
+      // 다국어 (I18N) — 날짜/월/요일은 플레이스홀더로 항상 최신 값 치환
+      // =====================================================================
       var I18N = {
         ko: {
           brand: '드래곤 루틴',
-          date: _DATE_BASE + ' (' + _WD_KO + ')',
           tabs: { quests: '퀘스트', timetable: '시간표', stats: '스탯', nest: '둥지' },
           days: ['월', '화', '수', '목', '금', '토', '일'],
           weekSun: ['일', '월', '화', '수', '목', '금', '토'],
@@ -847,13 +1033,13 @@
             daily: '일일', weekly: '주간', monthly: '월간',
             mon: '월요일', tue: '화요일', wed: '수요일', thu: '목요일', fri: '금요일', sat: '토요일', sun: '일요일'
           },
-          dayFilterToday: '오늘 표시 중 (일일 + ' + _WD_KO + '요일)',
+          dayFilterToday: '오늘 표시 중 (일일 + {wd}요일)',
           dayFilterAll: '전체 요일 퀘스트 표시 중',
           btnShowAllDays: '전체 요일 보기',
           btnHideOtherDays: '오늘만 보기',
           toastAddedOtherDay: '등록 완료! 전체 요일 보기에서 확인할 수 있어요.',
           progLabels: { daily: '오늘의 퀘스트 진행률', weekly: '주간 퀘스트 진행률', monthly: '월간 퀘스트 진행률' },
-          monthlyTitle: (MONTH + 1) + '월 성취 기록',
+          monthlyTitle: '{m}월 성취 기록',
           perfect: '완벽한 날',
           streak: '연속 출석',
           avg: '평균',
@@ -861,11 +1047,31 @@
           calOpen: '달력 보기 ›',
           reset: '초기화',
           doneCount: '완료',
-          emptyQuests: '아직 등록된 퀘스트가 없어요. 아래에서 첫 퀘스트를 추가해보세요!',
+          emptyQuests: '아직 등록된 퀘스트가 없어요. 아래에서 직접 추가하거나 스타터 팩으로 바로 시작해 보세요!',
+          starterTitle: '⚡ 1초 만에 시작하는 스타터 팩',
+          starterCta: '적용 ›',
+          toastStarterApplied: '스타터 팩을 등록했어요! 필요 없는 건 수정·삭제하세요.',
           addQuestTitle: '+ 새 퀘스트 등록',
           addQuestBadge: '완료 시 XP + 골드 + 보스 타격',
           questPlaceholder: '예: 전공 과제, 영단어 30개 암기',
           addQuestBtn: '퀘스트 추가하기',
+          qeTitle: '퀘스트 수정',
+          qeLblTitle: '퀘스트 이름',
+          qeLblCat: '카테고리',
+          qeLblXp: '보상 XP',
+          qeLblPeriod: '주기 / 요일',
+          qeNote: '완료된 상태에서 XP·카테고리를 바꿔도, 해제 시에는 최초 지급된 보상만큼 정확히 회수됩니다.',
+          btnSave: '저장하기',
+          btnUpdate: '수정 저장',
+          btnDelete: '삭제하기',
+          toastQuestUpdated: '퀘스트를 수정했어요!',
+          toastQuestDeleted: '퀘스트를 삭제했어요.',
+          undoBtn: '되돌리기',
+          toastUndoDone: '되돌렸어요!',
+          resetConfirmTitle: '이번 주기 체크를 모두 풀까요?',
+          resetConfirmDesc: '완료된 {cnt}개 항목의 체크를 해제하고, 해당 항목으로 받은 보상(XP·골드·보스 피해)도 함께 회수합니다.',
+          resetNothing: '초기화할 완료 퀘스트가 없어요.',
+          toastResetPeriodDone: '체크를 초기화하고 보상을 회수했어요.',
           ttHint: '30분 칸 탭 → 추가 / 일정 탭 → 수정·삭제',
           addBlockBtn: '+ 일정 추가',
           blockModalAdd: '시간표 일정 추가',
@@ -876,9 +1082,7 @@
           lblCat: '카테고리',
           lblStart: '시작 시간',
           lblEnd: '종료 시간',
-          btnSave: '저장하기',
-          btnUpdate: '수정 저장',
-          btnDelete: '삭제하기',
+          toastBlockOverlap: '같은 시간대 일정과 겹쳐 나란히 표시됩니다.',
           statHeroSub: '캐릭터 능력치 & 주간 활동 분석',
           statTotalH: '주간 계획',
           statRpgTitle: 'RPG 능력치 스탯',
@@ -891,18 +1095,30 @@
             forest: { badge: '에메랄드 속성', name: '에메랄드 포레스트 드래곤' }
           },
           attrHint: '수업·공부↑ 아케인 · 운동↑ 파이어 · 생활·여가·알바↑ 에메랄드',
-          bossTitle: (MONTH + 1) + '월 보스 레이드',
+          bossTitle: '{m}월 보스 레이드',
           bossProgress: '진행 중',
           bossCleared: '토벌 완료!',
-          bossReward: '토벌 시 +300G & ' + (MONTH + 1) + '월 클리어 배지!',
+          bossReward: '토벌 시 +300G & {m}월 클리어 배지!',
+          badgesTitle: '🏆 보스 토벌 배지 도감',
+          badgesEmpty: '월간 보스를 쓰러뜨리면 여기에 영구 보관됩니다!',
           shopTitle: '둥지 상점',
           shopGold: '보유',
-          shopBgs: '배경 테마 (6종)',
-          shopProps: '도트 소품 (12종)',
+          shopBgs: '배경 (6)',
+          shopProps: '소품 (12)',
+          shopItems: '소모품 (4)',
           btnBuy: '구매',
+          btnUseBuy: '구매·사용',
           btnEquip: '장착',
           btnUnequip: '해제',
           btnEquipped: '장착 중',
+          ownedCount: '보유',
+          unitPiece: '개',
+          toastFreezeMax: '보호권은 최대 5개까지 보유할 수 있어요!',
+          toastFreezeUsed: '연속 출석 보호권을 사용해 기록을 지켰어요! ❄',
+          toastBossAlreadyCleared: '이번 달 보스는 이미 토벌 완료했어요!',
+          toastBombHit: '화염 미니 폭탄! 보스에게 -{dmg}HP!',
+          toastSnackUsed: '+{xp} XP! 드래곤이 기뻐합니다!',
+          toastAutoReset: '새 날짜가 되어 퀘스트 {cnt}개를 자동 초기화했어요!',
           logTitle: '최근 XP / 골드 기록',
           emptyLog: '아직 획득 기록이 없어요. 퀘스트를 완료하면 여기에 쌓입니다!',
           setTitle: '설정',
@@ -910,7 +1126,7 @@
           setDanger: '데이터 관리',
           btnResetAll: '데이터 초기화',
           rstTitle: '모든 데이터를 초기화할까요?',
-          rstDesc: '퀘스트, 시간표, 드래곤 성장, 상점 아이템, 성취 기록이 모두 처음 상태로 돌아갑니다.',
+          rstDesc: '퀘스트, 시간표, 드래곤 성장, 상점 아이템, 배지, 성취 기록이 모두 처음 상태로 돌아갑니다.',
           cancel: '취소',
           confirm: '초기화',
           calAvgL: '평균 달성률',
@@ -918,6 +1134,7 @@
           calStrL: '연속 출석',
           calFuture: '아직 다가오지 않은 날이에요!',
           calNoData: '아직 기록이 없는 날이에요.',
+          calFrozen: '연속 출석 보호권(❄)이 사용되어 기록을 지킨 날이에요.',
           calMsg100: '완벽한 하루! 보스에게 강력한 일격을 날렸어요 ✨',
           calMsg80: '훌륭해요! 오늘도 정말 보람찼어요 💪',
           calMsg50: '절반 이상 달성! 꾸준함이 강함을 만들어요 🌿',
@@ -928,7 +1145,10 @@
           toastBought: '구매 완료!',
           toastResetDone: '초기 상태로 깔끔하게 되돌렸어요!',
           toastLevelUp: '레벨 업!',
-          toastBossDown: '보스 토벌 완료! +300G 획득!',
+          toastBossDown: '보스 토벌 완료! +300G & 배지 획득!',
+          toastUncheckedRollback: '체크 해제 · 보상 회수됨',
+          toastUncheckNoGold: '보상 골드({need}G)를 이미 써서 체크를 해제할 수 없어요!',
+          toastResetNoGold: '회수할 골드({need}G)가 부족해 초기화할 수 없어요!',
           maxLv: '최고 레벨',
           moodSleep: 'Zzz... 아직 시작 안 했어? 같이 깨어나자!',
           moodMid: '절반 이상 달성! 리듬이 정말 좋아!',
@@ -943,7 +1163,7 @@
             '물 한 잔 마시고 잠깐 기지개 펴자!',
             '너의 루틴이 나를 더 강하게 만들어!',
             '푸른 마력 구슬이 반짝이고 있어…!',
-            (MONTH + 1) + '월 {boss}, 우리 둘이면 거뜬해!',
+            '{m}월 {boss}, 우리 둘이면 거뜬해!',
             '실패해도 괜찮아, 내일 다시 도전하면 돼!',
             '오늘 하루도 정말 고생 많았어!',
             '반짝반짝… 넌 분명 멋진 주인이야!',
@@ -959,7 +1179,6 @@
         },
         ja: {
           brand: 'ドラゴンルーティン',
-          date: _DATE_BASE + ' (' + _WD_JA + ')',
           tabs: { quests: 'クエスト', timetable: '時間割', stats: 'ステータス', nest: '巣' },
           days: ['月', '火', '水', '木', '金', '土', '日'],
           weekSun: ['日', '月', '火', '水', '木', '金', '土'],
@@ -967,13 +1186,13 @@
             daily: '毎日', weekly: '毎週', monthly: '毎月',
             mon: '月曜', tue: '火曜', wed: '水曜', thu: '木曜', fri: '金曜', sat: '土曜', sun: '日曜'
           },
-          dayFilterToday: '本日分を表示中 (毎日 + ' + _WD_JA + '曜)',
+          dayFilterToday: '本日分を表示中 (毎日 + {wd}曜)',
           dayFilterAll: '全曜日のクエストを表示中',
           btnShowAllDays: '全曜日を見る',
           btnHideOtherDays: '今日だけ見る',
           toastAddedOtherDay: '追加完了！「全曜日を見る」で確認できます。',
           progLabels: { daily: '今日のクエスト進捗', weekly: '週間クエスト進捗', monthly: '月間クエスト進捗' },
-          monthlyTitle: (MONTH + 1) + '月の達成記録',
+          monthlyTitle: '{m}月の達成記録',
           perfect: '完璧な日',
           streak: '連続達成',
           avg: '平均',
@@ -981,11 +1200,31 @@
           calOpen: 'カレンダー ›',
           reset: 'リセット',
           doneCount: '完了',
-          emptyQuests: 'クエストがまだありません。下から最初のクエストを追加しましょう！',
+          emptyQuests: 'クエストがまだありません。下から追加するか、スターターパックで始めてみましょう！',
+          starterTitle: '⚡ 1秒で始めるスターターパック',
+          starterCta: '適用 ›',
+          toastStarterApplied: 'パックを追加しました！不要なものは編集・削除できます。',
           addQuestTitle: '+ 新しいクエスト登録',
           addQuestBadge: '完了でXP + ゴールド + ボス攻撃',
           questPlaceholder: '例：講義の復習、英単語30個',
           addQuestBtn: 'クエストを追加',
+          qeTitle: 'クエスト編集',
+          qeLblTitle: 'クエスト名',
+          qeLblCat: 'カテゴリ',
+          qeLblXp: '報酬XP',
+          qeLblPeriod: '期間 / 曜日',
+          qeNote: '完了済みのXPやカテゴリを変更しても、解除時は最初に受け取った分が正確に回収されます。',
+          btnSave: '保存する',
+          btnUpdate: '変更を保存',
+          btnDelete: '削除する',
+          toastQuestUpdated: 'クエストを更新しました！',
+          toastQuestDeleted: 'クエストを削除しました。',
+          undoBtn: '元に戻す',
+          toastUndoDone: '元に戻しました！',
+          resetConfirmTitle: 'この期間のチェックを解除しますか？',
+          resetConfirmDesc: '完了済み{cnt}件のチェックを解除し、受け取った報酬(XP・ゴールド・ボス攻撃分)も回収します。',
+          resetNothing: 'リセットできる完了クエストがありません。',
+          toastResetPeriodDone: 'チェックを解除し報酬を回収しました。',
           ttHint: '30分枠タップ→追加 / 予定タップ→編集・削除',
           addBlockBtn: '+ 予定追加',
           blockModalAdd: '時間割に予定を追加',
@@ -996,9 +1235,7 @@
           lblCat: 'カテゴリ',
           lblStart: '開始時間',
           lblEnd: '終了時間',
-          btnSave: '保存する',
-          btnUpdate: '変更を保存',
-          btnDelete: '削除する',
+          toastBlockOverlap: '同じ時間帯の予定と重なるため横に並べて表示します。',
           statHeroSub: '能力値＆週間活動データ',
           statTotalH: '週間合計',
           statRpgTitle: 'RPGステータス',
@@ -1011,18 +1248,30 @@
             forest: { badge: 'エメラルド属性', name: 'エメラルドフォレスト竜' }
           },
           attrHint: '授業・勉強↑ アーケイン · 運動↑ ファイア · 生活・余暇・バイト↑ エメラルド',
-          bossTitle: (MONTH + 1) + '月ボスレイド',
+          bossTitle: '{m}月ボスレイド',
           bossProgress: '討伐中',
           bossCleared: '討伐完了！',
-          bossReward: '討伐で+300G＆' + (MONTH + 1) + '月バッジ獲得！',
+          bossReward: '討伐で+300G＆{m}月バッジ獲得！',
+          badgesTitle: '🏆 ボス討伐バッジ図鑑',
+          badgesEmpty: '月間ボスを倒すとここに永久保存されます！',
           shopTitle: '巣のショップ',
           shopGold: '所持',
-          shopBgs: '背景テーマ (6種)',
-          shopProps: 'ドット小物 (12種)',
+          shopBgs: '背景 (6)',
+          shopProps: '小物 (12)',
+          shopItems: '消耗品 (4)',
           btnBuy: '購入',
+          btnUseBuy: '購入・使用',
           btnEquip: '装備',
           btnUnequip: '外す',
           btnEquipped: '装備中',
+          ownedCount: '所持',
+          unitPiece: '個',
+          toastFreezeMax: 'フリーズは最大5個まで所持できます！',
+          toastFreezeUsed: '連続記録フリーズでストリークを守りました！ ❄',
+          toastBossAlreadyCleared: '今月のボスはすでに討伐済みです！',
+          toastBombHit: 'ミニ火炎ボム！ボスに -{dmg}HP！',
+          toastSnackUsed: '+{xp} XP！ドラゴンが喜んでいます！',
+          toastAutoReset: '日付変更に伴いクエスト{cnt}件を自動リセットしました！',
           logTitle: '最近のXP / ゴールド履歴',
           emptyLog: 'まだ履歴がありません。クエストを達成するとここに表示されます！',
           setTitle: '設定',
@@ -1030,7 +1279,7 @@
           setDanger: 'データ管理',
           btnResetAll: 'データ初期化',
           rstTitle: 'すべてのデータを初期化しますか？',
-          rstDesc: 'クエスト、時間割、ドラゴン成長、購入アイテム、記録がすべて初期状態に戻ります。',
+          rstDesc: 'クエスト、時間割、ドラゴン成長、購入アイテム、バッジ、記録がすべて初期状態に戻ります。',
           cancel: 'キャンセル',
           confirm: '初期化する',
           calAvgL: '平均達成率',
@@ -1038,6 +1287,7 @@
           calStrL: '連続達成',
           calFuture: 'まだこれからの日です！',
           calNoData: 'まだ記録がありません。',
+          calFrozen: '連続記録フリーズ(❄)で記録を守った日です。',
           calMsg100: '完璧な一日！ボスに強力な一撃を与えたよ ✨',
           calMsg80: '素晴らしい！今日も充実していたね 💪',
           calMsg50: '半分以上達成！継続が力になるよ 🌿',
@@ -1048,7 +1298,10 @@
           toastBought: '購入しました！',
           toastResetDone: '初期状態にリセットしました！',
           toastLevelUp: 'レベルアップ！',
-          toastBossDown: 'ボス討伐完了！+300G獲得！',
+          toastBossDown: 'ボス討伐完了！+300G＆バッジ獲得！',
+          toastUncheckedRollback: 'チェック解除・報酬を回収しました',
+          toastUncheckNoGold: '報酬ゴールド({need}G)を使用済みのため解除できません！',
+          toastResetNoGold: '回収するゴールド({need}G)が足りずリセットできません！',
           maxLv: '最大レベル',
           moodSleep: 'Zzz… まだ始まってない？一緒に起きよう！',
           moodMid: '半分以上達成！すごくいいペースだよ！',
@@ -1063,7 +1316,7 @@
             'お水を飲んで軽くストレッチしよう！',
             '君のルーティンが僕をもっと強くするんだ！',
             '青い魔力オーブがキラキラ輝いてるよ…！',
-            (MONTH + 1) + '月の{boss}、僕たちなら倒せる！',
+            '{m}月の{boss}、僕たちなら倒せる！',
             'うまくいかなくても明日また挑戦すればOK！',
             '今日も一日おつかれさま！',
             'きらきら… 君は本当に素敵な相棒だね！',
@@ -1079,14 +1332,28 @@
         }
       };
 
+      function fmtStr(str, vars) {
+        return String(str).replace(/\{(\w+)\}/g, function (_, k) {
+          return (vars && vars[k] !== undefined) ? vars[k] : '';
+        });
+      }
+
+      // =====================================================================
+      // 상태 & 마이그레이션 & 일/주/월 자동 롤오버
+      // =====================================================================
       function defaultState() {
         return {
           lang: 'ko',
           xp: 0,
           gold: 0,
           bossMonth: MONTH_KEY,
+          bossMaxHp: BOSS_MAX_HP,
           bossHp: BOSS_MAX_HP,
           bossCleared: false,
+          badges: [],
+          streakFreeze: 0,
+          frozenDates: {},
+          lastActiveDate: TODAY_DATE_KEY,
           catDone: { 'class': 0, 'study': 0, 'workout': 0, 'life': 0, 'leisure': 0, 'parttime': 0 },
           ownedBgs: ['meadow'],
           equippedBg: 'meadow',
@@ -1109,6 +1376,9 @@
       var calViewMonth = MONTH;
       var selectedDay = TODAY;
       var editingBlockId = null;
+      var editingQuestId = null;
+      var pendingConfirm = null;
+      var undoPayload = null;
       var lockedSpeech = null;
       var speechTimer = null;
       var toastTimer = null;
@@ -1120,9 +1390,37 @@
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      // 기존 decHistory -> monthlyHistory['2026-12'] 마이그레이션 + 월 변경 시 보스 초기화
-      function ensureMonthlyData() {
+      function hasDayActivity(dObj) {
+        var mk = makeMonthKey(dObj.getFullYear(), dObj.getMonth());
+        var dk = makeDateKey(dObj);
+        var map = state.monthlyHistory && state.monthlyHistory[mk];
+        if (map && (map[dObj.getDate()] || 0) > 0) return true;
+        if (state.frozenDates && state.frozenDates[dk]) return true;
+        return false;
+      }
+
+      function getGlobalStreak() {
+        var cursor = new Date(YEAR, MONTH, TODAY);
+        if (!hasDayActivity(cursor)) {
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        var streak = 0;
+        for (var i = 0; i < 400; i++) {
+          if (hasDayActivity(cursor)) {
+            streak++;
+            cursor.setDate(cursor.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function ensureRolloverAndMigration(showToasts) {
         var changed = false;
+        var autoResetCount = 0;
+        var freezesUsed = 0;
+
         if (!state.monthlyHistory || typeof state.monthlyHistory !== 'object') {
           state.monthlyHistory = {};
           changed = true;
@@ -1144,20 +1442,106 @@
           state.monthlyHistory[MONTH_KEY] = {};
           changed = true;
         }
+        if (!Array.isArray(state.badges)) { state.badges = []; changed = true; }
+        if (!state.frozenDates || typeof state.frozenDates !== 'object') { state.frozenDates = {}; changed = true; }
+        if (typeof state.streakFreeze !== 'number' || state.streakFreeze < 0) { state.streakFreeze = 0; changed = true; }
+        if (!state.catDone) { state.catDone = { 'class': 0, 'study': 0, 'workout': 0, 'life': 0, 'leisure': 0, 'parttime': 0 }; changed = true; }
+        if (!Array.isArray(state.ownedBgs) || !state.ownedBgs.length) { state.ownedBgs = ['meadow']; changed = true; }
+        if (!state.equippedBg) { state.equippedBg = 'meadow'; changed = true; }
+        if (!Array.isArray(state.ownedProps)) { state.ownedProps = []; changed = true; }
+        if (!Array.isArray(state.equippedProps)) { state.equippedProps = []; changed = true; }
+        if (!Array.isArray(state.quests)) { state.quests = []; changed = true; }
+        if (!Array.isArray(state.blocks)) { state.blocks = []; changed = true; }
+        if (!Array.isArray(state.logs)) { state.logs = []; changed = true; }
+
+        // 보스 HP 스케일 마이그레이션 (기존 1000 HP 기준 진행도 보존)
+        if (state.bossMaxHp !== BOSS_MAX_HP) {
+          var prevMax = typeof state.bossMaxHp === 'number' ? state.bossMaxHp : 1000;
+          var dmgDone = Math.max(0, prevMax - (typeof state.bossHp === 'number' ? state.bossHp : prevMax));
+          state.bossMaxHp = BOSS_MAX_HP;
+          state.bossHp = state.bossCleared ? 0 : Math.max(1, BOSS_MAX_HP - dmgDone);
+          changed = true;
+        }
+
+        // 보스 월 전환 & 기존 클리어 배지 보존
         if (!state.bossMonth) {
           state.bossMonth = MONTH_KEY;
           changed = true;
-        } else if (state.bossMonth !== MONTH_KEY) {
+        }
+        if (state.bossCleared) {
+          var prevMk = state.bossMonth;
+          var prevMonthNum = parseInt(prevMk.split('-')[1], 10) || (MONTH + 1);
+          var prevBoss = BOSSES[(prevMonthNum - 1) % BOSSES.length];
+          var hasPrevBadge = state.badges.some(function (b) { return b.monthKey === prevMk; });
+          if (!hasPrevBadge) {
+            state.badges.push({ monthKey: prevMk, bossId: prevBoss.id, clearedAt: TODAY_DATE_KEY });
+            changed = true;
+          }
+        }
+        if (state.bossMonth !== MONTH_KEY) {
           state.bossMonth = MONTH_KEY;
           state.bossHp = BOSS_MAX_HP;
           state.bossCleared = false;
           changed = true;
         }
+
+        // 놓친 날짜 자동 보호권 소모 (lastActiveDate가 존재하고 오늘보다 이전일 때만)
+        if (state.lastActiveDate && state.lastActiveDate < TODAY_DATE_KEY) {
+          var cursor = parseDateKey(state.lastActiveDate);
+          var yesterday = new Date(YEAR, MONTH, TODAY - 1);
+          var safety = 0;
+          while (cursor <= yesterday && safety < 60) {
+            safety++;
+            if (!hasDayActivity(cursor)) {
+              var prevDay = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+              if (hasDayActivity(prevDay) && state.streakFreeze > 0) {
+                state.streakFreeze--;
+                state.frozenDates[makeDateKey(cursor)] = true;
+                freezesUsed++;
+                changed = true;
+              }
+            }
+            cursor.setDate(cursor.getDate() + 1);
+          }
+        }
+
+        // 퀘스트 자동 초기화 (일일/요일별 자정, 주간 월요일, 월간 1일)
+        state.quests.forEach(function (q) {
+          if (q.done) {
+            var curKey = getQuestResetKey(q.period);
+            if (!q.doneKey) {
+              // 구버전 데이터 최초 이전: 현재 체크 상태를 유지하되 기준 키를 부여
+              q.doneKey = curKey;
+              changed = true;
+            } else if (q.doneKey !== curKey) {
+              q.done = false;
+              q.doneKey = null;
+              q.lastReward = null;
+              autoResetCount++;
+              changed = true;
+            }
+          }
+        });
+
+        if (state.lastActiveDate !== TODAY_DATE_KEY) {
+          state.lastActiveDate = TODAY_DATE_KEY;
+          changed = true;
+        }
+
         if (changed) save();
+
+        if (showToasts) {
+          var t = T();
+          if (freezesUsed > 0) showToast(t.toastFreezeUsed);
+          else if (autoResetCount > 0) showToast(fmtStr(t.toastAutoReset, { cnt: autoResetCount }));
+        }
       }
 
-      ensureMonthlyData();
+      ensureRolloverAndMigration(true);
 
+      // =====================================================================
+      // 레벨 / 속성 / 히스토리 / 유틸
+      // =====================================================================
       function getLevel(xp) {
         var rem = xp;
         for (var i = 0; i < LEVEL_STEPS.length; i++) {
@@ -1215,26 +1599,25 @@
         if (!state.monthlyHistory) state.monthlyHistory = {};
         if (!state.monthlyHistory[MONTH_KEY]) state.monthlyHistory[MONTH_KEY] = {};
         var list = state.quests.filter(isTodayQuest);
-        if (list.length > 0) state.monthlyHistory[MONTH_KEY][TODAY] = getDailyPct();
-        else delete state.monthlyHistory[MONTH_KEY][TODAY];
+        var done = list.filter(function (q) { return q.done; }).length;
+        if (list.length > 0 && done > 0) {
+          state.monthlyHistory[MONTH_KEY][TODAY] = Math.round((done / list.length) * 100);
+        } else {
+          delete state.monthlyHistory[MONTH_KEY][TODAY];
+        }
       }
 
       function getMonthStats(y, m) {
         var map = getHistoryMap(y, m);
         var keys = Object.keys(map).map(Number);
-        if (!keys.length) return { avg: 0, perfect: 0, streak: 0 };
-        var sum = 0, perfect = 0, streak = 0;
+        if (!keys.length) return { avg: 0, perfect: 0, streak: getGlobalStreak() };
+        var sum = 0, perfect = 0;
         keys.forEach(function (d) {
           var p = map[d] || 0;
           sum += p;
           if (p === 100) perfect++;
         });
-        var startDay = (y === YEAR && m === MONTH) ? TODAY : new Date(y, m + 1, 0).getDate();
-        for (var k = startDay; k >= 1; k--) {
-          if ((map[k] || 0) > 0) streak++;
-          else break;
-        }
-        return { avg: Math.round(sum / keys.length), perfect: perfect, streak: streak };
+        return { avg: Math.round(sum / keys.length), perfect: perfect, streak: getGlobalStreak() };
       }
 
       function fmtTime(val) {
@@ -1243,12 +1626,32 @@
         return String(h).padStart(2, '0') + ':' + m;
       }
 
-      function showToast(msg) {
+      function showToast(msg, undoLabel) {
         var w = document.getElementById('toast-wrap');
-        w.innerHTML = '<div class="toast">' + esc(msg) + '</div>';
+        var btn = undoLabel ? ('<button type="button" class="toast-undo-btn" onclick="triggerUndo()">' + esc(undoLabel) + '</button>') : '';
+        w.innerHTML = '<div class="toast"><span>' + esc(msg) + '</span>' + btn + '</div>';
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { w.innerHTML = ''; }, 2400);
+        toastTimer = setTimeout(function () {
+          w.innerHTML = '';
+          if (undoLabel) undoPayload = null;
+        }, undoLabel ? 5500 : 2500);
       }
+
+      window.triggerUndo = function () {
+        if (!undoPayload) return;
+        if (undoPayload.type === 'deleteQuest') {
+          var idx = Math.min(undoPayload.index, state.quests.length);
+          state.quests.splice(idx, 0, undoPayload.quest);
+        } else if (undoPayload.type === 'snapshot') {
+          state = undoPayload.state;
+        }
+        undoPayload = null;
+        syncToday(); save(); applyStaticI18n(); updateHeader();
+        if (currentTab === 'quests') renderQuests();
+        if (currentTab === 'stats') renderStats();
+        if (currentTab === 'nest') renderNest();
+        showToast(T().toastUndoDone);
+      };
 
       function floatText(text, x, y) {
         var el = document.createElement('div');
@@ -1264,6 +1667,9 @@
         return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>';
       }
 
+      // =====================================================================
+      // 도트 SVG 렌더러 (드래곤 / 보스 4종 / 배경 6종 / 소품 12종 / 소모품 4종)
+      // =====================================================================
       function dragonSVG(lv, attr, size, props) {
         var wearCrown = props && props.indexOf('crown') >= 0;
         var wearGlasses = props && props.indexOf('glasses') >= 0;
@@ -1272,157 +1678,115 @@
         var O = attr.outline, B = attr.body, S = attr.shade, G = attr.belly, W = attr.wing, W2 = attr.wing2, H = attr.horn, H2 = attr.horn2, E = attr.eye;
 
         var s = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 28 28" shape-rendering="crispEdges">';
-
         if (lv === 1) {
           s += px(10,5,8,2,O)+px(8,7,2,2,O)+px(18,7,2,2,O)+px(6,9,2,10,O)+px(20,9,2,10,O)+px(8,19,2,2,O)+px(18,19,2,2,O)+px(10,21,8,2,O);
-          s += px(10,7,8,14,B)+px(8,9,12,10,B);
-          s += px(10,8,4,3,S)+px(14,12,4,4,S);
-          s += px(11,10,2,2,H)+px(15,15,2,2,H)+px(9,13,2,2,G);
-          s += px(12,7,2,1,'#fff');
+          s += px(10,7,8,14,B)+px(8,9,12,10,B)+px(10,8,4,3,S)+px(14,12,4,4,S)+px(11,10,2,2,H)+px(15,15,2,2,H)+px(9,13,2,2,G)+px(12,7,2,1,'#fff');
           if (wearCrown) s += px(10,3,8,2,'#fbbf24')+px(10,1,2,2,'#fbbf24')+px(13,1,2,2,'#fbbf24')+px(16,1,2,2,'#fbbf24');
           return s + '</svg>';
         }
-
         if (lv === 2) {
-          s += px(9,6,10,2,O)+px(8,8,12,6,B)+px(10,6,2,2,H)+px(16,6,2,2,H)+px(13,7,2,3,G);
-          s += px(10,10,2,2,E)+px(16,10,2,2,E)+px(7,9,1,5,O)+px(20,9,1,5,O);
-          s += px(6,13,2,7,O)+px(20,13,2,7,O)+px(8,20,12,2,O);
-          s += px(8,14,12,6,'#f1f5f9')+px(8,13,3,2,'#cbd5e1')+px(12,14,3,2,'#e2e8f0')+px(16,13,4,2,'#cbd5e1');
-          s += px(10,16,3,2,H);
+          s += px(9,6,10,2,O)+px(8,8,12,6,B)+px(10,6,2,2,H)+px(16,6,2,2,H)+px(13,7,2,3,G)+px(10,10,2,2,E)+px(16,10,2,2,E)+px(7,9,1,5,O)+px(20,9,1,5,O);
+          s += px(6,13,2,7,O)+px(20,13,2,7,O)+px(8,20,12,2,O)+px(8,14,12,6,'#f1f5f9')+px(8,13,3,2,'#cbd5e1')+px(12,14,3,2,'#e2e8f0')+px(16,13,4,2,'#cbd5e1')+px(10,16,3,2,H);
           if (wearCrown) s += px(10,3,8,2,'#fbbf24')+px(10,1,2,2,'#fbbf24')+px(13,1,2,2,'#fbbf24')+px(16,1,2,2,'#fbbf24');
           if (wearGlasses) s += '<rect x="9" y="9" width="4" height="4" fill="none" stroke="#111" stroke-width="1"/><rect x="15" y="9" width="4" height="4" fill="none" stroke="#111" stroke-width="1"/>';
           return s + '</svg>';
         }
-
         if (lv >= 5) {
-          s += px(2,14,5,5,attr.orb)+px(1,15,7,3,attr.orb)+px(3,13,3,7,attr.orb);
-          s += px(2,15,2,2,attr.orbLight)+px(4,16,1,1,'#fff');
-          if (lv >= 7) {
-            s += px(23,11,3,3,attr.orb)+px(24,10,1,5,attr.orbLight);
-          }
+          s += px(2,14,5,5,attr.orb)+px(1,15,7,3,attr.orb)+px(3,13,3,7,attr.orb)+px(2,15,2,2,attr.orbLight)+px(4,16,1,1,'#fff');
+          if (lv >= 7) s += px(23,11,3,3,attr.orb)+px(24,10,1,5,attr.orbLight);
         }
-
-        if (wearCape && lv >= 3) {
-          s += px(17,12,6,9,'#dc2626')+px(18,21,5,2,'#991b1b')+px(19,13,3,6,'#ef4444');
-        }
-
-        if (lv >= 9) {
-          s += px(10,1,8,1,'#fde047')+px(7,3,2,1,'#fbbf24')+px(19,3,2,1,'#fbbf24')+px(4,5,2,2,'#fde047')+px(22,5,2,2,'#fde047');
-        }
-
+        if (wearCape && lv >= 3) s += px(17,12,6,9,'#dc2626')+px(18,21,5,2,'#991b1b')+px(19,13,3,6,'#ef4444');
+        if (lv >= 9) s += px(10,1,8,1,'#fde047')+px(7,3,2,1,'#fbbf24')+px(19,3,2,1,'#fbbf24')+px(4,5,2,2,'#fde047')+px(22,5,2,2,'#fde047');
         if (lv >= 4) {
           var wSpan = lv >= 8 ? 10 : (lv >= 6 ? 8 : 5);
           s += px(18,7,wSpan-2,2,O)+px(19,8,wSpan-3,6,W)+px(20,10,wSpan-4,3,W2)+px(19,9,2,2,H);
-          if (lv >= 8) {
-            s += px(1,5,6,2,O)+px(2,7,5,5,W)+px(3,8,3,3,W2);
-          }
+          if (lv >= 8) s += px(1,5,6,2,O)+px(2,7,5,5,W)+px(3,8,3,3,W2);
         }
-
         var hTop = lv >= 6 ? 2 : 4;
-        s += px(10,hTop,2,5,H)+px(10,hTop,1,2,'#e0f2fe')+px(11,hTop+3,1,2,H2);
-        s += px(16,hTop,2,5,H)+px(16,hTop,1,2,'#e0f2fe')+px(17,hTop+3,1,2,H2);
-
-        s += px(8,6,11,2,O)+px(7,8,2,8,O)+px(19,8,1,7,O);
-        s += px(9,7,10,8,B)+px(8,9,11,6,B);
-        s += px(17,9,2,6,S);
-        s += px(11,8,2,4,G)+px(12,11,1,2,'#fff');
+        s += px(10,hTop,2,5,H)+px(10,hTop,1,2,'#e0f2fe')+px(11,hTop+3,1,2,H2)+px(16,hTop,2,5,H)+px(16,hTop,1,2,'#e0f2fe')+px(17,hTop+3,1,2,H2);
+        s += px(8,6,11,2,O)+px(7,8,2,8,O)+px(19,8,1,7,O)+px(9,7,10,8,B)+px(8,9,11,6,B)+px(17,9,2,6,S)+px(11,8,2,4,G)+px(12,11,1,2,'#fff');
         s += px(9,11,2,2,O)+px(10,11,1,1,E)+px(15,11,2,2,O)+px(15,11,1,1,E);
-
-        s += px(9,15,10,7,B)+px(8,16,2,6,O)+px(18,16,2,5,O)+px(17,16,2,5,S);
-        s += px(11,15,5,5,G)+px(12,16,3,3,'#fde68a');
-        s += px(19,18,4,3,B)+px(22,17,3,2,S)+px(24,15,2,2,H);
-        s += px(9,21,3,3,S)+px(9,23,2,1,H)+px(15,21,3,3,S)+px(15,23,2,1,H);
-        s += px(8,24,12,1,O);
-
-        if (wearScarf) {
-          s += px(9,14,10,2,'#e11d48')+px(10,14,8,1,'#fb7185')+px(16,16,2,4,'#e11d48');
-        }
-        if (wearGlasses) {
-          s += '<rect x="8" y="10" width="4" height="4" fill="none" stroke="#111118" stroke-width="1"/>' +
-               '<rect x="14" y="10" width="4" height="4" fill="none" stroke="#111118" stroke-width="1"/>' +
-               px(12,11,2,1,'#111118');
-        }
-        if (wearCrown) {
-          s += px(10,4,8,2,'#fbbf24')+px(10,2,2,2,'#fde047')+px(13,2,2,2,'#fde047')+px(16,2,2,2,'#fde047')+px(13,4,2,1,'#ef4444');
-        }
-
+        s += px(9,15,10,7,B)+px(8,16,2,6,O)+px(18,16,2,5,O)+px(17,16,2,5,S)+px(11,15,5,5,G)+px(12,16,3,3,'#fde68a');
+        s += px(19,18,4,3,B)+px(22,17,3,2,S)+px(24,15,2,2,H)+px(9,21,3,3,S)+px(9,23,2,1,H)+px(15,21,3,3,S)+px(15,23,2,1,H)+px(8,24,12,1,O);
+        if (wearScarf) s += px(9,14,10,2,'#e11d48')+px(10,14,8,1,'#fb7185')+px(16,16,2,4,'#e11d48');
+        if (wearGlasses) s += '<rect x="8" y="10" width="4" height="4" fill="none" stroke="#111118" stroke-width="1"/><rect x="14" y="10" width="4" height="4" fill="none" stroke="#111118" stroke-width="1"/>' + px(12,11,2,1,'#111118');
+        if (wearCrown) s += px(10,4,8,2,'#fbbf24')+px(10,2,2,2,'#fde047')+px(13,2,2,2,'#fde047')+px(16,2,2,2,'#fde047')+px(13,4,2,1,'#ef4444');
         return s + '</svg>';
       }
 
-      // 4종 월간 보스 도트 SVG 렌더러
-      function bossSVG(defeated, bossId) {
+      function bossSVG(defeated, bossId, size) {
+        var sz = size || 56;
         if (defeated) {
-          return '<svg width="54" height="54" viewBox="0 0 20 20" shape-rendering="crispEdges">' +
-                 px(5,5,10,2,'#fbbf24')+px(4,7,12,8,'#d97706')+px(6,8,8,5,'#fde047')+px(8,9,4,3,'#fff') +
-                 '</svg>';
+          return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 20 20" shape-rendering="crispEdges">' +
+                 px(5,5,10,2,'#fbbf24')+px(4,7,12,8,'#d97706')+px(6,8,8,5,'#fde047')+px(8,9,4,3,'#fff') + '</svg>';
         }
         if (bossId === 'golem') {
-          // 1월: 작심삼일 빙결 골렘
-          return '<svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+          return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
                  px(6,2,2,3,'#7dd3fc')+px(6,1,1,2,'#e0f2fe')+px(11,1,2,3,'#38bdf8')+px(11,1,1,1,'#fff')+px(16,2,2,3,'#7dd3fc')+px(17,2,1,2,'#e0f2fe') +
                  px(5,4,14,15,'#111118')+px(2,8,20,10,'#111118')+px(5,18,5,4,'#111118')+px(14,18,5,4,'#111118') +
-                 px(7,6,10,4,'#0284c7')+px(7,6,8,1,'#bae6fd')+px(15,6,2,4,'#0369a1') +
-                 px(7,10,10,1,'#1e3a5f') +
+                 px(7,6,10,4,'#0284c7')+px(7,6,8,1,'#bae6fd')+px(15,6,2,4,'#0369a1')+px(7,10,10,1,'#1e3a5f') +
                  px(8,7,3,2,'#111118')+px(9,7,2,1,'#fde047')+px(13,7,3,2,'#111118')+px(13,7,2,1,'#fde047') +
                  px(3,10,3,6,'#38bdf8')+px(3,15,3,1,'#e0f2fe')+px(18,10,3,6,'#0369a1')+px(18,15,3,1,'#7dd3fc') +
                  px(7,11,10,6,'#0ea5e9')+px(14,11,3,6,'#0369a1')+px(10,13,4,2,'#bae6fd')+px(11,12,2,4,'#e0f2fe') +
-                 px(6,19,3,2,'#0284c7')+px(15,19,3,2,'#0369a1') +
-                 '</svg>';
+                 px(6,19,3,2,'#0284c7')+px(15,19,3,2,'#0369a1') + '</svg>';
         }
         if (bossId === 'knight') {
-          // 2월: 미루기 섀도우 나이트
-          return '<svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+          return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
                  px(10,1,4,2,'#e11d48')+px(12,2,5,2,'#e11d48')+px(15,3,2,2,'#fb7185')+px(11,1,2,1,'#fda4af') +
-                 px(4,5,2,2,'#cbd5e1')+px(16,5,2,2,'#cbd5e1') +
-                 px(6,4,10,9,'#111118')+px(4,6,2,3,'#111118')+px(16,6,2,3,'#111118') +
+                 px(4,5,2,2,'#cbd5e1')+px(16,5,2,2,'#cbd5e1')+px(6,4,10,9,'#111118')+px(4,6,2,3,'#111118')+px(16,6,2,3,'#111118') +
                  px(4,12,14,9,'#111118')+px(2,13,2,6,'#111118')+px(5,20,4,2,'#111118')+px(12,20,4,2,'#111118') +
-                 px(3,13,2,5,'#be123c')+px(3,13,1,4,'#e11d48') +
-                 px(7,5,8,6,'#334155')+px(7,5,3,3,'#64748b')+px(13,5,2,6,'#1e293b') +
+                 px(3,13,2,5,'#be123c')+px(3,13,1,4,'#e11d48')+px(7,5,8,6,'#334155')+px(7,5,3,3,'#64748b')+px(13,5,2,6,'#1e293b') +
                  px(7,8,8,2,'#0f172a')+px(8,8,2,1,'#fb7185')+px(12,8,2,1,'#fb7185')+px(8,9,1,1,'#e11d48')+px(13,9,1,1,'#e11d48') +
                  px(5,13,12,6,'#334155')+px(6,13,4,4,'#475569')+px(14,13,3,6,'#1e293b')+px(9,14,3,3,'#fbbf24')+px(10,15,1,1,'#e11d48') +
-                 px(6,19,2,2,'#1e293b')+px(13,19,2,2,'#1e293b') +
-                 px(16,13,3,3,'#475569')+px(19,3,4,12,'#111118')+px(20,4,2,10,'#cbd5e1')+px(20,4,1,10,'#f8fafc') +
-                 px(18,13,6,2,'#fbbf24')+px(20,15,2,3,'#78350f')+px(20,17,2,1,'#fbbf24') +
-                 '</svg>';
+                 px(6,19,2,2,'#1e293b')+px(13,19,2,2,'#1e293b')+px(16,13,3,3,'#475569')+px(19,3,4,12,'#111118')+px(20,4,2,10,'#cbd5e1')+px(20,4,1,10,'#f8fafc') +
+                 px(18,13,6,2,'#fbbf24')+px(20,15,2,3,'#78350f')+px(20,17,2,1,'#fbbf24') + '</svg>';
         }
         if (bossId === 'drake') {
-          // 3월: 방심의 화염 드레이크
-          return '<svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
-                 px(1,6,7,2,'#111118')+px(1,8,6,5,'#111118')+px(2,13,4,2,'#111118') +
-                 px(16,6,7,2,'#111118')+px(17,8,6,5,'#111118')+px(18,13,4,2,'#111118') +
+          return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+                 px(1,6,7,2,'#111118')+px(1,8,6,5,'#111118')+px(2,13,4,2,'#111118')+px(16,6,7,2,'#111118')+px(17,8,6,5,'#111118')+px(18,13,4,2,'#111118') +
                  px(2,8,5,4,'#ea580c')+px(2,9,3,2,'#fbbf24')+px(17,8,5,4,'#ea580c')+px(19,9,3,2,'#fbbf24') +
-                 px(7,2,2,4,'#fbbf24')+px(7,2,1,2,'#fef08a')+px(15,2,2,4,'#fbbf24')+px(16,2,1,2,'#fef08a') +
-                 px(11,1,2,4,'#f97316')+px(11,2,2,2,'#fde047') +
+                 px(7,2,2,4,'#fbbf24')+px(7,2,1,2,'#fef08a')+px(15,2,2,4,'#fbbf24')+px(16,2,1,2,'#fef08a')+px(11,1,2,4,'#f97316')+px(11,2,2,2,'#fde047') +
                  px(7,5,10,8,'#111118')+px(6,7,12,5,'#111118')+px(6,13,12,7,'#111118')+px(7,19,4,3,'#111118')+px(13,19,4,3,'#111118') +
-                 px(8,6,8,6,'#dc2626')+px(7,8,10,4,'#b91c1c')+px(8,6,4,2,'#ef4444') +
-                 px(8,8,3,2,'#111118')+px(9,8,2,1,'#fde047')+px(13,8,3,2,'#111118')+px(13,8,2,1,'#fde047') +
-                 px(9,10,6,2,'#ef4444')+px(10,11,1,1,'#450a0a')+px(13,11,1,1,'#450a0a') +
-                 px(7,13,10,6,'#b91c1c')+px(9,13,6,5,'#f97316')+px(10,14,4,4,'#fbbf24')+px(11,15,2,2,'#fef08a') +
-                 px(8,19,2,2,'#991b1b')+px(7,21,3,1,'#fbbf24')+px(14,19,2,2,'#991b1b')+px(14,21,3,1,'#fbbf24') +
-                 px(17,17,3,2,'#b91c1c')+px(19,15,3,3,'#f97316')+px(20,14,2,2,'#fde047') +
-                 '</svg>';
+                 px(8,6,8,6,'#dc2626')+px(7,8,10,4,'#b91c1c')+px(8,6,4,2,'#ef4444')+px(8,8,3,2,'#111118')+px(9,8,2,1,'#fde047')+px(13,8,3,2,'#111118')+px(13,8,2,1,'#fde047') +
+                 px(9,10,6,2,'#ef4444')+px(10,11,1,1,'#450a0a')+px(13,11,1,1,'#450a0a')+px(7,13,10,6,'#b91c1c')+px(9,13,6,5,'#f97316')+px(10,14,4,4,'#fbbf24')+px(11,15,2,2,'#fef08a') +
+                 px(8,19,2,2,'#991b1b')+px(7,21,3,1,'#fbbf24')+px(14,19,2,2,'#991b1b')+px(14,21,3,1,'#fbbf24')+px(17,17,3,2,'#b91c1c')+px(19,15,3,3,'#f97316')+px(20,14,2,2,'#fde047') + '</svg>';
         }
-        // 12월(기본): 게으름 슬라임킹
-        return '<svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
+        return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" shape-rendering="crispEdges">' +
                px(8,2,8,3,'#fbbf24')+px(8,1,2,1,'#fde047')+px(11,1,2,1,'#fde047')+px(14,1,2,1,'#fde047')+px(11,3,2,1,'#ef4444') +
                px(6,5,12,2,'#111118')+px(4,7,2,4,'#111118')+px(18,7,2,4,'#111118')+px(2,11,2,7,'#111118')+px(20,11,2,7,'#111118')+px(4,18,16,2,'#111118') +
                px(6,7,12,11,'#7e22ce')+px(4,11,16,7,'#9333ea')+px(6,9,4,3,'#c084fc') +
                px(7,12,3,2,'#fde047')+px(14,12,3,2,'#fde047')+px(8,12,1,1,'#ef4444')+px(15,12,1,1,'#ef4444') +
-               px(9,16,6,1,'#1e1b4b')+px(10,15,1,1,'#fff')+px(13,15,1,1,'#fff') +
-               '</svg>';
+               px(9,16,6,1,'#1e1b4b')+px(10,15,1,1,'#fff')+px(13,15,1,1,'#fff') + '</svg>';
+      }
+
+      function propSVG(id, scale) {
+        var k = scale || 1;
+        if (id === 'magic_circle') return '<svg width="' + (120 * k) + '" height="' + (28 * k) + '" viewBox="0 0 170 32"><ellipse cx="85" cy="16" rx="76" ry="12" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10 4"/><ellipse cx="85" cy="16" rx="44" ry="7" fill="none" stroke="#6366f1" stroke-width="2"/></svg>';
+        if (id === 'meat') return '<svg width="' + (36 * k) + '" height="' + (28 * k) + '" viewBox="0 0 18 14" shape-rendering="crispEdges">' + px(1,6,16,2,'#e2e8f0')+px(4,3,10,8,'#dc2626')+px(5,4,8,6,'#ef4444')+px(6,5,3,2,'#fca5a5') + '</svg>';
+        if (id === 'campfire') return '<svg width="' + (32 * k) + '" height="' + (34 * k) + '" viewBox="0 0 16 17" shape-rendering="crispEdges">' + px(2,13,12,2,'#78350f')+px(4,12,8,2,'#92400e')+px(4,6,8,6,'#f97316')+px(6,3,4,6,'#fbbf24')+px(7,8,2,3,'#fef08a') + '</svg>';
+        if (id === 'chest') return '<svg width="' + (32 * k) + '" height="' + (26 * k) + '" viewBox="0 0 16 13" shape-rendering="crispEdges">' + px(2,4,12,8,'#92400e')+px(2,3,12,2,'#fbbf24')+px(2,7,12,1,'#fbbf24')+px(7,6,2,3,'#fde047') + '</svg>';
+        if (id === 'crystal') return '<svg width="' + (24 * k) + '" height="' + (34 * k) + '" viewBox="0 0 12 17" shape-rendering="crispEdges">' + px(4,1,4,4,'#7dd3fc')+px(2,5,8,9,'#0284c7')+px(3,6,4,6,'#38bdf8')+px(4,14,4,2,'#0369a1') + '</svg>';
+        if (id === 'torch') return '<svg width="' + (16 * k) + '" height="' + (38 * k) + '" viewBox="0 0 8 19" shape-rendering="crispEdges">' + px(3,8,2,10,'#78350f')+px(2,3,4,5,'#f97316')+px(3,1,2,4,'#fde047') + '</svg>';
+        if (id === 'flower') return '<svg width="' + (22 * k) + '" height="' + (28 * k) + '" viewBox="0 0 11 14" shape-rendering="crispEdges">' + px(2,9,7,4,'#b45309')+px(5,5,1,4,'#16a34a')+px(3,2,5,3,'#ec4899')+px(5,3,1,1,'#fde047') + '</svg>';
+        if (id === 'banner') return '<svg width="' + (24 * k) + '" height="' + (42 * k) + '" viewBox="0 0 12 24" shape-rendering="crispEdges">' + px(2,1,2,23,'#475569')+px(4,2,7,9,'#4f46e5')+px(5,4,4,4,'#fbbf24') + '</svg>';
+        return '';
+      }
+
+      function itemSVG(id) {
+        if (id === 'freeze') return '<svg width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">' + px(4,2,8,2,'#0284c7')+px(3,4,10,6,'#38bdf8')+px(4,10,8,2,'#0284c7')+px(6,12,4,2,'#0369a1')+px(6,5,4,4,'#e0f2fe')+px(7,4,2,6,'#fff') + '</svg>';
+        if (id === 'snack') return '<svg width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">' + px(2,7,12,6,'#b45309')+px(3,6,10,2,'#f97316')+px(4,5,8,2,'#fbbf24')+px(6,3,4,2,'#fde68a')+px(5,9,2,2,'#78350f')+px(9,10,2,1,'#78350f') + '</svg>';
+        if (id === 'toy') return '<svg width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">' + px(5,2,6,2,'#4f46e5')+px(3,4,10,8,'#6366f1')+px(5,12,6,2,'#4f46e5')+px(5,4,4,3,'#a5b4fc')+px(6,5,2,1,'#fff')+px(4,8,8,2,'#fde047') + '</svg>';
+        return '<svg width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">' + px(9,1,2,2,'#fde047')+px(8,2,2,2,'#f97316')+px(7,4,2,2,'#78350f')+px(4,6,8,7,'#1e293b')+px(3,7,10,5,'#334155')+px(5,7,2,2,'#94a3b8')+px(6,10,4,2,'#ef4444') + '</svg>';
       }
 
       function bgSVG(id) {
         if (id === 'cave') {
           return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
-                 '<rect width="400" height="248" fill="#1e1318"/>' +
-                 '<polygon points="0,0 130,0 70,115 0,150" fill="#130b0e"/><polygon points="400,0 270,0 330,120 400,155" fill="#130b0e"/>' +
+                 '<rect width="400" height="248" fill="#1e1318"/><polygon points="0,0 130,0 70,115 0,150" fill="#130b0e"/><polygon points="400,0 270,0 330,120 400,155" fill="#130b0e"/>' +
                  '<rect x="175" y="0" width="50" height="190" fill="#7c2d12"/><rect x="188" y="0" width="24" height="190" fill="#ea580c"/><rect x="196" y="0" width="8" height="190" fill="#fbbf24"/>' +
                  '<rect x="0" y="182" width="400" height="66" fill="#3a1c17"/><rect x="0" y="182" width="400" height="7" fill="#9a3412"/>' +
                  '<rect x="40" y="150" width="14" height="32" fill="#dc2626"/><rect x="44" y="140" width="6" height="12" fill="#fbbf24"/>' +
-                 '<rect x="332" y="144" width="16" height="38" fill="#b91c1c"/><rect x="336" y="134" width="8" height="12" fill="#fb923c"/>' +
-                 '<circle cx="80" cy="80" r="3" fill="#fbbf24"/><circle cx="310" cy="95" r="2.5" fill="#fb923c"/>' +
-                 '</svg>';
+                 '<rect x="332" y="144" width="16" height="38" fill="#b91c1c"/><rect x="336" y="134" width="8" height="12" fill="#fb923c"/></svg>';
         }
         if (id === 'sky') {
           return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
@@ -1430,42 +1794,30 @@
                  '<rect x="32" y="36" width="76" height="16" fill="#fff"/><rect x="292" y="42" width="82" height="16" fill="#fff"/>' +
                  '<rect x="135" y="96" width="130" height="92" fill="#f1f5f9"/><rect x="148" y="66" width="24" height="32" fill="#cbd5e1"/><rect x="228" y="66" width="24" height="32" fill="#cbd5e1"/>' +
                  '<polygon points="145,66 160,38 175,66" fill="#4f46e5"/><polygon points="225,66 240,38 255,66" fill="#4f46e5"/>' +
-                 '<rect x="192" y="128" width="16" height="44" fill="#fbbf24"/>' +
-                 '<rect x="0" y="184" width="400" height="64" fill="#ffffff"/><rect x="0" y="180" width="400" height="8" fill="#e0f2fe"/>' +
-                 '</svg>';
+                 '<rect x="192" y="128" width="16" height="44" fill="#fbbf24"/><rect x="0" y="184" width="400" height="64" fill="#fff"/><rect x="0" y="180" width="400" height="8" fill="#e0f2fe"/></svg>';
         }
         if (id === 'snow') {
           return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
-                 '<rect width="400" height="248" fill="#1e293b"/>' +
-                 '<path d="M0,60 Q100,20 200,55 T400,45 L400,82 Q300,90 200,72 T0,85 Z" fill="#2dd4bf" opacity="0.28"/>' +
+                 '<rect width="400" height="248" fill="#1e293b"/><path d="M0,60 Q100,20 200,55 T400,45 L400,82 Q300,90 200,72 T0,85 Z" fill="#2dd4bf" opacity="0.28"/>' +
                  '<polygon points="0,190 110,58 220,190" fill="#475569"/><polygon points="110,58 76,98 144,98" fill="#f8fafc"/>' +
                  '<polygon points="170,190 305,46 400,190" fill="#64748b"/><polygon points="305,46 270,88 340,88" fill="#f8fafc"/>' +
                  '<rect x="0" y="184" width="400" height="64" fill="#f1f5f9"/><rect x="0" y="184" width="400" height="6" fill="#bae6fd"/>' +
-                 '<rect x="38" y="148" width="18" height="36" fill="#0f766e"/><rect x="42" y="140" width="10" height="10" fill="#fff"/>' +
-                 '<circle cx="70" cy="40" r="2.5" fill="#fff"/><circle cx="190" cy="30" r="2" fill="#fff"/><circle cx="345" cy="60" r="3" fill="#fff"/>' +
-                 '</svg>';
+                 '<rect x="38" y="148" width="18" height="36" fill="#0f766e"/><rect x="42" y="140" width="10" height="10" fill="#fff"/></svg>';
         }
         if (id === 'atlantis') {
           return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
                  '<rect width="400" height="248" fill="#0e7490"/><rect y="0" width="400" height="80" fill="#0891b2"/>' +
-                 '<polygon points="60,0 110,0 170,190 90,190" fill="#67e8f9" opacity="0.18"/>' +
-                 '<polygon points="240,0 290,0 330,190 250,190" fill="#67e8f9" opacity="0.15"/>' +
-                 '<rect x="50" y="110" width="22" height="80" fill="#e2e8f0"/><rect x="44" y="102" width="34" height="10" fill="#cbd5e1"/>' +
-                 '<rect x="328" y="100" width="22" height="90" fill="#e2e8f0"/><rect x="322" y="92" width="34" height="10" fill="#cbd5e1"/>' +
+                 '<polygon points="60,0 110,0 170,190 90,190" fill="#67e8f9" opacity="0.18"/><polygon points="240,0 290,0 330,190 250,190" fill="#67e8f9" opacity="0.15"/>' +
+                 '<rect x="50" y="110" width="22" height="80" fill="#e2e8f0"/><rect x="328" y="100" width="22" height="90" fill="#e2e8f0"/>' +
                  '<rect x="0" y="184" width="400" height="64" fill="#155e75"/><rect x="0" y="184" width="400" height="6" fill="#22d3ee"/>' +
-                 '<circle cx="95" cy="140" r="5" fill="#a5f3fc" opacity="0.7"/><circle cx="290" cy="120" r="4" fill="#a5f3fc" opacity="0.7"/>' +
-                 '<rect x="120" y="164" width="12" height="20" fill="#f43f5e"/><rect x="268" y="160" width="12" height="24" fill="#f472b6"/>' +
-                 '</svg>';
+                 '<rect x="120" y="164" width="12" height="20" fill="#f43f5e"/><rect x="268" y="160" width="12" height="24" fill="#f472b6"/></svg>';
         }
         if (id === 'pyramid') {
           return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
-                 '<rect width="400" height="248" fill="#f59e0b"/><rect y="0" width="400" height="88" fill="#ea580c"/>' +
-                 '<circle cx="315" cy="64" r="24" fill="#fef08a"/>' +
+                 '<rect width="400" height="248" fill="#f59e0b"/><rect y="0" width="400" height="88" fill="#ea580c"/><circle cx="315" cy="64" r="24" fill="#fef08a"/>' +
                  '<polygon points="40,188 155,72 270,188" fill="#b45309"/><polygon points="155,72 155,188 270,188" fill="#d97706"/>' +
                  '<polygon points="210,188 300,104 390,188" fill="#92400e"/><polygon points="300,104 300,188 390,188" fill="#b45309"/>' +
-                 '<rect x="0" y="184" width="400" height="64" fill="#fde68a"/><rect x="0" y="184" width="400" height="6" fill="#f59e0b"/>' +
-                 '<rect x="34" y="138" width="8" height="46" fill="#78350f"/><rect x="22" y="128" width="32" height="12" fill="#15803d"/>' +
-                 '</svg>';
+                 '<rect x="0" y="184" width="400" height="64" fill="#fde68a"/><rect x="0" y="184" width="400" height="6" fill="#f59e0b"/></svg>';
         }
         return '<svg viewBox="0 0 400 248" preserveAspectRatio="none" width="100%" height="100%">' +
                '<rect width="400" height="248" fill="#7dd3fc"/><rect x="0" y="0" width="400" height="72" fill="#38bdf8"/>' +
@@ -1473,56 +1825,42 @@
                '<polygon points="0,182 95,120 200,182" fill="#86efac"/><polygon points="180,182 300,112 400,182" fill="#4ade80"/>' +
                '<rect x="0" y="182" width="400" height="66" fill="#22c55e"/><rect x="0" y="182" width="400" height="7" fill="#16a34a"/>' +
                '<rect x="36" y="166" width="8" height="16" fill="#78350f"/><rect x="52" y="166" width="8" height="16" fill="#78350f"/><rect x="32" y="170" width="32" height="4" fill="#92400e"/>' +
-               '<rect x="320" y="174" width="6" height="6" fill="#fde047"/><rect x="340" y="176" width="6" height="6" fill="#f472b6"/>' +
-               '</svg>';
+               '<rect x="320" y="174" width="6" height="6" fill="#fde047"/><rect x="340" y="176" width="6" height="6" fill="#f472b6"/></svg>';
       }
 
       function renderHabitatProps() {
         var ep = state.equippedProps || [];
         var h = '';
-        if (ep.indexOf('magic_circle') >= 0) {
-          h += '<div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);opacity:0.9;">' +
-               '<svg width="170" height="32" viewBox="0 0 170 32"><ellipse cx="85" cy="16" rx="78" ry="12" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 4"/></svg></div>';
-        }
-        if (ep.indexOf('meat') >= 0) {
-          h += '<div style="position:absolute;bottom:2px;left:18px;">' +
-               '<svg width="36" height="28" viewBox="0 0 18 14" shape-rendering="crispEdges">' + px(1,6,16,2,'#fff')+px(4,3,10,8,'#dc2626')+px(5,4,8,6,'#ef4444')+px(6,5,3,2,'#fca5a5') + '</svg></div>';
-        }
-        if (ep.indexOf('campfire') >= 0) {
-          h += '<div style="position:absolute;bottom:2px;right:20px;animation:flameFlicker 0.8s infinite;">' +
-               '<svg width="32" height="34" viewBox="0 0 16 17" shape-rendering="crispEdges">' + px(2,13,12,2,'#78350f')+px(4,12,8,2,'#92400e')+px(4,6,8,6,'#f97316')+px(6,3,4,6,'#fbbf24')+px(7,8,2,3,'#fef08a') + '</svg></div>';
-        }
-        if (ep.indexOf('chest') >= 0) {
-          h += '<div style="position:absolute;bottom:4px;left:58px;">' +
-               '<svg width="32" height="26" viewBox="0 0 16 13" shape-rendering="crispEdges">' + px(2,4,12,8,'#92400e')+px(2,3,12,2,'#fbbf24')+px(2,7,12,1,'#fbbf24')+px(7,6,2,3,'#fde047') + '</svg></div>';
-        }
-        if (ep.indexOf('crystal') >= 0) {
-          h += '<div style="position:absolute;bottom:14px;right:62px;">' +
-               '<svg width="24" height="34" viewBox="0 0 12 17" shape-rendering="crispEdges">' + px(4,1,4,4,'#7dd3fc')+px(2,5,8,9,'#0284c7')+px(3,6,4,6,'#38bdf8')+px(4,14,4,2,'#0369a1') + '</svg></div>';
-        }
-        if (ep.indexOf('torch') >= 0) {
-          h += '<div style="position:absolute;bottom:10px;left:6px;"><svg width="16" height="38" viewBox="0 0 8 19" shape-rendering="crispEdges">' + px(3,8,2,10,'#78350f')+px(2,3,4,5,'#f97316')+px(3,1,2,4,'#fde047') + '</svg></div>';
-        }
-        if (ep.indexOf('flower') >= 0) {
-          h += '<div style="position:absolute;bottom:2px;right:92px;"><svg width="22" height="28" viewBox="0 0 11 14" shape-rendering="crispEdges">' + px(2,9,7,4,'#b45309')+px(5,5,1,4,'#16a34a')+px(3,2,5,3,'#ec4899')+px(5,3,1,1,'#fde047') + '</svg></div>';
-        }
-        if (ep.indexOf('banner') >= 0) {
-          h += '<div style="position:absolute;bottom:6px;right:4px;"><svg width="24" height="48" viewBox="0 0 12 24" shape-rendering="crispEdges">' + px(2,1,2,23,'#475569')+px(4,2,7,9,'#4f46e5')+px(5,4,4,4,'#fbbf24') + '</svg></div>';
-        }
+        if (ep.indexOf('magic_circle') >= 0) h += '<div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);opacity:0.9;">' + propSVG('magic_circle', 1.4) + '</div>';
+        if (ep.indexOf('meat') >= 0) h += '<div style="position:absolute;bottom:2px;left:18px;">' + propSVG('meat', 1) + '</div>';
+        if (ep.indexOf('campfire') >= 0) h += '<div style="position:absolute;bottom:2px;right:20px;animation:flameFlicker 0.8s infinite;">' + propSVG('campfire', 1) + '</div>';
+        if (ep.indexOf('chest') >= 0) h += '<div style="position:absolute;bottom:4px;left:58px;">' + propSVG('chest', 1) + '</div>';
+        if (ep.indexOf('crystal') >= 0) h += '<div style="position:absolute;bottom:14px;right:62px;">' + propSVG('crystal', 1) + '</div>';
+        if (ep.indexOf('torch') >= 0) h += '<div style="position:absolute;bottom:10px;left:6px;">' + propSVG('torch', 1) + '</div>';
+        if (ep.indexOf('flower') >= 0) h += '<div style="position:absolute;bottom:2px;right:92px;">' + propSVG('flower', 1) + '</div>';
+        if (ep.indexOf('banner') >= 0) h += '<div style="position:absolute;bottom:6px;right:4px;">' + propSVG('banner', 1.1) + '</div>';
         document.getElementById('habitat-props-layer').innerHTML = h;
       }
 
+      // =====================================================================
+      // 공통 UI / 언어 동기화
+      // =====================================================================
       function applyStaticI18n() {
         var t = T();
+        var m = MONTH + 1;
         document.documentElement.lang = state.lang;
-        document.getElementById('header-date').textContent = t.date + ' • ' + t.brand;
+        document.title = t.brand;
+        var appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+        if (appleTitle) appleTitle.setAttribute('content', t.brand);
+
+        document.getElementById('header-date').textContent = _DATE_BASE + ' (' + (state.lang === 'ja' ? _WD_JA : _WD_KO) + ') • ' + t.brand;
         document.getElementById('header-title').textContent = t.tabs[currentTab];
         document.getElementById('nav-quests').textContent = t.tabs.quests;
         document.getElementById('nav-timetable').textContent = t.tabs.timetable;
         document.getElementById('nav-stats').textContent = t.tabs.stats;
         document.getElementById('nav-nest').textContent = t.tabs.nest;
 
-        document.getElementById('monthly-card-title').textContent = t.monthlyTitle;
+        document.getElementById('monthly-card-title').textContent = fmtStr(t.monthlyTitle, { m: m });
         document.getElementById('cal-open-label').textContent = t.calOpen;
         document.getElementById('btn-reset-period').textContent = t.reset;
         document.getElementById('add-quest-title').textContent = t.addQuestTitle;
@@ -1534,24 +1872,35 @@
           b.textContent = t.periods[b.getAttribute('data-period')];
         });
 
-        var catOpts = '';
-        Object.keys(CATS).forEach(function (k) {
-          catOpts += '<option value="' + k + '">' + (state.lang === 'ja' ? CATS[k].ja : CATS[k].ko) + '</option>';
-        });
+        var catOpts = Object.keys(CATS).map(function (k) {
+          return '<option value="' + k + '">' + (state.lang === 'ja' ? CATS[k].ja : CATS[k].ko) + '</option>';
+        }).join('');
+        var prevAddCat = document.getElementById('q-input-cat').value;
         document.getElementById('q-input-cat').innerHTML = catOpts;
+        if (prevAddCat) document.getElementById('q-input-cat').value = prevAddCat;
         document.getElementById('b-cat').innerHTML = catOpts;
+        document.getElementById('qe-cat').innerHTML = catOpts;
 
-        var perOpts = '';
-        QUEST_PERIOD_ORDER.forEach(function (p) {
-          perOpts += '<option value="' + p + '">' + t.periods[p] + '</option>';
-        });
+        var perOpts = QUEST_PERIOD_ORDER.map(function (p) {
+          return '<option value="' + p + '">' + t.periods[p] + '</option>';
+        }).join('');
+        var prevAddPer = document.getElementById('q-input-period').value;
         document.getElementById('q-input-period').innerHTML = perOpts;
+        document.getElementById('q-input-period').value = prevAddPer || currentPeriod;
+        document.getElementById('qe-period').innerHTML = perOpts;
 
-        var dayOpts = '';
-        t.days.forEach(function (d, idx) {
-          dayOpts += '<option value="' + idx + '">' + d + '</option>';
-        });
-        document.getElementById('b-day').innerHTML = dayOpts;
+        document.getElementById('qe-modal-title').textContent = t.qeTitle;
+        document.getElementById('qe-lbl-title').textContent = t.qeLblTitle;
+        document.getElementById('qe-lbl-cat').textContent = t.qeLblCat;
+        document.getElementById('qe-lbl-xp').textContent = t.qeLblXp;
+        document.getElementById('qe-lbl-period').textContent = t.qeLblPeriod;
+        document.getElementById('qe-note').textContent = t.qeNote;
+        document.getElementById('qe-btn-save').textContent = t.btnUpdate;
+        document.getElementById('qe-btn-del').textContent = t.btnDelete;
+
+        document.getElementById('b-day').innerHTML = t.days.map(function (d, idx) {
+          return '<option value="' + idx + '">' + d + '</option>';
+        }).join('');
 
         document.getElementById('tt-hint').textContent = t.ttHint;
         document.getElementById('btn-add-block').textContent = t.addBlockBtn;
@@ -1569,11 +1918,13 @@
         document.getElementById('stat-period-title').textContent = t.statPeriodTitle;
 
         document.getElementById('nest-attr-hint').textContent = t.attrHint;
-        document.getElementById('boss-section-title').textContent = '⚔️ ' + t.bossTitle;
+        document.getElementById('boss-section-title').textContent = '⚔️ ' + fmtStr(t.bossTitle, { m: m });
         document.getElementById('boss-name').textContent = getBossFullName();
+        document.getElementById('badges-title').textContent = t.badgesTitle;
         document.getElementById('shop-title').textContent = '🛒 ' + t.shopTitle;
         document.getElementById('shop-tab-bgs').textContent = t.shopBgs;
         document.getElementById('shop-tab-props').textContent = t.shopProps;
+        document.getElementById('shop-tab-items').textContent = t.shopItems;
         document.getElementById('log-title').textContent = t.logTitle;
 
         document.getElementById('set-title').textContent = '⚙️ ' + t.setTitle;
@@ -1587,6 +1938,7 @@
         document.getElementById('rst-desc').textContent = t.rstDesc;
         document.getElementById('rst-cancel').textContent = t.cancel;
         document.getElementById('rst-confirm').textContent = t.confirm;
+        document.getElementById('cf-cancel').textContent = t.cancel;
 
         document.getElementById('cal-kpi-avg-l').textContent = t.calAvgL;
         document.getElementById('cal-kpi-perf-l').textContent = t.calPerfL;
@@ -1631,17 +1983,97 @@
       };
 
       // =====================================================================
-      // TAB 1: 퀘스트 (일일 + 월~일 필터링 & 전체 요일 보기 토글)
+      // 보상 지급 / 회수 (무한 파밍 방지)
+      // =====================================================================
+      function grantBossClearReward() {
+        var t = T();
+        state.bossCleared = true;
+        var hasBadge = state.badges.some(function (b) { return b.monthKey === MONTH_KEY; });
+        if (!hasBadge) {
+          state.gold += BOSS_CLEAR_GOLD;
+          state.badges.push({ monthKey: MONTH_KEY, bossId: getCurrentBoss().id, clearedAt: TODAY_DATE_KEY });
+          showToast('🎉 ' + t.toastBossDown);
+          return true;
+        }
+        return false;
+      }
+
+      function getRollbackData(q) {
+        return q.lastReward || {
+          xp: q.xp, gold: getQuestGold(q), category: q.category,
+          bossDmg: (!state.bossCleared ? q.xp : 0), bossBonus: 0, badgeAdded: false,
+          monthKey: MONTH_KEY, logId: null
+        };
+      }
+
+      function getRollbackGoldNeed(r) {
+        var need = r.gold || 0;
+        if (r.monthKey === MONTH_KEY && r.badgeAdded) {
+          need += (r.bossBonus || BOSS_CLEAR_GOLD);
+        }
+        return need;
+      }
+
+      function rollbackQuestReward(q) {
+        var r = getRollbackData(q);
+        state.xp = Math.max(0, state.xp - (r.xp || 0));
+        state.gold = Math.max(0, state.gold - (r.gold || 0));
+        if (r.category && state.catDone[r.category]) {
+          state.catDone[r.category] = Math.max(0, state.catDone[r.category] - 1);
+        }
+        if (r.monthKey === MONTH_KEY) {
+          if (r.badgeAdded) {
+            state.badges = state.badges.filter(function (b) { return b.monthKey !== MONTH_KEY; });
+            state.bossCleared = false;
+            state.gold = Math.max(0, state.gold - (r.bossBonus || BOSS_CLEAR_GOLD));
+          }
+          if (r.bossDmg > 0 && !state.bossCleared) {
+            state.bossHp = Math.min(BOSS_MAX_HP, state.bossHp + r.bossDmg);
+          }
+        }
+        if (r.logId) {
+          state.logs = state.logs.filter(function (l) { return l.id !== r.logId; });
+        }
+        q.lastReward = null;
+        q.doneKey = null;
+      }
+
+      function pushLog(title, meta) {
+        var now = new Date();
+        var hm = _pad(now.getHours()) + ':' + _pad(now.getMinutes());
+        var logId = 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        state.logs.unshift({ id: logId, text: title, meta: meta, time: hm });
+        if (state.logs.length > 30) state.logs.pop();
+        return logId;
+      }
+
+      // =====================================================================
+      // TAB 1: 퀘스트 (스타터 팩 / 요일 필터 / 수정 / 되돌리기)
       // =====================================================================
       window.setPeriod = function (p) {
         currentPeriod = p;
         document.getElementById('q-input-period').value = p;
         renderQuests();
       };
+      window.toggleShowAllDays = function () { showAllDays = !showAllDays; renderQuests(); };
 
-      window.toggleShowAllDays = function () {
-        showAllDays = !showAllDays;
-        renderQuests();
+      window.applyStarterPack = function (packId) {
+        var pack = STARTER_PACKS.filter(function (p) { return p.id === packId; })[0];
+        if (!pack) return;
+        var base = Date.now();
+        pack.quests.forEach(function (item, idx) {
+          state.quests.push({
+            id: 'q_' + (base + idx),
+            title: state.lang === 'ja' ? item.ja : item.ko,
+            category: item.category,
+            xp: item.xp,
+            period: item.period,
+            done: false, doneKey: null, lastReward: null
+          });
+        });
+        currentPeriod = 'daily';
+        syncToday(); save(); renderQuests();
+        showToast(T().toastStarterApplied);
       };
 
       function renderQuests() {
@@ -1650,6 +2082,13 @@
         var ms = getMonthStats(YEAR, MONTH);
         document.getElementById('sum-perfect').textContent = t.perfect + ' ' + ms.perfect + t.dayUnit;
         document.getElementById('sum-streak').textContent = t.streak + ' ' + ms.streak + t.dayUnit;
+        var freezeEl = document.getElementById('sum-freeze');
+        if (state.streakFreeze > 0) {
+          freezeEl.style.display = 'inline-block';
+          freezeEl.textContent = '❄ ' + state.streakFreeze;
+        } else {
+          freezeEl.style.display = 'none';
+        }
         document.getElementById('sum-avg').textContent = t.avg + ' ' + ms.avg + '%';
 
         document.querySelectorAll('.seg-btn[data-period]').forEach(function (b) {
@@ -1659,7 +2098,9 @@
         var filterBar = document.getElementById('day-filter-bar');
         if (currentPeriod === 'daily') {
           filterBar.style.display = 'flex';
-          document.getElementById('day-filter-info').textContent = showAllDays ? t.dayFilterAll : t.dayFilterToday;
+          document.getElementById('day-filter-info').textContent = showAllDays
+            ? t.dayFilterAll
+            : fmtStr(t.dayFilterToday, { wd: state.lang === 'ja' ? _WD_JA : _WD_KO });
           var tbtn = document.getElementById('btn-toggle-all-days');
           tbtn.textContent = showAllDays ? t.btnHideOtherDays : t.btnShowAllDays;
           tbtn.classList.toggle('active', showAllDays);
@@ -1683,13 +2124,23 @@
 
         var el = document.getElementById('quest-list');
         if (!viewList.length) {
-          el.innerHTML = '<div class="px-card-soft"><div style="font-size:24px;margin-bottom:6px;">🥚</div><div style="font-size:12px;font-weight:800;color:var(--ink-sub);line-height:1.4;">' + t.emptyQuests + '</div></div>';
+          var starterHtml = '';
+          if (state.quests.length === 0) {
+            starterHtml = '<div class="starter-title">' + t.starterTitle + '</div><div class="starter-grid">' +
+              STARTER_PACKS.map(function (pk) {
+                return '<button type="button" class="starter-btn" onclick="applyStarterPack(\'' + pk.id + '\')">' +
+                  '<div><div class="starter-btn-name">' + (state.lang === 'ja' ? pk.jaName : pk.koName) + '</div>' +
+                  '<div class="starter-btn-desc">' + (state.lang === 'ja' ? pk.jaDesc : pk.koDesc) + '</div></div>' +
+                  '<span class="starter-btn-cta">' + t.starterCta + '</span></button>';
+              }).join('') + '</div>';
+          }
+          el.innerHTML = '<div class="px-card-soft"><div style="font-size:24px;margin-bottom:6px;">🥚</div><div style="font-size:12px;font-weight:800;color:var(--ink-sub);line-height:1.4;">' + t.emptyQuests + '</div>' + starterHtml + '</div>';
           return;
         }
         el.innerHTML = viewList.map(function (q) {
           var m = CATS[q.category] || CATS['study'];
           var catLabel = state.lang === 'ja' ? m.ja : m.ko;
-          var gold = q.period === 'monthly' ? 120 : (q.period === 'weekly' ? 45 : Math.max(10, Math.round(q.xp * 0.6)));
+          var gold = getQuestGold(q);
           var isOtherDay = isWeekdayKey(q.period) && q.period !== TODAY_KEY;
           var dayBadge = isWeekdayKey(q.period)
             ? '<span class="q-tag" style="background:' + (isOtherDay ? '#f1f5f9;color:#475569;' : '#dcfce7;color:#065f46;') + '">' + t.periods[q.period] + '</span>'
@@ -1698,14 +2149,16 @@
             '<button type="button" class="quest-check" onclick="toggleQuest(\'' + q.id + '\', event)">' + (q.done ? '✓' : '') + '</button>' +
             '<button type="button" class="quest-body" onclick="toggleQuest(\'' + q.id + '\', event)">' +
               '<div class="quest-title">' + esc(q.title) + '</div>' +
-              '<div class="quest-meta">' +
-                dayBadge +
+              '<div class="quest-meta">' + dayBadge +
                 '<span class="q-tag" style="background:' + m.soft + ';color:' + m.text + ';">' + catLabel + '</span>' +
                 '<span class="q-tag" style="background:#eef2ff;color:#3730a3;">+' + q.xp + ' XP</span>' +
                 '<span class="q-tag" style="background:#fef3c7;color:#92400e;">+' + gold + 'G</span>' +
               '</div>' +
             '</button>' +
-            '<button type="button" class="quest-del" onclick="deleteQuest(\'' + q.id + '\')">✕</button>' +
+            '<div class="quest-actions">' +
+              '<button type="button" class="quest-edit" onclick="openQuestEditModal(\'' + q.id + '\')" aria-label="edit">✎</button>' +
+              '<button type="button" class="quest-del" onclick="deleteQuest(\'' + q.id + '\')" aria-label="delete">✕</button>' +
+            '</div>' +
           '</div>';
         }).join('');
       }
@@ -1714,40 +2167,57 @@
         var t = T();
         var q = state.quests.filter(function (x) { return x.id === id; })[0];
         if (!q) return;
-        q.done = !q.done;
+
         if (q.done) {
-          var gold = q.period === 'monthly' ? 120 : (q.period === 'weekly' ? 45 : Math.max(10, Math.round(q.xp * 0.6)));
+          var needGold = getRollbackGoldNeed(getRollbackData(q));
+          if (state.gold < needGold) {
+            showToast(fmtStr(t.toastUncheckNoGold, { need: needGold }));
+            return;
+          }
+        }
+
+        q.done = !q.done;
+
+        var x = window.innerWidth / 2, y = window.innerHeight / 2;
+        if (evt && evt.currentTarget && evt.currentTarget.getBoundingClientRect) {
+          var r = evt.currentTarget.getBoundingClientRect();
+          x = r.left + r.width / 2; y = r.top;
+        }
+
+        if (q.done) {
+          var gold = getQuestGold(q);
           var beforeLv = getLevel(state.xp).lv;
           state.xp += q.xp;
           state.gold += gold;
           state.catDone[q.category] = (state.catDone[q.category] || 0) + 1;
 
+          var bossDmg = 0, bossBonus = 0, badgeAdded = false;
           var msg = '+' + q.xp + 'XP +' + gold + 'G';
-          if (!state.bossCleared) {
-            state.bossHp = Math.max(0, state.bossHp - q.xp);
+          if (!state.bossCleared && state.bossHp > 0) {
+            bossDmg = Math.min(state.bossHp, q.xp);
+            state.bossHp = Math.max(0, state.bossHp - bossDmg);
             bossHitAnim = true;
             setTimeout(function () { bossHitAnim = false; }, 400);
-            msg += ' · -' + q.xp + 'HP';
+            msg += ' · -' + bossDmg + 'HP';
             if (state.bossHp === 0) {
-              state.bossCleared = true;
-              state.gold += 300;
-              showToast('🎉 ' + t.toastBossDown);
+              badgeAdded = grantBossClearReward();
+              if (badgeAdded) bossBonus = BOSS_CLEAR_GOLD;
             }
           }
           var afterLv = getLevel(state.xp).lv;
           if (afterLv > beforeLv) showToast('✨ ' + t.toastLevelUp + ' Lv.' + afterLv);
 
-          var now = new Date();
-          var hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-          state.logs.unshift({ text: q.title, meta: '+' + q.xp + 'XP · +' + gold + 'G', time: hm });
-          if (state.logs.length > 25) state.logs.pop();
-
-          var x = window.innerWidth / 2, y = window.innerHeight / 2;
-          if (evt && evt.currentTarget && evt.currentTarget.getBoundingClientRect) {
-            var r = evt.currentTarget.getBoundingClientRect();
-            x = r.left + r.width / 2; y = r.top;
-          }
+          var logId = pushLog(q.title, '+' + q.xp + 'XP · +' + gold + 'G');
+          q.doneKey = getQuestResetKey(q.period);
+          q.lastReward = {
+            xp: q.xp, gold: gold, category: q.category,
+            bossDmg: bossDmg, bossBonus: bossBonus, badgeAdded: badgeAdded,
+            monthKey: MONTH_KEY, logId: logId
+          };
           floatText(msg, x, y);
+        } else {
+          rollbackQuestReward(q);
+          floatText(t.toastUncheckedRollback, x, y);
         }
         syncToday(); save(); updateHeader(); renderQuests();
       };
@@ -1762,40 +2232,108 @@
           category: document.getElementById('q-input-cat').value,
           xp: Number(document.getElementById('q-input-xp').value) || 25,
           period: pickedPeriod,
-          done: false
+          done: false, doneKey: null, lastReward: null
         });
         inp.value = '';
         if (isWeekdayKey(pickedPeriod)) {
           currentPeriod = 'daily';
-          if (pickedPeriod !== TODAY_KEY && !showAllDays) {
-            showToast(T().toastAddedOtherDay);
-          }
+          if (pickedPeriod !== TODAY_KEY && !showAllDays) showToast(T().toastAddedOtherDay);
         } else {
           currentPeriod = pickedPeriod;
         }
         syncToday(); save(); renderQuests();
       };
 
+      window.openQuestEditModal = function (id) {
+        var q = state.quests.filter(function (x) { return x.id === id; })[0];
+        if (!q) return;
+        editingQuestId = id;
+        document.getElementById('qe-title').value = q.title;
+        document.getElementById('qe-cat').value = q.category;
+        document.getElementById('qe-xp').value = String(q.xp);
+        document.getElementById('qe-period').value = q.period;
+        document.getElementById('quest-edit-modal').classList.add('open');
+      };
+
+      window.saveEditingQuest = function () {
+        var t = T();
+        var q = state.quests.filter(function (x) { return x.id === editingQuestId; })[0];
+        if (!q) return;
+        var title = document.getElementById('qe-title').value.trim();
+        if (!title) { showToast(t.toastNeedTitle); return; }
+        var newPeriod = document.getElementById('qe-period').value;
+        q.title = title;
+        q.category = document.getElementById('qe-cat').value;
+        q.xp = Number(document.getElementById('qe-xp').value) || 25;
+        if (q.period !== newPeriod) {
+          q.period = newPeriod;
+          if (q.done) q.doneKey = getQuestResetKey(newPeriod);
+        }
+        editingQuestId = null;
+        syncToday(); save(); closeModal('quest-edit-modal'); renderQuests();
+        showToast(t.toastQuestUpdated);
+      };
+
+      window.deleteEditingQuest = function () {
+        if (!editingQuestId) return;
+        var id = editingQuestId;
+        editingQuestId = null;
+        closeModal('quest-edit-modal');
+        deleteQuest(id);
+      };
+
       window.deleteQuest = function (id) {
-        state.quests = state.quests.filter(function (q) { return q.id !== id; });
+        var idx = state.quests.findIndex(function (q) { return q.id === id; });
+        if (idx < 0) return;
+        undoPayload = { type: 'deleteQuest', quest: JSON.parse(JSON.stringify(state.quests[idx])), index: idx };
+        state.quests.splice(idx, 1);
         syncToday(); save(); renderQuests();
+        showToast(T().toastQuestDeleted, T().undoBtn);
       };
 
-      window.resetCurrentPeriod = function () {
-        state.quests.forEach(function (q) {
-          if (currentPeriod === 'daily') {
-            if (isTodayQuest(q)) q.done = false;
-          } else if (q.period === currentPeriod) {
-            q.done = false;
-          }
+      window.askResetCurrentPeriod = function () {
+        var t = T();
+        var targets = state.quests.filter(function (q) {
+          return q.done && (currentPeriod === 'daily' ? isTodayQuest(q) : q.period === currentPeriod);
         });
-        syncToday(); save(); renderQuests();
+        if (!targets.length) { showToast(t.resetNothing); return; }
+        var totalNeedGold = 0;
+        targets.forEach(function (q) {
+          totalNeedGold += getRollbackGoldNeed(getRollbackData(q));
+        });
+        if (state.gold < totalNeedGold) {
+          showToast(fmtStr(t.toastResetNoGold, { need: totalNeedGold }));
+          return;
+        }
+        pendingConfirm = function () {
+          undoPayload = { type: 'snapshot', state: JSON.parse(JSON.stringify(state)) };
+          targets.forEach(function (q) {
+            q.done = false;
+            rollbackQuestReward(q);
+          });
+          syncToday(); save(); updateHeader(); renderQuests();
+          showToast(t.toastResetPeriodDone, t.undoBtn);
+        };
+        document.getElementById('cf-title').textContent = t.resetConfirmTitle;
+        document.getElementById('cf-desc').textContent = fmtStr(t.resetConfirmDesc, { cnt: targets.length });
+        document.getElementById('cf-ok').textContent = t.reset;
+        document.getElementById('confirm-modal').classList.add('open');
+      };
+
+      window.confirmAction = function () {
+        closeModal('confirm-modal');
+        if (typeof pendingConfirm === 'function') {
+          var fn = pendingConfirm;
+          pendingConfirm = null;
+          fn();
+        }
       };
 
       // =====================================================================
-      // 월간 성취도 히트맵 (YYYY-MM 분리 + 이전/다음 달 보기)
+      // 월간 성취도 히트맵 (YYYY-MM 분리 + 보호권 표시 + 월 이동)
       // =====================================================================
-      function heatStyle(p, future, hasData) {
+      function heatStyle(p, future, hasData, isFrozen) {
+        if (isFrozen) return { bg: '#e0f2fe', fg: '#0369a1', cls: 'frozen' };
         if (future || !hasData) return { bg: '#f8fafc', fg: '#cbd5e1', cls: '' };
         if (p === 100) return { bg: '#047857', fg: '#fff', cls: 'perfect' };
         if (p >= 80) return { bg: '#16a34a', fg: '#fff', cls: '' };
@@ -1806,9 +2344,7 @@
 
       window.openCalendarModal = function () {
         syncToday();
-        calViewYear = YEAR;
-        calViewMonth = MONTH;
-        selectedDay = TODAY;
+        calViewYear = YEAR; calViewMonth = MONTH; selectedDay = TODAY;
         renderCalendar();
         document.getElementById('calendar-modal').classList.add('open');
       };
@@ -1817,8 +2353,7 @@
         var d = new Date(calViewYear, calViewMonth + delta, 1);
         var ny = d.getFullYear(), nm = d.getMonth();
         if (ny > YEAR || (ny === YEAR && nm > MONTH)) return;
-        calViewYear = ny;
-        calViewMonth = nm;
+        calViewYear = ny; calViewMonth = nm;
         selectedDay = (ny === YEAR && nm === MONTH) ? TODAY : 1;
         renderCalendar();
       };
@@ -1835,7 +2370,6 @@
           ? (calViewYear + '年' + (calViewMonth + 1) + '月の達成記録')
           : (calViewYear + '년 ' + (calViewMonth + 1) + '월 성취 기록');
         document.getElementById('cal-next-btn').classList.toggle('disabled', isCurrentMonth);
-
         document.getElementById('cal-avg').textContent = st.avg + '%';
         document.getElementById('cal-perfect').textContent = st.perfect + t.dayUnit;
         document.getElementById('cal-streak').textContent = st.streak + t.dayUnit;
@@ -1846,42 +2380,74 @@
         for (var i = 0; i < firstWd; i++) html += '<div></div>';
         for (var d = 1; d <= daysInMonth; d++) {
           var fut = isCurrentMonth && d > TODAY;
+          var dk = calViewYear + '-' + _pad(calViewMonth + 1) + '-' + _pad(d);
+          var isFrz = Boolean(state.frozenDates && state.frozenDates[dk]);
           var has = Object.prototype.hasOwnProperty.call(map, d);
           var p = has ? map[d] : 0;
-          var hs = heatStyle(p, fut, has);
+          var hs = heatStyle(p, fut, has, isFrz);
           var cls = 'cal-day ' + hs.cls + (isCurrentMonth && d === TODAY ? ' today' : '') + (d === selectedDay ? ' selected' : '');
-          html += '<button type="button" class="' + cls + '" onclick="pickCalDay(' + d + ')" style="background:' + hs.bg + ';color:' + hs.fg + ';">' + d + '</button>';
+          html += '<button type="button" class="' + cls + '" onclick="pickCalDay(' + d + ')" style="background:' + hs.bg + ';color:' + hs.fg + ';">' + (isFrz ? '❄' : d) + '</button>';
         }
         document.getElementById('cal-grid').innerHTML = html;
 
+        var selDk = calViewYear + '-' + _pad(calViewMonth + 1) + '-' + _pad(selectedDay);
+        var selFrz = Boolean(state.frozenDates && state.frozenDates[selDk]);
         var hasSel = Object.prototype.hasOwnProperty.call(map, selectedDay);
         var box = document.getElementById('cal-detail');
         var mLabel = (calViewMonth + 1) + '/' + selectedDay;
-        if (isCurrentMonth && selectedDay > TODAY) {
+        if (selFrz) {
+          box.innerHTML = '<strong>' + mLabel + ' ❄</strong><div style="font-size:11px;color:#0369a1;margin-top:4px;font-weight:700;">' + t.calFrozen + '</div>';
+        } else if (isCurrentMonth && selectedDay > TODAY) {
           box.innerHTML = '<strong>' + mLabel + '</strong><div style="font-size:11px;color:var(--ink-sub);margin-top:4px;">' + t.calFuture + '</div>';
         } else if (!hasSel) {
           box.innerHTML = '<strong>' + mLabel + '</strong><div style="font-size:11px;color:var(--ink-sub);margin-top:4px;">' + t.calNoData + '</div>';
         } else {
           var pp = map[selectedDay];
-          var hs2 = heatStyle(pp, false, true);
+          var hs2 = heatStyle(pp, false, true, false);
           var m = pp === 100 ? t.calMsg100 : (pp >= 80 ? t.calMsg80 : (pp >= 50 ? t.calMsg50 : t.calMsg1));
           box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + mLabel + '</strong><span class="q-tag" style="background:' + hs2.bg + ';color:' + hs2.fg + ';">' + pp + '%</span></div><div style="font-size:11px;color:var(--ink-sub);margin-top:4px;font-weight:700;">' + m + '</div>';
         }
       }
 
       // =====================================================================
-      // TAB 2: 시간표 (30분 단위)
+      // TAB 2: 시간표 (30분 단위 + 겹침 자동 분할 배치 + 충돌 안내)
       // =====================================================================
       function initTimeSelectors() {
         var sHtml = '', eHtml = '';
-        for (var v = START_H; v < END_H; v += 0.5) {
-          sHtml += '<option value="' + v + '">' + fmtTime(v) + '</option>';
-        }
-        for (var ev = START_H + 0.5; ev <= END_H; ev += 0.5) {
-          eHtml += '<option value="' + ev + '">' + fmtTime(ev) + '</option>';
-        }
+        for (var v = START_H; v < END_H; v += 0.5) sHtml += '<option value="' + v + '">' + fmtTime(v) + '</option>';
+        for (var ev = START_H + 0.5; ev <= END_H; ev += 0.5) eHtml += '<option value="' + ev + '">' + fmtTime(ev) + '</option>';
         document.getElementById('b-start').innerHTML = sHtml;
         document.getElementById('b-end').innerHTML = eHtml;
+      }
+
+      function layoutDayBlocks(blocks) {
+        var sorted = blocks.slice().sort(function (a, b) {
+          if (a.start !== b.start) return a.start - b.start;
+          return b.end - a.end;
+        });
+        var result = [], cluster = [], clusterEnd = -Infinity;
+        function flush(items) {
+          if (!items.length) return;
+          var laneEnds = [];
+          items.forEach(function (item) {
+            var placed = -1;
+            for (var i = 0; i < laneEnds.length; i++) {
+              if (laneEnds[i] <= item.block.start) { placed = i; break; }
+            }
+            if (placed === -1) { placed = laneEnds.length; laneEnds.push(item.block.end); }
+            else laneEnds[placed] = item.block.end;
+            item.col = placed;
+          });
+          var n = laneEnds.length;
+          items.forEach(function (item) { item.numCols = n; result.push(item); });
+        }
+        sorted.forEach(function (b) {
+          if (cluster.length && b.start >= clusterEnd) { flush(cluster); cluster = []; clusterEnd = -Infinity; }
+          cluster.push({ block: b, col: 0, numCols: 1 });
+          if (b.end > clusterEnd) clusterEnd = b.end;
+        });
+        flush(cluster);
+        return result;
       }
 
       function renderTimetable() {
@@ -1909,19 +2475,25 @@
           }
           html += '</div>';
         }
-        state.blocks.forEach(function (b) {
-          var m = CATS[b.category] || CATS['class'];
-          var top = (b.start - START_H) * 2 * ROW_H + 1;
-          var dur = b.end - b.start;
-          var h = Math.max(dur * 2 * ROW_H - 2, 18);
-          var left = 'calc(42px + (100% - 42px) * ' + b.day + ' / 7 + 1.5px)';
-          var width = 'calc((100% - 42px) / 7 - 3px)';
-          html += '<button type="button" class="tt-block" onclick="openBlockModal(' + b.day + ',' + b.start + ',\'' + b.id + '\')" ' +
-                  'style="top:' + top + 'px;height:' + h + 'px;left:' + left + ';width:' + width + ';background:' + m.color + ';">' +
-                  '<span class="tt-block-title">' + esc(b.title) + '</span>' +
-                  (dur >= 1 ? '<span class="tt-block-time">' + fmtTime(b.start) + '-' + fmtTime(b.end) + '</span>' : '') +
-                  '</button>';
-        });
+
+        for (var day = 0; day < 7; day++) {
+          var dayBlocks = state.blocks.filter(function (b) { return b.day === day; });
+          layoutDayBlocks(dayBlocks).forEach(function (entry) {
+            var b = entry.block;
+            var m = CATS[b.category] || CATS['class'];
+            var top = (b.start - START_H) * 2 * ROW_H + 1;
+            var dur = b.end - b.start;
+            var h = Math.max(dur * 2 * ROW_H - 2, 18);
+            var denom = 7 * entry.numCols;
+            var left = 'calc(42px + (100% - 42px) * ' + day + ' / 7 + (100% - 42px) * ' + entry.col + ' / ' + denom + ' + 1px)';
+            var width = 'calc((100% - 42px) / ' + denom + ' - 2px)';
+            html += '<button type="button" class="tt-block" onclick="openBlockModal(' + b.day + ',' + b.start + ',\'' + b.id + '\')" ' +
+                    'style="top:' + top + 'px;height:' + h + 'px;left:' + left + ';width:' + width + ';background:' + m.color + ';">' +
+                    '<span class="tt-block-title">' + esc(b.title) + '</span>' +
+                    (dur >= 1 && entry.numCols === 1 ? '<span class="tt-block-time">' + fmtTime(b.start) + '-' + fmtTime(b.end) + '</span>' : '') +
+                    '</button>';
+          });
+        }
         html += '</div>';
         document.getElementById('tt-body').innerHTML = html;
       }
@@ -1963,6 +2535,11 @@
         var end = Number(document.getElementById('b-end').value);
         if (end <= start) { showToast(t.toastBadTime); return; }
 
+        var hasOverlap = state.blocks.some(function (x) {
+          if (x.id === editingBlockId) return false;
+          return x.day === day && start < x.end && end > x.start;
+        });
+
         if (editingBlockId) {
           var b = state.blocks.filter(function (x) { return x.id === editingBlockId; })[0];
           if (b) { b.title = title; b.day = day; b.category = cat; b.start = start; b.end = end; }
@@ -1971,6 +2548,7 @@
         }
         editingBlockId = null;
         save(); closeModal('block-modal'); renderTimetable();
+        if (hasOverlap) showToast(t.toastBlockOverlap);
       };
 
       window.deleteEditingBlock = function () {
@@ -2031,9 +2609,7 @@
         }).join('');
 
         document.getElementById('stats-period-bars').innerHTML = ['daily', 'weekly', 'monthly'].map(function (pk) {
-          var arr = pk === 'daily'
-            ? state.quests.filter(isTodayQuest)
-            : state.quests.filter(function (q) { return q.period === pk; });
+          var arr = pk === 'daily' ? state.quests.filter(isTodayQuest) : state.quests.filter(function (q) { return q.period === pk; });
           var done = arr.filter(function (q) { return q.done; }).length;
           var pct = arr.length ? Math.round((done / arr.length) * 100) : 0;
           return '<div class="stat-row"><div class="stat-head"><span>' + t.periods[pk] + '</span><span style="color:#4f46e5;">' + done + '/' + arr.length + ' (' + pct + '%)</span></div><div class="px-bar-track"><div class="px-bar-fill" style="width:' + pct + '%;background:#4f46e5;"></div></div></div>';
@@ -2041,12 +2617,13 @@
       }
 
       // =====================================================================
-      // TAB 4: 둥지
+      // TAB 4: 둥지 (드래곤 / 보스 / 배지 도감 / 상점 도트 미리보기 & 소모품)
       // =====================================================================
       window.setShopTab = function (st) { shopSubTab = st; renderNest(); };
 
       function renderNest() {
         var t = T();
+        var m = MONTH + 1;
         var info = getLevel(state.xp);
         var attr = getDragonAttr();
         var pct = getDailyPct();
@@ -2072,10 +2649,11 @@
           '<div class="' + animCls + '" style="position:relative;">' + zzz + dragonSVG(info.lv, attr, 128, state.equippedProps) + '</div>';
         renderHabitatProps();
 
+        // 보스 레이드
         document.getElementById('boss-name').textContent = bossFullName;
         var bossBox = document.getElementById('boss-sprite-box');
         bossBox.style.background = boss.bg;
-        bossBox.innerHTML = '<div class="' + (bossHitAnim ? 'anim-hit' : '') + '">' + bossSVG(state.bossCleared, boss.id) + '</div>';
+        bossBox.innerHTML = '<div class="' + (bossHitAnim ? 'anim-hit' : '') + '">' + bossSVG(state.bossCleared, boss.id, 56) + '</div>';
         document.getElementById('boss-hp-text').textContent = state.bossHp + ' / ' + BOSS_MAX_HP + ' HP';
         document.getElementById('boss-hp-fill').style.width = Math.round((state.bossHp / BOSS_MAX_HP) * 100) + '%';
         var bb = document.getElementById('boss-status-badge');
@@ -2086,12 +2664,28 @@
             : ('🏆 ' + bossFullName + ' 토벌 완료! (+300G 지급됨)');
         } else {
           bb.textContent = t.bossProgress; bb.style.background = '#fee2e2'; bb.style.color = '#991b1b'; bb.style.borderColor = '#ef4444';
-          document.getElementById('boss-reward-text').textContent = t.bossReward;
+          document.getElementById('boss-reward-text').textContent = fmtStr(t.bossReward, { m: m });
         }
 
+        // 배지 도감
+        document.getElementById('badges-count-badge').textContent = state.badges.length + (state.lang === 'ja' ? '個' : '개');
+        var bgEl = document.getElementById('badges-grid');
+        if (!state.badges.length) {
+          bgEl.innerHTML = '<div style="text-align:center;font-size:11px;font-weight:700;color:var(--ink-muted);padding:10px 4px;">' + t.badgesEmpty + '</div>';
+        } else {
+          bgEl.innerHTML = '<div class="badge-grid">' + state.badges.slice().reverse().map(function (bd) {
+            var bObj = getBossById(bd.bossId);
+            return '<div class="badge-item">' + bossSVG(false, bObj.id, 34) +
+              '<div class="badge-month">' + bd.monthKey.replace('-', '.') + '</div>' +
+              '<div class="badge-name">' + (state.lang === 'ja' ? bObj.shortJa : bObj.shortKo) + '</div></div>';
+          }).join('') + '</div>';
+        }
+
+        // 상점
         document.getElementById('shop-gold-badge').textContent = t.shopGold + ' ' + state.gold + 'G';
         document.getElementById('shop-tab-bgs').classList.toggle('active', shopSubTab === 'bgs');
         document.getElementById('shop-tab-props').classList.toggle('active', shopSubTab === 'props');
+        document.getElementById('shop-tab-items').classList.toggle('active', shopSubTab === 'items');
 
         var gridHtml = '';
         if (shopSubTab === 'bgs') {
@@ -2099,30 +2693,52 @@
             var owned = state.ownedBgs.indexOf(item.id) >= 0;
             var eq = state.equippedBg === item.id;
             gridHtml += '<div class="shop-item ' + (eq ? 'equipped' : '') + '">' +
-              '<div class="shop-item-top"><span>' + item.icon + ' ' + (state.lang === 'ja' ? item.ja : item.ko) + '</span>' + (owned ? '' : '<span style="color:#b45309;font-size:10px;">' + item.price + 'G</span>') + '</div>' +
+              '<div class="shop-preview bg-prev">' + bgSVG(item.id) + '</div>' +
+              '<div class="shop-item-top"><span>' + (state.lang === 'ja' ? item.ja : item.ko) + '</span>' + (owned ? '' : '<span style="color:#b45309;font-size:10px;">' + item.price + 'G</span>') + '</div>' +
               '<div class="shop-item-desc">' + (state.lang === 'ja' ? item.descJa : item.descKo) + '</div>' +
-              '<button type="button" class="shop-btn ' + (owned ? (eq ? 'equip' : '') : 'buy') + '" onclick="shopBg(\'' + item.id + '\')">' + (owned ? (eq ? t.btnEquipped : t.btnEquip) : t.btnBuy) + '</button>' +
-            '</div>';
+              '<button type="button" class="shop-btn ' + (owned ? (eq ? 'equip' : '') : 'buy') + '" onclick="shopBg(\'' + item.id + '\')">' + (owned ? (eq ? t.btnEquipped : t.btnEquip) : t.btnBuy) + '</button></div>';
           });
-        } else {
+        } else if (shopSubTab === 'props') {
+          var prevLv = Math.max(3, info.lv);
           SHOP_PROPS.forEach(function (item) {
             var owned = state.ownedProps.indexOf(item.id) >= 0;
             var eq = state.equippedProps.indexOf(item.id) >= 0;
+            var previewHtml = item.type === 'wear'
+              ? dragonSVG(prevLv, attr, 46, [item.id])
+              : propSVG(item.id, item.id === 'magic_circle' ? 0.8 : 1.05);
             gridHtml += '<div class="shop-item ' + (eq ? 'equipped' : '') + '">' +
-              '<div class="shop-item-top"><span>' + item.icon + ' ' + (state.lang === 'ja' ? item.ja : item.ko) + '</span>' + (owned ? '' : '<span style="color:#b45309;font-size:10px;">' + item.price + 'G</span>') + '</div>' +
+              '<div class="shop-preview" style="background:' + (item.type === 'wear' ? attr.bg : '#f1f5f9') + ';">' + previewHtml + '</div>' +
+              '<div class="shop-item-top"><span>' + (state.lang === 'ja' ? item.ja : item.ko) + '</span>' + (owned ? '' : '<span style="color:#b45309;font-size:10px;">' + item.price + 'G</span>') + '</div>' +
               '<div class="shop-item-desc">' + (state.lang === 'ja' ? item.descJa : item.descKo) + '</div>' +
-              '<button type="button" class="shop-btn ' + (owned ? (eq ? 'equip' : '') : 'buy') + '" onclick="shopProp(\'' + item.id + '\')">' + (owned ? (eq ? t.btnUnequip : t.btnEquip) : t.btnBuy) + '</button>' +
-            '</div>';
+              '<button type="button" class="shop-btn ' + (owned ? (eq ? 'equip' : '') : 'buy') + '" onclick="shopProp(\'' + item.id + '\')">' + (owned ? (eq ? t.btnUnequip : t.btnEquip) : t.btnBuy) + '</button></div>';
+          });
+        } else {
+          SHOP_ITEMS.forEach(function (item) {
+            var badge = '';
+            var dis = false;
+            if (item.id === 'freeze') {
+              badge = '<span class="px-badge px-badge-ice" style="font-size:9px;padding:1px 5px;">' + t.ownedCount + ' ' + state.streakFreeze + t.unitPiece + '</span>';
+              if (state.streakFreeze >= MAX_FREEZE_STACK) dis = true;
+            } else if (item.id === 'boss_bomb' && state.bossCleared) {
+              dis = true;
+            }
+            gridHtml += '<div class="shop-item">' +
+              '<div class="shop-preview" style="background:#fffbeb;">' + itemSVG(item.id) + '</div>' +
+              '<div class="shop-item-top"><span>' + (state.lang === 'ja' ? item.ja : item.ko) + '</span><span style="color:#b45309;font-size:10px;">' + item.price + 'G</span></div>' +
+              '<div class="shop-item-desc">' + (state.lang === 'ja' ? item.descJa : item.descKo) + '</div>' +
+              badge +
+              '<button type="button" class="shop-btn buy ' + (dis ? 'disabled' : '') + '" onclick="shopItem(\'' + item.id + '\')">' + (item.id === 'freeze' ? t.btnBuy : t.btnUseBuy) + '</button></div>';
           });
         }
         document.getElementById('shop-grid').innerHTML = gridHtml;
 
+        // 로그
         var logEl = document.getElementById('xp-log');
         if (!state.logs.length) {
           logEl.innerHTML = '<div style="text-align:center;font-size:11px;font-weight:700;color:var(--ink-muted);padding:12px 4px;">' + t.emptyLog + '</div>';
         } else {
           logEl.innerHTML = state.logs.map(function (l) {
-            return '<div class="log-row"><div style="min-width:0;"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(l.text) + '</div><div style="font-size:9.5px;color:var(--ink-muted);">' + l.time + '</div></div><span style="font-weight:900;color:#4f46e5;white-space:nowrap;">' + l.meta + '</span></div>';
+            return '<div class="log-row"><div style="min-width:0;"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(l.text) + '</div><div style="font-size:9.5px;color:var(--ink-muted);">' + l.time + '</div></div><span style="font-weight:900;color:#4f46e5;white-space:nowrap;">' + esc(l.meta) + '</span></div>';
           }).join('');
         }
       }
@@ -2130,15 +2746,14 @@
       window.petDragon = function (evt) {
         var lines = T().petLines;
         var boss = getCurrentBoss();
-        var pick = lines[Math.floor(Math.random() * lines.length)]
-          .replace('{boss}', state.lang === 'ja' ? boss.shortJa : boss.shortKo);
+        var pick = fmtStr(lines[Math.floor(Math.random() * lines.length)], {
+          m: MONTH + 1, boss: state.lang === 'ja' ? boss.shortJa : boss.shortKo
+        });
         lockedSpeech = pick;
         document.getElementById('dragon-speech').textContent = pick;
-
         var x = window.innerWidth / 2, y = 230;
         if (evt && evt.clientX) { x = evt.clientX; y = evt.clientY; }
         floatText('♥ ✨', x, y);
-
         if (speechTimer) clearTimeout(speechTimer);
         speechTimer = setTimeout(function () {
           lockedSpeech = null;
@@ -2178,6 +2793,44 @@
         save(); updateHeader(); renderNest();
       };
 
+      window.shopItem = function (id) {
+        var t = T();
+        var item = SHOP_ITEMS.filter(function (x) { return x.id === id; })[0];
+        if (!item) return;
+        if (id === 'freeze' && state.streakFreeze >= MAX_FREEZE_STACK) { showToast(t.toastFreezeMax); return; }
+        if (id === 'boss_bomb' && state.bossCleared) { showToast(t.toastBossAlreadyCleared); return; }
+        if (state.gold < item.price) { showToast(t.toastNoGold); return; }
+
+        state.gold -= item.price;
+        var name = state.lang === 'ja' ? item.ja : item.ko;
+
+        if (id === 'freeze') {
+          state.streakFreeze++;
+          pushLog(name, '-' + item.price + 'G');
+          showToast('❄ ' + t.toastBought);
+        } else if (id === 'snack' || id === 'toy') {
+          var gain = id === 'snack' ? 30 : 50;
+          var beforeLv = getLevel(state.xp).lv;
+          state.xp += gain;
+          pushLog(name, '+' + gain + 'XP · -' + item.price + 'G');
+          floatText('+' + gain + 'XP ♥', window.innerWidth / 2, 230);
+          var afterLv = getLevel(state.xp).lv;
+          showToast(afterLv > beforeLv ? ('✨ ' + t.toastLevelUp + ' Lv.' + afterLv) : fmtStr(t.toastSnackUsed, { xp: gain }));
+        } else if (id === 'boss_bomb') {
+          var dmg = Math.min(state.bossHp, 150);
+          state.bossHp = Math.max(0, state.bossHp - dmg);
+          bossHitAnim = true;
+          setTimeout(function () { bossHitAnim = false; if (currentTab === 'nest') renderNest(); }, 400);
+          pushLog(name, '-' + dmg + 'HP · -' + item.price + 'G');
+          if (state.bossHp === 0) grantBossClearReward();
+          else showToast('💣 ' + fmtStr(t.toastBombHit, { dmg: dmg }));
+        }
+        save(); updateHeader(); renderNest();
+      };
+
+      // =====================================================================
+      // 모달 & 자정 경과 자동 감지 (visibilitychange / focus / 60초 타이머)
+      // =====================================================================
       window.closeModal = function (id) { document.getElementById(id).classList.remove('open'); };
       window.backdropClose = function (e, id) { if (e.target && e.target.id === id) closeModal(id); };
       window.openResetModal = function () { closeModal('settings-modal'); document.getElementById('reset-modal').classList.add('open'); };
@@ -2185,13 +2838,33 @@
         var langKeep = state.lang;
         state = defaultState();
         state.lang = langKeep;
-        save();
-        closeModal('reset-modal');
-        applyStaticI18n();
-        updateHeader();
-        switchTab(currentTab);
+        undoPayload = null;
+        save(); closeModal('reset-modal');
+        applyStaticI18n(); updateHeader(); switchTab(currentTab);
         showToast(T().toastResetDone);
       };
+
+      function checkDateChange() {
+        var prevKey = TODAY_DATE_KEY;
+        syncClockVars();
+        if (TODAY_DATE_KEY !== prevKey) {
+          ensureRolloverAndMigration(true);
+          applyStaticI18n(); updateHeader();
+          if (currentTab === 'quests') renderQuests();
+          if (currentTab === 'stats') renderStats();
+          if (currentTab === 'nest') renderNest();
+          if (document.getElementById('calendar-modal').classList.contains('open')) {
+            calViewYear = YEAR; calViewMonth = MONTH; selectedDay = TODAY;
+            renderCalendar();
+          }
+        }
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkDateChange();
+      });
+      window.addEventListener('focus', checkDateChange);
+      setInterval(checkDateChange, 60000);
 
       document.getElementById('q-input-title').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') addQuest();
